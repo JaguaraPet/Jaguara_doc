@@ -1041,7 +1041,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 | O usuário seleciona um agendamento já ocorrido a partir da agenda (JGR024). |  |
+| 1 | O usuário seleciona, a partir da agenda (JGR024), um agendamento do dia ou já passado: o pet pode chegar antes do horário. Ele informa quando o pet foi atendido de fato (o padrão é o horário agendado, ou agora se o pet chegou antes); o horário não pode ser futuro nem antes do dia agendado. |  |
 | 2 |  | O sistema abre o formulário de registro preenchendo automaticamente os dados do serviço, do pet e da data. |
 | 3 | O usuário preenche o valor realizado, observações, procedimentos e observações clínicas pertinentes, e aciona a opção de "Finalizar registro". |  |
 | 4 |  | O sistema valida os campos obrigatórios e as permissões de preenchimento clínico (RN26, RN30). |

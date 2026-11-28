@@ -90,6 +90,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-23-02 | US-23 | RN28 | Must | Negativo | O atendimento está finalizado | O funcionário tenta alterar as observações sem justificativa | O sistema bloqueia e exige alteração com auditoria |
 | CT-24-01 | US-24 | RN29 | Must | Positivo | O profissional não tem horário às segundas pela manhã | A empresa cadastra o horário das 8h às 12h | O horário de atuação é registrado |
 | CT-24-02 | US-24 | RN29 | Must | Negativo | O profissional já tem atendimento às 14h | A empresa remarca outro agendamento para 14h com o mesmo profissional | O sistema bloqueia a alteração por conflito |
+| CT-24-03 | US-24 | RN38 | Should | Positivo | Há um agendamento futuro feito pela empresa | A empresa remarca e depois cancela com motivo | O tutor recebe um aviso em cada mudança, com o horário novo e o motivo; o horário fica livre |
 | CT-25-01 | US-25 | RN31 | Could | Positivo | Existem logs críticos na última semana | O administrador filtra os logs por nível critico | O sistema lista os registros do período |
 | CT-25-02 | US-25 | RN31 | Could | Negativo | Não há logs para o filtro | O administrador consulta | O sistema informa que não há registros |
 | CT-26-01 | US-26 | RN32 | Could | Positivo | Há um chamado aberto com informações suficientes | O administrador executa a correção | A intervenção é registrada no chamado e na auditoria |
@@ -178,7 +179,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN35 | CT-29-02 |
 | RN36 | CT-30-02 |
 | RN37 | CT-31-02 |
-| RN38 | CT-42-02 |
+| RN38 | CT-24-03, CT-42-02 |
 | RN39 | CT-44-02, CT-45-02 |
 | RN40 | CT-41-02 |
 | RN41 | CT-21-02, CT-21-05 |
