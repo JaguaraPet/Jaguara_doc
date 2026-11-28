@@ -4,10 +4,10 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-01 · Guia de implantação e operação |
-| Versão | 0.5 |
-| Status | Rascunho |
-| Autores | Ricardo Guilhen |
-| Data | 01/11/2026 |
+| Versão | 1.2 |
+| Status | Em revisão |
+| Autores | Ricardo Guilhen, Micaela Dorneles |
+| Data | 01/12/2026 |
 | Tarefa Jira | JAG-77 |
 | Padrão de referência | arc42, seção 7 (visão de implantação) |
 
@@ -16,68 +16,169 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.5 | 01/11/2026 | Ricardo Guilhen | Procedimentos previstos a partir da ADR-006. Validar após a criação do CapRover (JAG-31) e da esteira (JAG-32, JAG-42). |
+| 1.0 | 01/12/2026 | Micaela Dorneles | Variáveis de ambiente da v1.0 (pagamento, push, Google Agenda, IA, arquivos), esteira real dos três repositórios, migrações, contas externas e verificação depois da implantação. |
+| 1.1 | 27/11/2026 | Micaela Dorneles | Prévia e demonstração pública (seção 11); variáveis do cadastro seguro, da verificação em duas etapas, dos planos e do pagamento direto à empresa. |
+| 1.2 | 01/12/2026 | Micaela Dorneles | Conta Mercado Pago do Jaguara configurada e trocada na administração (Recebimentos do Jaguara); as variáveis MP_* do servidor viram plano B. |
 
 ## 1. Objetivo
 
-Descrever como colocar o Jaguara no ar, atualizar versões, fazer backup e restaurar, e monitorar a operação. Os comandos devem ser revisados quando a infraestrutura das tarefas JAG-31, JAG-32 e JAG-42 estiver pronta.
+Descrever como colocar o Jaguara no ar, atualizar versões, fazer backup e restaurar, e monitorar a operação.
 
-## 2. Pré-requisitos
+## 2. Visão da implantação
+
+| Peça | Onde roda | Imagem ou artefato |
+|---|---|---|
+| API | App `api` do CapRover | `ghcr.io/jaguarapet/jaguara-backend` (comando padrão `node dist/main`) |
+| Worker (filas de e-mail, notificações e webhooks) | App `worker` do CapRover | A mesma imagem, com o comando `node dist/worker` |
+| Web Enterprise e administração | App `web` do CapRover | `ghcr.io/jaguarapet/jaguara-web` (nginx com o build estático) |
+| PostgreSQL 16 e Redis 7 | *One-click apps* do CapRover | — |
+| Arquivos (documentos, laudos, fotos) | *Bucket* S3 compatível | — |
+| App do tutor | Lojas ou link de instalação do Expo | Build do EAS (JAG-212) |
+
+## 3. Pré-requisitos
 
 | Item | Detalhe |
 |---|---|
 | VPS | Linux com Docker, 2 vCPU e 4 GB de RAM no mínimo |
 | CapRover | Instalado na VPS, com domínio e certificado TLS automático |
 | Domínios | `api.<dominio>`, `app.<dominio>` (web) e `homologacao.<dominio>` |
-| PostgreSQL 16 e Redis 7 | Como *one-click apps* do CapRover ou serviço gerenciado |
 | Armazenamento S3 | *Bucket* de arquivos e *bucket* de backups |
-| Contas externas | Gateway de pagamento, e-mail, Expo (EAS) e provedor de IA, com chaves de teste e de produção |
+| Contas externas | Veja a seção 5 |
 
-## 3. Variáveis de ambiente da API e do worker
+## 4. Variáveis de ambiente
 
-| Variável | Exemplo | Obrigatória |
+### 4.1 API e worker (app do CapRover)
+
+| Variável | Exemplo ou formato | Obrigatória | Sem valor |
+|---|---|---|---|
+| `NODE_ENV` | `production` | Sim | — |
+| `PORT` | `3000` | Não | 3000 |
+| `DATABASE_URL` | `postgresql://jaguara:***@srv-captain--postgres:5432/jaguara` | Sim | — |
+| `REDIS_URL` | `redis://:***@srv-captain--redis:6379` | Sim | — |
+| `JWT_SECRET` | 48 bytes aleatórios em base64 | Sim | — |
+| `JWT_EXPIRACAO_MINUTOS`, `SESSAO_INATIVIDADE_HORAS` | `15`, `4` | Não | 15 min e 4 h |
+| `CHAVE_CRIPTOGRAFIA` | 32 bytes aleatórios em base64 (AES-256-GCM do CPF e das credenciais) | Sim | — |
+| `S3_ENDPOINT`, `S3_REGIAO`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | *Bucket* de arquivos | Sim | — |
+| `EMAIL_PROVEDOR`, `EMAIL_REMETENTE`, `EMAIL_API_KEY` | `api`, `Jaguara <nao-responda@dominio>` e a chave do provedor | Sim | — |
+| `SMTP_HOST`, `SMTP_PORTA` | Servidor SMTP, quando `EMAIL_PROVEDOR=smtp` (o Mailpit, em desenvolvimento) | Não | `localhost` e `1025` |
+| `URL_WEB` | `https://app.<dominio>` (origem do CORS e base dos links de e-mail; o primeiro endereço da lista é o da Enterprise, usado no link do termo do cliente, `/termo/<código>`) | Sim | — |
+| `URL_SITE` | `https://<dominio>` (endereço do site, usado no link e no QR Code do pet perdido) | Não | O primeiro `URL_WEB` sem o `app.` |
+| `URL_APP` | `jaguara://` | Sim | — |
+| `URL_API_PUBLICA` | `https://api.<dominio>` (webhook do pagamento e retorno do Google) | Sim em produção | Webhook e Google não funcionam fora do ambiente local |
+| `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SEGREDO` | Plano B das credenciais do Mercado Pago do Jaguara. O normal é configurar na administração, em **Recebimentos do Jaguara** (cifradas no banco; valem antes destas) | Não | Pagamentos e assinaturas simulados, aprovados na hora |
+| `MP_CLIENT_ID`, `MP_CLIENT_SECRET` | Plano B do aplicativo de marketplace (OAuth das empresas), também configurável na administração. URL de retorno: `<URL_API_PUBLICA>/v1/recebimentos/mercado-pago/retorno` | Não | As empresas não conectam a conta e os tutores pagam no local |
+| `MP_TAXA_PLATAFORMA` | Taxa inicial do Jaguara em cada pagamento às empresas, em %; a administração muda depois | Não | 0 |
+| `MP_PAGADOR_TESTE` | Só no ambiente de teste do Mercado Pago: e-mail da compradora de teste, usado como pagador (lá, pagador e recebedor precisam ser contas de teste) | Não; vazio em produção | Vale o e-mail da conta |
+| `EXIGIR_2FA_EMPRESA` | `true` em homologação e produção | Não | A segunda etapa fica opcional |
+| `CONSULTA_CNPJ`, `GEOCODIFICADOR` | `simulada` / `simulado` só sem internet | Não | BrasilAPI (CNPJ e coordenadas do CEP) |
+| `DEMONSTRACAO_HABILITADA`, `DEMONSTRACAO_HORAS`, `URL_TUTOR_WEB`, `URL_FORMULARIO_OPINIAO` | Ver a seção 11 | Não | Demonstração desligada |
+| `PUSH_EXPO`, `EXPO_ACCESS_TOKEN` | `true` e o token do Expo | Não | O push vai só para o log |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth do tipo "aplicativo da web" | Não | Calendário simulado |
+| `GOOGLE_LOGIN_CLIENT_IDS` | IDs de cliente OAuth do app (Android, iOS e web), separados por vírgula | Não | Login com Google desligado (503) |
+| `APPLE_CLIENT_ID` | Bundle ID do app (`br.com.jaguarapet.app`) | Não | Login com Apple desligado (503) |
+| `ANTHROPIC_API_KEY`, `IA_MODELO`, `IA_LIMITE_DIARIO` | Chave e modelo do provedor de IA; limite de perguntas por dia | Não | Respostas simuladas do assistente |
+| `PANTERA_PRECO_MENSAL` | `14.90` | Não | 14,90 |
+
+Os valores vazios contam como não informados. Segredos ficam apenas nas variáveis do CapRover e nos *secrets* do GitHub, nunca no repositório; quem cadastra é o time.
+
+### 4.2 Web e app
+
+| Variável | Onde | Valor |
 |---|---|---|
-| `DATABASE_URL` | `postgresql://jaguara:***@srv-captain--postgres:5432/jaguara` | Sim |
-| `REDIS_URL` | `redis://srv-captain--redis:6379` | Sim |
-| `JWT_SECRET` | segredo aleatório de 64 caracteres | Sim |
-| `CHAVE_CRIPTOGRAFIA` | chave AES-256 em base64 para credenciais de integrações | Sim |
-| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | — | Sim |
-| `EMAIL_API_KEY` | — | Sim |
-| `URL_WEB`, `URL_APP` | origens liberadas no CORS | Sim |
-| `NODE_ENV` | `production` | Sim |
+| `VITE_API_URL` | Variável `vars` do repositório da web (entra no build) | `https://api.<dominio>/v1` |
+| `VITE_URL_APK` | Variável do app da web no CapRover (passa para o build pelo Dockerfile) | Link do APK do EAS para o botão "Baixar para Android" do site; sem ela, o site mostra "Android em breve" |
+| `EXPO_PUBLIC_API_URL` | Perfil do EAS ou `.env` do app | `https://api.<dominio>/v1` |
+| `EXPO_PUBLIC_MP_CHAVE_PUBLICA` | Perfil do EAS | Chave pública do Mercado Pago (tokenização do cartão) |
+| `EXPO_PUBLIC_GOOGLE_CLIENT_ID_ANDROID`, `_IOS`, `_WEB` | Perfil do EAS | IDs de cliente OAuth do Google por plataforma; sem o da plataforma, o botão do Google não aparece |
 
-Segredos ficam apenas nas variáveis do CapRover e nos *secrets* do GitHub, nunca no repositório.
+### 4.3 Variáveis da esteira no GitHub
 
-## 4. Implantação
-
-| Ambiente | Gatilho | Passos automatizados (GitHub Actions) |
+| Repositório | `vars` | `secrets` |
 |---|---|---|
-| Homologação | Merge na `main` | Testes → build das imagens `api`, `worker` e `web` → `prisma migrate deploy` → deploy no app de homologação do CapRover |
-| Produção | *Tag* `vX.Y.Z` | Mesmos passos, com aprovação manual do *Product Owner* antes do deploy |
-| App mobile | *Tag* `vX.Y.Z` | `eas build` e `eas submit` (lojas) ou atualização *over the air* para correções sem mudança nativa |
+| Jaguara_backend | `CAPROVER_URL`, `CAPROVER_APP_API`, `CAPROVER_APP_WORKER` | `CAPROVER_APP_TOKEN_API`, `CAPROVER_APP_TOKEN_WORKER` |
+| Jaguara_frontend_enterprise | `CAPROVER_URL`, `CAPROVER_APP_WEB`, `VITE_API_URL` | `CAPROVER_APP_TOKEN_WEB` |
 
-Implantação manual de emergência: `caprover deploy -a api -i <registro>/jaguara-api:vX.Y.Z`.
+Sem `CAPROVER_URL`, os jobs de imagem e implantação ficam pulados e não gastam minutos do GitHub Actions. Os ambientes `homologacao` e `producao` do GitHub guardam valores diferentes para cada um.
 
-## 5. Backup e recuperação (RNF07)
+## 5. Contas externas
+
+| Serviço | Para quê | Onde configurar |
+|---|---|---|
+| Mercado Pago | PIX e cartão (UC-44); webhook em `<URL_API_PUBLICA>/v1/webhooks/pagamentos` | Credenciais de teste em homologação e de produção na produção |
+| Provedor de e-mail (API) | Confirmação de conta, recuperação de senha, convites e avisos | `EMAIL_API_KEY` e domínio do remetente verificado |
+| Expo e EAS | Build do app e push | Projeto no EAS (`extra.eas.projectId`) e `EXPO_ACCESS_TOKEN` |
+| Google Cloud | Google Agenda (UC-09) e login com Google (RF46) | Credencial OAuth "aplicativo da web" com o retorno `<URL_API_PUBLICA>/v1/calendario-externo/google/retorno`; credenciais Android (pacote e SHA-1 do EAS) e iOS (bundle ID) para o login |
+| Apple Developer | Login com Apple (RF46) | Capacidade *Sign in with Apple* no bundle ID `br.com.jaguarapet.app` |
+| Provedor de IA | Assistente do plano PANTERA | Chave e modelo nas variáveis da seção 4.1 |
+
+## 6. Implantação
+
+| Ambiente | Gatilho | O que a esteira faz (GitHub Actions) |
+|---|---|---|
+| Homologação | Merge na `main` | CI do pull request → imagem com a *tag* `homologacao` e o SHA → `caprover deploy` da API, do worker e da web |
+| Produção | *Tag* `vX.Y.Z` | Mesma imagem com a versão → implantação no ambiente `producao`, que pede aprovação manual no GitHub |
+| App mobile | Manual | `eas build` com o perfil de produção; correções sem mudança nativa podem sair por atualização *over the air* |
+
+**Migrações do banco:** a API aplica as migrações pendentes sozinha ao subir (`prisma migrate deploy` antes de `node dist/main`), então uma versão nova nunca sobe com o banco atrasado. O worker usa a mesma imagem com o comando `node dist/worker` e não mexe no banco. Migração destrutiva exige backup imediatamente antes de implantar.
+
+**Primeira implantação:** criar os apps `api`, `worker` e `web`; cadastrar as variáveis; implantar (a API cria as tabelas e os perfis ao subir). O seed de demonstração (`npm run prisma:seed`) não roda com `NODE_ENV=production`; dados reais entram pelo cadastro.
+
+**Primeira conta de administração:** no contêiner da API, rode `node dist/criar-admin <e-mail> "<nome>"`. O comando cria a conta sem senha e imprime um link de uso único, válido por 2 horas, para a pessoa definir a própria senha na tela de redefinição; ninguém digita a senha de outra pessoa. Rodar de novo com o mesmo e-mail só gera um link novo. Pelo servidor: `docker exec -w /app $(docker ps -q -f name=<app>.) node dist/criar-admin admin@<dominio> "Administração Jaguara"`.
+
+Implantação manual de emergência: `npx caprover deploy --appName api --imageName ghcr.io/jaguarapet/jaguara-backend:X.Y.Z`.
+
+## 7. Verificação depois da implantação
+
+1. `GET https://api.<dominio>/v1/health` responde `{"status":"ok"}`.
+2. A web abre o login e entra com uma conta de empresa.
+3. O app entra com uma conta de tutor e lista os pets.
+4. Um PIX de teste em homologação muda para confirmado depois do webhook.
+5. O worker aparece rodando no CapRover e a fila de e-mails não acumula falhas.
+
+## 8. Backup e recuperação (RNF07)
 
 | Item | Procedimento |
 |---|---|
-| Backup | `pg_dump` diário às 03:00 (horário de Brasília), compactado e enviado ao *bucket* de backups; retenção de 30 dias |
+| Backup | `pg_dump` diário às 03:00 (horário de Brasília), compactado e enviado ao *bucket* de backups; retenção de 30 dias (JAG-210) |
 | Teste de restauração | Mensal, em banco temporário, registrado no Jira |
-| Restauração | 1. Parar API e worker; 2. criar banco vazio; 3. `pg_restore` do último backup; 4. `prisma migrate deploy`; 5. subir API e worker; 6. conferir `/health` |
+| Restauração | 1. Parar API e worker; 2. criar banco vazio; 3. `pg_restore` do último backup; 4. `npx prisma migrate deploy`; 5. subir API e worker; 6. conferir `/v1/health` |
 | Metas | RPO ≤ 24 h e RTO ≤ 4 h |
 
-## 6. Monitoramento
+## 9. Monitoramento (RNF02)
 
 | Item | Ferramenta | Alerta |
 |---|---|---|
-| Disponibilidade (RNF02) | Monitor externo de `/health` a cada minuto | Duas falhas seguidas |
-| Erros da API | Logs JSON do CapRover | Taxa de 5xx acima de 1% em 5 minutos |
-| Fila de notificações | Painel do BullMQ | Jobs falhados acumulados |
+| Disponibilidade | Monitor externo de `/v1/health` a cada minuto (JAG-211) | Duas falhas seguidas |
+| Erros da API | Logs JSON do CapRover e a tela Monitoramento e logs da administração (UC-25) | Taxa de 5xx acima de 1% em 5 minutos |
+| Filas | Logs do worker | E-mails ou webhooks falhados acumulados |
 | Disco e memória | Painel do CapRover | Uso acima de 80% |
 
-## 7. Atualização de versões
+## 10. Atualização de versões
 
 1. Conferir as [notas de versão](ENT-04-notas-de-versao.md).
-2. Criar a *tag* e acompanhar a esteira.
-3. Validar `/health` e um fluxo crítico (login e consulta de pets).
-4. Em caso de falha, reimplantar a *tag* anterior; migrações destrutivas exigem backup imediatamente antes.
+2. Criar a *tag* `vX.Y.Z` e acompanhar a esteira; aprovar a implantação de produção.
+3. Rodar as migrações, se a versão trouxer alguma.
+4. Fazer a verificação da seção 7.
+5. Em caso de falha, reimplantar a *tag* anterior.
+
+## 11. Prévia e demonstração pública
+
+A prévia é um ambiente à parte, com o estado mais recente do projeto antes da entrega nos repositórios, e serve também de demonstração pública (o link enviado a veterinários e a quem visita o site). Só tem dados fictícios.
+
+| Peça | App do CapRover | Domínio | Como é construída |
+|---|---|---|---|
+| API | `previa-api` | `api.previa.<dominio>` | Deploy pelo Git: `backend/captain-definition` |
+| Worker | `previa-worker` | sem domínio | O mesmo `backend/captain-definition`, com o comando `node dist/worker` |
+| Site e Enterprise | `previa-web` | `previa.<dominio>` e `app.previa.<dominio>` | `web/captain-definition` |
+| App do tutor na web | `previa-tutor` | `tutor.previa.<dominio>` | `app/captain-definition` (`Dockerfile.web`) |
+
+Diferenças para a homologação:
+
+- Banco `jaguara_previa`, Redis com o índice 2 e *bucket* `jaguara-arquivos-previa`.
+- `DEMONSTRACAO_HABILITADA=true`: o botão "Experimentar a demonstração" cria uma clínica por visitante, que expira em `DEMONSTRACAO_HORAS` (48 h).
+- `URL_WEB` com as três origens: `https://app.previa.<dominio>,https://previa.<dominio>,https://tutor.previa.<dominio>`.
+- `URL_TUTOR_WEB=https://tutor.previa.<dominio>` liga o "Ver como tutor"; `URL_FORMULARIO_OPINIAO` mostra o "Dar minha opinião".
+- `EXIGIR_2FA_EMPRESA=true`, como em produção; a clínica de demonstração fica de fora da obrigação.
+- Sem `MP_CLIENT_ID`, as clínicas da demonstração recebem pelo gateway simulado.
+
+O site e a Enterprise são o mesmo build: o domínio decide o que aparece. A web e o app na web descobrem a API pelo próprio domínio (`app.X` e `tutor.X` falam com `api.X`), então nenhuma variável de build é necessária.
