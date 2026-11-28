@@ -72,7 +72,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF42 | Conversar em chat na plataforma | RN25, RN31 | UC-43 | US-43 | Conversa, Mensagem, Assinatura | CT-43-01, CT-43-02 |
 | RF43 | Realizar pagamento | RN25, RN31, RN39 | UC-44 | US-44 | Pagamento | CT-44-01, CT-44-02 |
 | RF44 | Gerenciar pagamentos | RN22, RN25, RN31, RN39 | UC-45 | US-45 | Pagamento, SolicitacaoReembolso | CT-45-01, CT-45-02 |
-| RF45 | Gerenciar privacidade e consentimentos | RN15, RN25, RN26, RN31, RN41, RN42 | UC-46 | US-46 | Consentimento, TermoUso, SolicitacaoPrivacidade | CT-46-01, CT-46-02, CT-46-03 |
+| RF45 | Gerenciar privacidade e consentimentos | RN15, RN25, RN26, RN31, RN41, RN42 | UC-46 | US-46 | Consentimento, TermoUso, SolicitacaoPrivacidade | CT-46-01, CT-46-02, CT-46-03, CT-46-04, CT-46-05 |
 | RF46 | Login social | RN01, RN42 | UC-01, UC-02 | US-02 | Usuario, Tutor, IdentidadeExterna | CT-02-03, CT-02-04 |
 
 ## 3. Regra de negócio → casos de uso
