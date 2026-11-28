@@ -1,6 +1,8 @@
 @startuml DC-07-administracao-e-relatorios
 !include _estilo.iuml
 title DC-07 · Pacotes administracao e relatorios
+class "acesso::EmpresaEnterprise" as EmpresaEnterprise #EFEFEF
+class "acesso::Tutor" as Tutor #EFEFEF
 
 abstract class "acesso::Usuario" as Usuario #EFEFEF
 class "acesso::Administrador" as Administrador #EFEFEF
@@ -81,4 +83,24 @@ Webhook "0..*" --> "integracao 0..1" Integracao
 
 Administrador ..> PerfilAcesso : <<use>>
 Relatorio "0..*" --> "geradoPor 1" Usuario
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class Demonstracao {
+  - codigoTutor : String
+  - ipOrigem : String [0..1]
+  - expiraEm : DateTime
+  - encerrada : Boolean
+}
+
+class ContestacaoCnpj {
+  - cnpj : String
+  - nome : String
+  - email : String
+  - telefone : String [0..1]
+  - mensagem : String
+  - resolvidaEm : DateTime [0..1]
+}
+
+EmpresaEnterprise "1" -- "*" Demonstracao
+Tutor "1" -- "*" Demonstracao
 @enduml

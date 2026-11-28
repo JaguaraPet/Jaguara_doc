@@ -1,6 +1,7 @@
 @startuml DC-04b-solicitacao-e-atendimento
 !include _estilo.iuml
 title DC-04b · Pacote atendimento: solicitação, agendamento e atendimento
+class "acesso::EmpresaEnterprise" as EmpresaEnterprise #EFEFEF
 
 abstract class "acesso::Usuario" as Usuario #EFEFEF
 class "acesso::Tutor" as Tutor #EFEFEF
@@ -79,4 +80,16 @@ Atendimento "0..*" --> "profissional 0..1" FuncionarioEnterprise
 Atendimento "0..*" -left-> "registradoPor 1" Usuario
 Atendimento "1" *-right- "itens 1..*" ItemAtendimento
 ItemAtendimento "0..*" -up-> "servico 1" Servico
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class Avaliacao {
+  - nota : Integer
+  - comentario : String [0..1]
+  - resposta : String [0..1]
+  - respondidaEm : DateTime [0..1]
+}
+
+Agendamento "1" -- "*" Avaliacao
+EmpresaEnterprise "1" -- "*" Avaliacao
+Tutor "1" -- "*" Avaliacao
 @enduml

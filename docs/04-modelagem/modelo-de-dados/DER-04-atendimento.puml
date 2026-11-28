@@ -2,12 +2,12 @@
 !include _estilo.iuml
 title DER-04 · Atendimento (Enterprise)
 
-entity "usuario" as Usuario #EFEFEF
+entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
 entity "tutor" as Tutor #EFEFEF
 entity "pet" as Pet #EFEFEF
 entity "funcionario_enterprise" as FuncionarioEnterprise #EFEFEF
+entity "usuario" as Usuario #EFEFEF
 entity "evento_calendario" as EventoCalendario #EFEFEF
-entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
 entity "cliente" as Cliente {
   * id : uuid <<PK>>
   --
@@ -22,10 +22,13 @@ entity "cliente" as Cliente {
   * ativo : boolean
   * empresa_id : uuid <<FK>>
     tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "cliente_pet" as ClientePet {
   * cliente_id : uuid <<PK, FK>>
   * pet_id : uuid <<PK, FK>>
+  --
 }
 entity "servico" as Servico {
   * id : uuid <<PK>>
@@ -33,27 +36,37 @@ entity "servico" as Servico {
   * nome : varchar(255)
   * descricao : text
   * categoria : categoria_servico
-  * preco : numeric(12,2)
+  * preco : numeric(12, 2)
   * duracao_minutos : integer
+  * cobranca : cobranca_servico
+  hora_entrada : time
+  hora_saida : time
   * ativo : boolean
   * empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "recurso" as Recurso {
   * id : uuid <<PK>>
   --
   * nome : varchar(255)
   * tipo : tipo_recurso
+  * capacidade : integer
   * ativo : boolean
   * empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "horario_atuacao" as HorarioAtuacao {
   * id : uuid <<PK>>
   --
   * dia_semana : dia_semana
-  * hora_inicio : time
-  * hora_fim : time
+  * hora_inicio : time(6)
+  * hora_fim : time(6)
     funcionario_id : uuid <<FK>>
     recurso_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "solicitacao_servico" as SolicitacaoServico {
   * id : uuid <<PK>>
@@ -66,6 +79,8 @@ entity "solicitacao_servico" as SolicitacaoServico {
   * tutor_id : uuid <<FK>>
   * pet_id : uuid <<FK>>
   * servico_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "historico_solicitacao" as HistoricoSolicitacao {
   * id : uuid <<PK>>
@@ -76,20 +91,32 @@ entity "historico_solicitacao" as HistoricoSolicitacao {
     descricao : text
   * solicitacao_id : uuid <<FK>>
   * autor_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "agendamento" as Agendamento {
   * id : uuid <<PK>>
   --
   * data_hora_inicio : timestamptz
   * data_hora_fim : timestamptz
-  * preco_contratado : numeric(12,2)
+  * preco_contratado : numeric(12, 2)
   * status : status_agendamento
+    confirmado_em : timestamptz
+    remarcado_de : timestamptz
+  * estadia : boolean
+    entrada_em : timestamptz
+    saida_em : timestamptz
+    pacote_id : uuid <<FK>>
+    visita_id : uuid
+    assinatura_cliente_id : uuid <<FK>>
+  * criado_em : timestamptz
     solicitacao_id : uuid <<FK>>
   * servico_id : uuid <<FK>>
   * pet_id : uuid <<FK>>
     profissional_id : uuid <<FK>>
     recurso_id : uuid <<FK>>
     evento_id : uuid <<FK>>
+  * atualizado_em : timestamptz
 }
 entity "atendimento" as Atendimento {
   * id : uuid <<PK>>
@@ -104,16 +131,173 @@ entity "atendimento" as Atendimento {
   * pet_id : uuid <<FK>>
   * registrado_por_id : uuid <<FK>>
     profissional_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "item_atendimento" as ItemAtendimento {
   * id : uuid <<PK>>
   --
   * quantidade : integer
-  * valor_unitario : numeric(12,2)
+  * valor_unitario : numeric(12, 2)
     observacao : text
   * atendimento_id : uuid <<FK>>
+    servico_id : uuid <<FK>>
+    produto_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "produto" as Produto {
+  * id : uuid <<PK>>
+  --
+  * nome : varchar(120)
+    descricao : text
+  * categoria : categoria_produto
+  * preco : numeric(12, 2)
+    foto_url : varchar(2048)
+    estoque : integer
+    estoque_minimo : integer
+  * ativo : boolean
+    excluido_em : timestamptz
+  * empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "movimento_estoque" as MovimentoEstoque {
+  * id : uuid <<PK>>
+  --
+  * produto_id : uuid <<FK>>
+  * tipo : tipo_movimento_estoque
+  * quantidade : integer
+  * saldo : integer
+    motivo : varchar(200)
+    usuario_id : uuid <<FK>>
+    pedido_id : uuid <<FK>>
+    atendimento_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "pedido" as Pedido {
+  * id : uuid <<PK>>
+  --
+  * codigo : varchar(16)
+  * status : status_pedido
+  * entrega : entrega_pedido
+    endereco_entrega : varchar(255)
+    observacao : varchar(500)
+  * total : numeric(12, 2)
+  * empresa_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+    cliente_id : uuid <<FK>>
+    pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "item_pedido" as ItemPedido {
+  * id : uuid <<PK>>
+  --
+  * quantidade : integer
+  * valor_unitario : numeric(12, 2)
+  * pedido_id : uuid <<FK>>
+  * produto_id : uuid <<FK>>
+}
+entity "pacote_diarias" as PacoteDiarias {
+  * id : uuid <<PK>>
+  --
+  * diarias_total : integer
+  * diarias_usadas : integer
+  * valor : numeric(12, 2)
+    valido_ate : date
+    cancelado_em : timestamptz
+  * empresa_id : uuid <<FK>>
+  * servico_id : uuid <<FK>>
+  * pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "servico_recurso" as ServicoRecurso {
+  * servico_id : uuid <<PK, FK>>
+  * recurso_id : uuid <<PK, FK>>
+}
+entity "agendamento_recurso" as AgendamentoRecurso {
+  * agendamento_id : uuid <<PK, FK>>
+  * recurso_id : uuid <<PK, FK>>
+  --
+  * data_hora_inicio : timestamptz
+  * data_hora_fim : timestamptz
+}
+entity "agendamento_profissional" as AgendamentoProfissional {
+  * agendamento_id : uuid <<PK, FK>>
+  * funcionario_id : uuid <<PK, FK>>
+  --
+  * data_hora_inicio : timestamptz
+  * data_hora_fim : timestamptz
+}
+entity "pet_turma" as PetTurma {
+  * recurso_id : uuid <<PK, FK>>
+  * pet_id : uuid <<PK, FK>>
+  --
+  * desde : timestamptz
+}
+entity "solicitacao_adicional" as SolicitacaoAdicional {
+  * solicitacao_id : uuid <<PK, FK>>
+  * ordem : integer <<PK>>
+  --
   * servico_id : uuid <<FK>>
 }
+entity "plano_cliente" as PlanoCliente {
+  * id : uuid <<PK>>
+  --
+  * nome : varchar(120)
+    descricao : varchar(500)
+  * valor_mensal : numeric(12, 2)
+  * ativo : boolean
+  * empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "item_plano_cliente" as ItemPlanoCliente {
+  * plano_id : uuid <<PK, FK>>
+  * servico_id : uuid <<PK, FK>>
+  --
+  * quantidade_mes : integer
+}
+entity "assinatura_cliente" as AssinaturaCliente {
+  * id : uuid <<PK>>
+  --
+  * status : status_assinatura_cliente
+    gateway_id : varchar(255)
+    url_autorizacao : varchar(2048)
+    periodo_inicio : timestamptz
+    periodo_ate : timestamptz
+    cancelada_em : timestamptz
+  * plano_id : uuid <<FK>>
+  * pet_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "registro_estadia" as RegistroEstadia {
+  * id : uuid <<PK>>
+  --
+  * texto : varchar(1000)
+    foto_url : varchar(2048)
+  * agendamento_id : uuid <<FK>>
+  * autor_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "avaliacao" as Avaliacao {
+  * id : uuid <<PK>>
+  --
+  * agendamento_id : uuid <<FK>>
+  * empresa_id : uuid <<FK>>
+  * autor_id : uuid <<FK>>
+  * nota : integer
+    comentario : varchar(1000)
+    resposta : varchar(1000)
+    respondida_em : timestamptz
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+
 EmpresaEnterprise ||--o{ Cliente
 Tutor |o--o{ Cliente
 Cliente ||--o{ ClientePet
@@ -122,21 +306,58 @@ EmpresaEnterprise ||--o{ Servico
 EmpresaEnterprise ||--o{ Recurso
 FuncionarioEnterprise |o--o{ HorarioAtuacao
 Recurso |o--o{ HorarioAtuacao
-Tutor ||--o{ SolicitacaoServico
 Pet ||--o{ SolicitacaoServico
 Servico ||--o{ SolicitacaoServico
-SolicitacaoServico ||--o{ HistoricoSolicitacao
+Tutor ||--o{ SolicitacaoServico
 Usuario ||--o{ HistoricoSolicitacao
-SolicitacaoServico |o--o| Agendamento
-Servico ||--o{ Agendamento
+SolicitacaoServico ||--o{ HistoricoSolicitacao
+EventoCalendario |o--o{ Agendamento
 Pet ||--o{ Agendamento
 FuncionarioEnterprise |o--o{ Agendamento
 Recurso |o--o{ Agendamento
-EventoCalendario |o--o{ Agendamento
+Servico ||--o{ Agendamento
+SolicitacaoServico |o--o| Agendamento
 Agendamento |o--o| Atendimento
 Pet ||--o{ Atendimento
-Usuario ||--o{ Atendimento
 FuncionarioEnterprise |o--o{ Atendimento
+Usuario ||--o{ Atendimento
 Atendimento ||--o{ ItemAtendimento
-Servico ||--o{ ItemAtendimento
+Servico |o--o{ ItemAtendimento
+Produto |o--o{ ItemAtendimento
+EmpresaEnterprise ||--o{ Produto
+EmpresaEnterprise ||--o{ Pedido
+Tutor |o--o{ Pedido
+Cliente |o--o{ Pedido
+Pet |o--o{ Pedido
+Pedido ||--o{ ItemPedido
+Produto ||--o{ ItemPedido
+Produto ||--o{ MovimentoEstoque
+Pedido |o--o{ MovimentoEstoque
+Atendimento |o--o{ MovimentoEstoque
+Usuario |o--o{ MovimentoEstoque
+EmpresaEnterprise ||--o{ PacoteDiarias
+Servico ||--o{ PacoteDiarias
+Pet ||--o{ PacoteDiarias
+PacoteDiarias |o--o{ Agendamento
+Servico ||--o{ ServicoRecurso
+Recurso ||--o{ ServicoRecurso
+Agendamento ||--o{ AgendamentoRecurso
+Recurso ||--o{ AgendamentoRecurso
+Agendamento ||--o{ AgendamentoProfissional
+FuncionarioEnterprise ||--o{ AgendamentoProfissional
+Recurso ||--o{ PetTurma
+Pet ||--o{ PetTurma
+SolicitacaoServico ||--o{ SolicitacaoAdicional
+Servico ||--o{ SolicitacaoAdicional
+EmpresaEnterprise ||--o{ PlanoCliente
+PlanoCliente ||--o{ ItemPlanoCliente
+Servico ||--o{ ItemPlanoCliente
+PlanoCliente ||--o{ AssinaturaCliente
+Pet ||--o{ AssinaturaCliente
+AssinaturaCliente |o--o{ Agendamento
+Agendamento ||--o{ RegistroEstadia
+Usuario ||--o{ RegistroEstadia
+Agendamento ||--o| Avaliacao
+EmpresaEnterprise ||--o{ Avaliacao
+Tutor ||--o{ Avaliacao
 @enduml

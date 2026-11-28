@@ -4,8 +4,8 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-01 · Termos de uso do aplicativo Jaguara para tutores |
-| Versão | 0.1 |
-| Status | Rascunho |
+| Versão | 1.0 |
+| Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
 | Tarefa Jira | JAG-216 |
@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir dos gaps da avaliação de 10/11/2026. |
+| 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 e publicado como a versão 1.0 aceita no app: plano PANTERA pago mês a mês, sem renovação automática, desistência pelo pedido de reembolso do app, bloqueio de 5 minutos no login e limite diário do assistente. |
 
 ## 1. Objetivo
 
@@ -62,7 +63,7 @@ O Jaguara é uma plataforma digital para organizar a vida dos pets e a relação
 
 - Você é responsável por guardar sua senha e por tudo que for feito com a sua conta.
 - Avise o Jaguara pelo canal de suporte se suspeitar de uso indevido. O Jaguara pode encerrar sessões e bloquear temporariamente a conta para proteger você.
-- Depois de 5 tentativas de login erradas, a conta fica bloqueada por um tempo, por segurança.
+- Depois de 5 tentativas de login erradas seguidas, a conta fica bloqueada por 5 minutos, por segurança.
 
 ### 5.4 O que o Jaguara oferece
 
@@ -70,7 +71,7 @@ O Jaguara é uma plataforma digital para organizar a vida dos pets e a relação
 - Lembretes e notificações.
 - Compartilhamento do perfil do pet com pessoas e empresas que você escolher, com o nível de acesso que você definir.
 - Busca de serviços de empresas parceiras, solicitação de agendamento, pagamento e conversa com a empresa.
-- No plano **PANTERA**, um assistente virtual para dúvidas gerais sobre cuidados com o pet.
+- No plano **PANTERA**, um assistente virtual para dúvidas gerais sobre cuidados com o pet, com limite diário de perguntas.
 
 ### 5.5 O que o Jaguara não faz
 
@@ -86,10 +87,10 @@ O Jaguara é uma plataforma digital para organizar a vida dos pets e a relação
 
 ### 5.7 Plano PANTERA e pagamentos
 
-- O plano PANTERA é uma assinatura paga, com renovação automática no mesmo período contratado, até você cancelar.
-- O preço, o período e o que está incluído aparecem antes da contratação. Mudança de preço vale só a partir da renovação seguinte e é avisada com 30 dias de antecedência.
-- Você pode desistir em até 7 dias da contratação e receber o valor pago de volta (direito de arrependimento, art. 49 do CDC).
-- Depois disso, o cancelamento interrompe a renovação e o plano continua ativo até o fim do período já pago.
+- O plano PANTERA é pago mês a mês: cada pagamento confirmado libera 1 mês de plano. Não há renovação automática; para continuar, você paga o mês seguinte pelo app, e ele começa quando o mês atual termina.
+- O preço e o que está incluído aparecem antes do pagamento. Mudança de preço vale só para os meses pagos depois dela e é avisada com 30 dias de antecedência.
+- Você pode desistir em até 7 dias do pagamento e receber o valor de volta (direito de arrependimento, art. 49 do CDC), pelo pedido de reembolso na tela de pagamentos do app.
+- Depois disso, o cancelamento encerra o plano e o acesso continua até o fim do mês já pago.
 - Pagamentos de serviços de empresas são processados por um gateway de pagamento parceiro. Reembolsos seguem a política informada pela empresa e a legislação do consumidor, e são pedidos pelo app.
 
 ### 5.8 Conteúdo que você envia
@@ -132,4 +133,4 @@ Dúvidas e reclamações: canal de suporte no app. Assuntos de privacidade: cana
 |---|---|---|
 | QA-01 | Validação jurídica do texto | Orientador ou assessoria jurídica, antes do lançamento público |
 | QA-02 | Razão social, CNPJ e endereço do Jaguara no texto | Depois da formalização da empresa |
-| QA-03 | Preço e período do plano PANTERA | Faixas de preço do [GES-09](../01-gestao/GES-09-mercado-e-concorrencia.md), seção 7.2, depois da pesquisa com usuários |
+| QA-03 | Preço e período do plano PANTERA | Resolvida na v1.0: R$ 14,90 por mês, configurável na API (`PANTERA_PRECO_MENSAL`, [ENT-01](../07-entrega/ENT-01-implantacao.md)); revisar depois da pesquisa com usuários ([GES-09](../01-gestao/GES-09-mercado-e-concorrencia.md), seção 7.2) |

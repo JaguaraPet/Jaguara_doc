@@ -1,6 +1,7 @@
 @startuml DC-03a-rotina
 !include _estilo.iuml
 title DC-03a · Pacote rotina
+class "acesso::Tutor" as Tutor #EFEFEF
 
 abstract class "acesso::Usuario" as Usuario #EFEFEF
 class "pet::Pet" as Pet #EFEFEF
@@ -53,4 +54,34 @@ RegistroAlimentacao "0..*" --> "plano 0..1" PlanoAlimentar
 EventoCalendario "0..*" --> "criadoPor 1" Usuario
 Usuario "1" *-- "calendariosExternos 0..*" CalendarioExterno
 EventoCalendario "0..*" -right-> "origemExterna 0..1" CalendarioExterno
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class Rotina {
+  - titulo : String
+  - tipo : TipoRotina
+  - frequencia : FrequenciaRotina
+  - intervaloDias : Integer [0..1]
+  - diasSemana : Integer [*]
+  - horarios : String [*]
+  - dataInicio : Date
+  - ativa : Boolean
+}
+
+class RegistroRotina {
+  - data : Date
+  - horario : String
+  - feitoEm : DateTime
+}
+
+class CuidadorDoDia {
+  - data : Date
+  - definidoEm : DateTime
+}
+
+Pet "1" -- "*" Rotina
+Usuario "1" -- "*" Rotina
+Rotina "1" -- "*" RegistroRotina
+Usuario "1" -- "*" RegistroRotina
+Pet "1" -- "*" CuidadorDoDia
+Tutor "1" -- "*" CuidadorDoDia
 @enduml

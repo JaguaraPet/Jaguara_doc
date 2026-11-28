@@ -2,34 +2,45 @@
 !include _estilo.iuml
 title DER-02 · Pet e saúde
 
-entity "usuario" as Usuario #EFEFEF
 entity "tutor" as Tutor #EFEFEF
 entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
+entity "usuario" as Usuario #EFEFEF
 entity "pet" as Pet {
   * id : uuid <<PK>>
   --
   * nome : varchar(255)
     data_nascimento : date
   * sexo : sexo
-    peso_kg : numeric(10,2)
+    peso_kg : numeric(10, 2)
     cor : varchar(255)
-    microchip : varchar(255) <<UK>>
+    microchip : varchar(255)
   * castrado : boolean
     foto_url : varchar(2048)
+    raca_descricao : varchar(80)
   * status : status_pet
-    data_falecimento : date
+    perdido_desde : timestamptz
+    perdido_local : varchar(200)
+    perdido_mensagem : varchar(500)
+    perdido_telefone : varchar(20)
+    codigo_publico : varchar(12)
   * raca_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "especie" as Especie {
   * id : uuid <<PK>>
   --
-  * nome : varchar(255) <<UK>>
+  * nome : varchar(255)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "raca" as Raca {
   * id : uuid <<PK>>
   --
   * nome : varchar(255)
   * especie_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "responsavel_pet" as ResponsavelPet {
   * id : uuid <<PK>>
@@ -39,35 +50,36 @@ entity "responsavel_pet" as ResponsavelPet {
   * ativo : boolean
   * pet_id : uuid <<FK>>
   * tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "cuidado_temporario" as CuidadoTemporario {
+  * id : uuid <<PK>>
+  --
+  * inicio : date
+  * fim : date
+    escopos : text[]
+  * status : status_cuidado
+  * pet_id : uuid <<FK>>
+  * tutor_id : uuid <<FK>>
+  * convidado_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+    respondido_em : timestamptz
 }
 entity "compartilhamento_pet" as CompartilhamentoPet {
   * id : uuid <<PK>>
   --
     destinatario_email : varchar(255)
   * escopos : escopo_acesso[]
-  * token : varchar(255) <<UK>>
+    recado : varchar(1000)
+  * token : varchar(255)
   * data_concessao : timestamptz
     data_expiracao : timestamptz
   * status : status_compartilhamento
   * pet_id : uuid <<FK>>
     empresa_id : uuid <<FK>>
-}
-entity "memorial" as Memorial {
-  * id : uuid <<PK>>
-  --
-  * mensagem : text
-  * data_criacao : timestamptz
-  * publico : boolean
-  * pet_id : uuid <<FK>>
-}
-entity "item_memorial" as ItemMemorial {
-  * id : uuid <<PK>>
-  --
-  * tipo : tipo_item_memorial
-    conteudo : text
-    arquivo_url : varchar(2048)
-  * data_registro : timestamptz
-  * memorial_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "documento_pet" as DocumentoPet {
   * id : uuid <<PK>>
@@ -79,6 +91,8 @@ entity "documento_pet" as DocumentoPet {
     data_validade : date
   * data_upload : timestamptz
   * pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "alergia_restricao" as AlergiaRestricao {
   * id : uuid <<PK>>
@@ -89,6 +103,8 @@ entity "alergia_restricao" as AlergiaRestricao {
     data_identificacao : date
     observacoes : text
   * pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "registro_clinico" as RegistroClinico {
   * id : uuid <<PK>>
@@ -98,9 +114,11 @@ entity "registro_clinico" as RegistroClinico {
   * valido : boolean
   * pet_id : uuid <<FK>>
   * registrado_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "vacinacao" as Vacinacao {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * nome_vacina : varchar(255)
     fabricante : varchar(255)
@@ -108,40 +126,70 @@ entity "vacinacao" as Vacinacao {
   * data_aplicacao : date
     data_proxima_dose : date
   * responsavel_aplicacao : varchar(255)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "exame" as Exame {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * tipo_exame : varchar(255)
   * data_realizacao : date
     laboratorio : varchar(255)
     resultado : text
     arquivo_resultado_url : varchar(2048)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "tratamento_medicamentoso" as TratamentoMedicamentoso {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * medicamento : varchar(255)
   * dosagem : varchar(255)
   * via_administracao : varchar(255)
   * intervalo_horas : integer
+  * hora_primeira_dose : varchar(5)
   * data_inicio : date
     data_fim : date
   * status : status_tratamento
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
-Especie ||--o{ Raca
+entity "foto_pet" as FotoPet {
+  * id : uuid <<PK>>
+  --
+  * pet_id : uuid <<FK>>
+  * chave : varchar(512)
+    legenda : varchar(200)
+  * tirada_em : date
+  * enviada_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "dose_registrada" as DoseRegistrada {
+  * id : uuid <<PK>>
+  --
+  * tratamento_id : uuid <<FK>>
+  * prevista_para : timestamptz
+  * feito_por_id : uuid <<FK>>
+  * feito_em : timestamptz
+}
+
 Raca ||--o{ Pet
+Especie ||--o{ Raca
 Pet ||--o{ ResponsavelPet
 Tutor ||--o{ ResponsavelPet
-Pet ||--o{ CompartilhamentoPet
 EmpresaEnterprise |o--o{ CompartilhamentoPet
-Pet ||--o| Memorial
-Memorial ||--o{ ItemMemorial
+Pet ||--o{ CompartilhamentoPet
+Pet ||--o{ CuidadoTemporario
+Tutor ||--o{ CuidadoTemporario
 Pet ||--o{ DocumentoPet
 Pet ||--o{ AlergiaRestricao
 Pet ||--o{ RegistroClinico
 Usuario ||--o{ RegistroClinico
-RegistroClinico ||--o| Vacinacao
-RegistroClinico ||--o| Exame
-RegistroClinico ||--o| TratamentoMedicamentoso
+RegistroClinico ||--o{ Vacinacao
+RegistroClinico ||--o{ Exame
+RegistroClinico ||--o{ TratamentoMedicamentoso
+Pet ||--o{ FotoPet
+Usuario ||--o{ FotoPet
+TratamentoMedicamentoso ||--o{ DoseRegistrada
+Usuario ||--o{ DoseRegistrada
 @enduml

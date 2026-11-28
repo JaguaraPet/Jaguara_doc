@@ -4,8 +4,8 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-03 · Política de privacidade do Jaguara |
-| Versão | 0.1 |
-| Status | Rascunho |
+| Versão | 1.0 |
+| Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
 | Tarefa Jira | JAG-216 |
@@ -16,6 +16,8 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir do ARQ-02 2.0 e dos gaps da avaliação de 10/11/2026. |
+| 0.2 | 01/12/2026 | Ricardo Guilhen | Prestadores da v1.0 (consulta de CNPJ e de CEP, login social e Google Agenda) e a lista de suboperadores apontada para o ARQ-02, seção 8, no lugar de um anexo que não existia. |
+| 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 e publicado como a versão 1.0 aceita no app e na web: o que o assistente virtual recebe e a guarda dos dados como o sistema faz (anonimização na exclusão da conta, no lugar de prazos de apagamento que a v1.0 não aplica). |
 
 ## 1. Objetivo
 
@@ -73,27 +75,24 @@ O Jaguara não trata dados pessoais sensíveis (como saúde de pessoas, religiã
 ### 4.4 Com quem compartilhamos
 
 - **Empresas que você autorizar**, só com os dados e pelo tempo que você escolher.
-- **Prestadores de serviço do Jaguara** (hospedagem, armazenamento, pagamento, e-mail, notificações e assistente virtual), que só podem usar os dados para prestar o serviço ao Jaguara. A lista atualizada está no anexo desta política e no [ARQ-02](../03-arquitetura/ARQ-02-seguranca-e-lgpd.md), seção 8.
+- **Prestadores de serviço do Jaguara** (hospedagem, armazenamento, pagamento, e-mail, notificações, assistente virtual, consulta de CNPJ e de CEP, login com Google e Apple e Google Agenda), que só podem usar os dados para prestar o serviço ao Jaguara. A lista atualizada, com o que cada um recebe, está no [ARQ-02](../03-arquitetura/ARQ-02-seguranca-e-lgpd.md), seção 8.
 - **Autoridades**, quando houver ordem judicial ou obrigação legal.
 
 O Jaguara não vende dados pessoais.
 
 ### 4.5 Transferência internacional
 
-Alguns prestadores (e-mail, notificações e assistente virtual) ficam fora do Brasil. Nesses casos o Jaguara usa as cláusulas-padrão contratuais aprovadas pela ANPD e envia só o mínimo necessário. O assistente virtual recebe apenas espécie, raça, idade e alergias do pet e o texto da conversa; não digite dados pessoais nele.
+Alguns prestadores (e-mail, notificações e assistente virtual) ficam fora do Brasil. Nesses casos o Jaguara usa as cláusulas-padrão contratuais aprovadas pela ANPD e envia só o mínimo necessário. O assistente virtual recebe apenas os dados do pet escolhido na conversa (nome, espécie, raça, idade, sexo, castração, peso, alergias, vacinas, medicamentos em uso, rotinas e os próximos agendamentos, com o serviço e a empresa) e o texto da conversa. Nome, CPF, contato e endereço do tutor nunca são enviados; não digite dados pessoais nele.
 
 ### 4.6 Por quanto tempo guardamos
 
-| Dados | Prazo |
+| Dados | Por quanto tempo |
 |---|---|
-| Conta, pets e documentos | Enquanto a conta existir |
-| Dados fiscais de pagamentos | 5 anos |
-| Registros de acesso | 1 ano; registros críticos de segurança, 5 anos |
-| Mensagens do chat | 1 ano |
-| Conversas com o assistente virtual | 90 dias |
-| Registros de consentimento | Enquanto o tratamento durar e mais 5 anos |
-
-Depois do prazo, os dados são excluídos ou anonimizados.
+| Conta, pets, documentos, mensagens do chat e conversas com o assistente virtual | Enquanto a conta existir. Quando você exclui a conta, nome, CPF, e-mail, telefone e endereço são anonimizados na hora, e o que fica guardado deixa de ser ligado a você. |
+| Pets | Os que você divide com outro responsável continuam com ele; os que eram só seus são arquivados sem nome, foto e microchip. |
+| Pagamentos | Guardados mesmo depois da exclusão da conta, pelo menos pelos 5 anos da obrigação fiscal, ligados à conta anonimizada. |
+| Registros de acesso e de segurança | Guardados pelo menos 6 meses, como exige o Marco Civil da Internet (art. 15), e mantidos para investigar incidentes, ligados à conta anonimizada depois da exclusão. |
+| Registros de consentimento | Enquanto o tratamento durar e depois dele, como prova do aceite. |
 
 ### 4.7 Como protegemos
 

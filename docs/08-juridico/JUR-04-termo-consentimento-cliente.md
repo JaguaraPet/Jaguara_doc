@@ -4,8 +4,8 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-04 · Termo de consentimento para tratamento de dados do cliente cadastrado por uma empresa Enterprise |
-| Versão | 0.1 |
-| Status | Rascunho |
+| Versão | 1.0 |
+| Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
 | Tarefa Jira | JAG-216 |
@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir do gap apontado na avaliação de 10/11/2026: cliente cadastrado pela empresa sem usar o app. |
+| 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 (pré-cadastro de 7 dias, termo presencial ou por link) e publicado como a versão 1.0. |
 
 ## 1. Objetivo
 

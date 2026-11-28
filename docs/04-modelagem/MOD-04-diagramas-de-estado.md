@@ -35,7 +35,7 @@ Transição no formato `evento [guarda] / efeito`. Atividades de entrada (`entry
 
 ### 3.2 DE-02 · Pet
 
-`Pet.status` (`StatusPet`). Exclusão só sem histórico (RN08); memorial só para falecido (RN19).
+`Pet.status` (`StatusPet`). Exclusão só sem histórico (RN08).
 
 ![DE-02](diagramas-de-estado/img/DE-02-pet.svg)
 
@@ -75,7 +75,6 @@ Fontes: [`diagramas-de-estado/`](diagramas-de-estado).
 | Usuario | ATIVA | SUSPENSA | suspensão pelo administrador | — | RN34 |
 | Usuario | ATIVA | INATIVA | remoção de funcionário ou exclusão de conta | — | RN23 |
 | Pet | ATIVO, ARQUIVADO | removido | excluir | sem histórico | RN08 |
-| Pet | ATIVO, ARQUIVADO | FALECIDO | marcarComoFalecido | — | RN19 |
 | SolicitacaoServico | PENDENTE | ACEITA | aceitar | sem conflito | RN40 |
 | SolicitacaoServico | PENDENTE | RECUSADA | recusar | motivo informado | RN38 |
 | SolicitacaoServico | PENDENTE, ACEITA | CANCELADA | cancelar | horário não passou | RN38 |

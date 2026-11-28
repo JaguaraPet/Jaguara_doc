@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | MOD-01 · Modelo de Classes |
-| Versão | 1.3 |
+| Versão | 1.5 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -18,6 +18,8 @@
 | 1.1 | 01/11/2026 | Ricardo Guilhen | Questões QA-02 a QA-04 decididas (ADR-010): `Cliente` passa a ser classe própria da empresa, com conta opcional no Jaguara e pets vinculados. |
 | 1.2 | 14/11/2026 | Ricardo Guilhen | Consentimento do cliente da empresa sem conta (meio de coleta, evidência e link de revogação), `TermoUso.tipo`, enumerações `TipoTermo` e `MeioColeta` e restrição RC-31 (RN41, RN42). Tarefa JAG-216. |
 | 1.3 | 14/11/2026 | Ricardo Guilhen | Classe `IdentidadeExterna`, enumeração `ProvedorIdentidade`, `senhaHash` opcional e restrição RC-32 para o login social (RF46, ADR-012). Tarefa JAG-217. |
+| 1.4 | 01/12/2026 | Ricardo Guilhen | Classes da v1.0 que entraram depois de 14/11 (FotoPet, DoseRegistrada, Rotina, RegistroRotina, CuidadorDoDia, DispositivoPush, Avaliacao, AssinaturaEmpresa, ContaRecebimento, Demonstracao, ContestacaoCnpj), com os atributos do banco; o detalhe de cada coluna fica no MOD-03. |
+| 1.5 | 01/12/2026 | Ricardo Guilhen | Quadro das classes da v1.0 (seção 7.12), com produtos, pedidos, pacotes e diário da estadia, recursos ao mesmo tempo, visitas, planos mensais das empresas e a conta do Jaguara. |
 
 ## 1. Objetivo
 
@@ -82,7 +84,7 @@ Diagramas: `DC-nn`. Restrições de integridade: `RC-nn`. Questões em aberto: `
 | Pacote | Responsabilidade | Classes |
 |---|---|---|
 | `acesso` | Identidade, autenticação, sessões e controle de acesso. | `Usuario`, `Tutor`, `Administrador`, `EmpresaEnterprise`, `FuncionarioEnterprise`, `Endereco`, `Sessao`, `TokenAcesso`, `HistoricoSenha`, `PerfilAcesso`, `Permissao` |
-| `pet` | Cadastro do pet, responsáveis, compartilhamento, documentos, alergias e memorial. | `Pet`, `Especie`, `Raca`, `ResponsavelPet`, `CompartilhamentoPet`, `Memorial`, `ItemMemorial`, `DocumentoPet`, `AlergiaRestricao` |
+| `pet` | Cadastro do pet, responsáveis, compartilhamento, documentos e alergias. | `Pet`, `Especie`, `Raca`, `ResponsavelPet`, `CompartilhamentoPet`, `DocumentoPet`, `AlergiaRestricao` |
 | `saude` | Histórico clínico: vacinação, exames e tratamentos. | `RegistroClinico`, `Vacinacao`, `Exame`, `TratamentoMedicamentoso` |
 | `rotina` | Calendário, integração com calendários externos e alimentação. | `EventoCalendario`, `CalendarioExterno`, `PlanoAlimentar`, `RegistroAlimentacao` |
 | `notificacao` | Lembretes automáticos e preferências de envio. | `Notificavel`, `Notificacao`, `ConfiguracaoNotificacao` |
@@ -357,13 +359,11 @@ Animal de estimação acompanhado pela plataforma. Centro do domínio.
 | `castrado` | `Boolean` | 1 |  | Indica se é castrado |
 | `fotoUrl` | `String` | 0..1 |  | Foto de perfil |
 | `status` | `StatusPet` | 1 |  | Situação atual |
-| `dataFalecimento` | `Date` | 0..1 |  | Data do falecimento |
 
 Operações:
 
 - `arquivar()`
 - `excluir()`
-- `marcarComoFalecido(data : Date)`
 - `possuiHistorico() : Boolean`
 - `responsavelPrincipal() : Tutor`
 
@@ -411,26 +411,6 @@ Operações:
 - `permite(escopo : EscopoAcesso) : Boolean`
 - `revogar()`
 
-#### Memorial (classe)
-
-Página de homenagem a um pet falecido.
-
-| Atributo | Tipo | Mult. | Restrição | Descrição |
-|---|---|---|---|---|
-| `mensagem` | `String` | 1 |  | Texto principal |
-| `dataCriacao` | `DateTime` | 1 |  | Data de criação |
-| `publico` | `Boolean` | 1 |  | Indica se é visível por link |
-
-#### ItemMemorial (classe)
-
-Foto, texto ou homenagem publicada no memorial.
-
-| Atributo | Tipo | Mult. | Restrição | Descrição |
-|---|---|---|---|---|
-| `tipo` | `TipoItemMemorial` | 1 |  | Classificação |
-| `conteudo` | `String` | 0..1 |  | Texto |
-| `arquivoUrl` | `String` | 0..1 |  | Arquivo armazenado |
-| `dataRegistro` | `DateTime` | 1 |  | Data do registro |
 
 #### DocumentoPet (classe)
 
@@ -1010,6 +990,31 @@ Operações:
 
 - `exportarPdf() : Byte [0..*]`
 
+### 7.12 Classes da v1.0 (resumo)
+
+Classes que entraram depois do modelo inicial. Os atributos são os do banco; o detalhe de cada coluna, as chaves e as restrições ficam no dicionário do [MOD-03](MOD-03-modelo-de-dados.md).
+
+| Classe | Pacote | O que representa | Atributos principais |
+|---|---|---|---|
+| `FotoPet` | pet | Foto do álbum do pet | arquivoUrl, legenda, tiradaEm |
+| `DoseRegistrada` | saude | Dose de remédio dada (marcada no app) | dataHora, registradaPor |
+| `Rotina`, `RegistroRotina` | rotina | Rotina do pet (passeio, ração) e cada vez que foi feita | titulo, tipo, frequencia, horarios; feitoEm |
+| `CuidadorDoDia` | rotina | Quem cuida do pet no dia | data, responsavel |
+| `DispositivoPush` | notificacao | Aparelho que recebe as notificações | token, plataforma |
+| `Avaliacao` | atendimento | Nota e comentário do tutor depois do atendimento | nota, comentario, resposta |
+| `AssinaturaEmpresa` | financeiro | Plano Enterprise da empresa, com teste grátis e cobrança mensal | plano, status, testeAte, periodoAte, gatewayId |
+| `ContaRecebimento` | financeiro | Conta Mercado Pago da empresa conectada (OAuth) | contaGatewayId, tokenCifrado, expiraEm |
+| `Demonstracao` | administracao | Estabelecimento de exemplo de 48 horas | tipo, expiraEm |
+| `ContestacaoCnpj` | acesso | Pedido de quem diz ser dono de um CNPJ já cadastrado | motivo, status |
+| `Produto`, `Pedido`, `ItemPedido` | atendimento | Produtos da loja e a reserva do tutor ou a venda no balcão (RF64) | preco, estoque; codigo, status, entrega, total; quantidade, valorUnitario |
+| `PacoteDiarias`, `RegistroEstadia` | atendimento | Pacote de diárias do pet e o diário da estadia (RF63) | diariasTotal, diariasUsadas, valor; texto, fotoUrl |
+| `ServicoRecurso`, `AgendamentoRecurso` | atendimento | Recursos que o serviço ocupa ao mesmo tempo e a ocupação deles no agendamento (RF68) | servico, recurso; inicio, fim |
+| `SolicitacaoAdicional` | atendimento | Serviço pedido pelo tutor para depois do principal, na mesma visita (RF67) | ordem, servico |
+| `PlanoCliente`, `ItemPlanoCliente`, `AssinaturaCliente` | financeiro | Plano mensal da empresa, o que ele cobre e a assinatura de um pet (RF69, RN54) | nome, valorMensal; quantidadeMes; status, gatewayId, periodoAte |
+| `ConfiguracaoPagamento` | financeiro | Conta Mercado Pago do Jaguara, configurada na administração (RF70, RN56) | credenciais cifradas, taxaPlataforma, contaNome |
+
+O `Agendamento` ganhou `visitaId` (serviços da mesma visita) e a ligação com `AssinaturaCliente` (coberto pelo plano); o `Pagamento` pode ser da mensalidade de um plano (`AssinaturaCliente`) e o meio `MERCADO_PAGO` enquanto o tutor não paga na página do Mercado Pago; a `Assinatura` do PANTERA ganhou `gatewayId` (renovação automática).
+
 ## 8. Enumerações
 
 ![DC-08 · Enumerações](diagrama-de-classes/img/DC-08-enumeracoes.svg)
@@ -1020,7 +1025,7 @@ Operações:
 | `acesso` | `TipoToken` | CONFIRMACAO_EMAIL, RECUPERACAO_SENHA |
 | `acesso` | `TipoEmpresa` | CLINICA_VETERINARIA, PET_SHOP, HOTEL_PET, CRECHE, CASA_DE_CUIDADO |
 | `acesso` | `EscopoPerfil` | GLOBAL, EMPRESA |
-| `pet` | `StatusPet` | ATIVO, ARQUIVADO, FALECIDO |
+| `pet` | `StatusPet` | ATIVO, ARQUIVADO |
 | `pet` | `Sexo` | MACHO, FEMEA |
 | `pet` | `TipoResponsavel` | PRINCIPAL, ADICIONAL |
 | `pet` | `EscopoAcesso` | PERFIL_BASICO, VACINAS, EXAMES, MEDICAMENTOS, ALERGIAS, DOCUMENTOS, LINHA_DO_TEMPO, EDICAO_CLINICA |
@@ -1028,7 +1033,6 @@ Operações:
 | `pet` | `TipoDocumento` | RG_ANIMAL, CARTEIRA_VACINACAO, ATESTADO, RECEITA, LAUDO, PEDIGREE, OUTRO |
 | `pet` | `TipoAlergiaRestricao` | ALERGIA, RESTRICAO_ALIMENTAR, RESTRICAO_MEDICAMENTOSA, OUTRA |
 | `pet` | `Gravidade` | LEVE, MODERADA, GRAVE |
-| `pet` | `TipoItemMemorial` | FOTO, TEXTO, HOMENAGEM |
 | `saude` | `StatusTratamento` | ATIVO, FINALIZADO, SUSPENSO |
 | `rotina` | `TipoEvento` | CONSULTA, VACINA, MEDICAMENTO, EXAME, CIRURGIA, BANHO_TOSA, HOSPEDAGEM, COMPROMISSO, OUTRO |
 | `rotina` | `OrigemEvento` | MANUAL, AGENDAMENTO, CALENDARIO_EXTERNO |
@@ -1075,7 +1079,6 @@ Restrições que a notação gráfica não expressa. Escritas em OCL quando poss
 | RC-08 | `FuncionarioEnterprise` | perfil.escopo = EscopoPerfil::EMPRESA and perfil.dona = empregador | RN20 |
 | RC-09 | `Pet` | ResponsavelPet->select(r | r.ativo and r.tipo = TipoResponsavel::PRINCIPAL)->size() >= 1 or donos->exists(c | c.conta->isEmpty()) | RN09 |
 | RC-10 | `Pet` | possuiHistorico() implies excluir() não é permitido; usa-se arquivar() | RN08 |
-| RC-11 | `Pet` | memorial->notEmpty() implies status = StatusPet::FALECIDO | RN19 |
 | RC-12 | `Pet` | raca é escolhida da lista de Raca da Especie cadastrada | RN07 |
 | RC-13 | `Vacinacao` | consulta exibe apenas registros com valido = true | RN16 |
 | RC-14 | `TratamentoMedicamentoso` | status = StatusTratamento::ATIVO implies existem Notificacao agendadas; finalizar() cancela as pendentes | RN18 |
@@ -1118,7 +1121,7 @@ Restrições que a notação gráfica não expressa. Escritas em OCL quando poss
 | RF11 | Compartilhar perfil | CompartilhamentoPet |
 | RF12, RF13 | Vacinação | Vacinacao |
 | RF14 | Medicamentos | TratamentoMedicamentoso, Notificacao |
-| RF15 | Memorial | Memorial, ItemMemorial |
+| RF15 | Memorial | — (fora da v1.0) |
 | RF16 | Permissões de funcionários | PerfilAcesso, Permissao |
 | RF17 | Emitir BI | Consulta sobre Agendamento, Atendimento e Pagamento (sem classe própria) |
 | RF18 | Relatórios da empresa | Relatorio |
