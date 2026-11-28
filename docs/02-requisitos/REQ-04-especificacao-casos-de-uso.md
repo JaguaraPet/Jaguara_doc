@@ -1848,6 +1848,14 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O usuário tenta gerenciar exames com a sessão expirada. |  |
 | 2 |  | O sistema detecta o token inválido e redireciona para a tela de autenticação (JGR002). |
 
+**FA4. Alterar ou excluir exame (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário escolhe "alterar" ou "excluir" num exame do histórico. |  |
+| 2 |  | Para alterar, o sistema abre o exame com os dados atuais, inclusive laboratório e laudo, e valida como no registro (data não futura, laudo do próprio pet). Para excluir, pede confirmação. |
+| 3 |  | Na exclusão, o registro clínico é invalidado, não apagado, e sai do histórico; o laudo continua nos documentos do pet. A empresa precisa dos escopos de exames e de edição clínica (RN15, RN30), e a ação fica na auditoria. |
+
 <a id="uc-37"></a>
 
 ### UC-37 · Gerenciar Alergias e Restrições
