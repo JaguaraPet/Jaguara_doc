@@ -143,6 +143,8 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-46-01 | US-46 | RN15 | Must | Positivo | O tutor consentiu o compartilhamento opcional de dados | Revoga esse consentimento | O consentimento fica revogado com data e a ação é auditada |
 | CT-46-02 | US-46 | RN25 | Must | Negativo | O termo de uso é obrigatório | O tutor tenta revogá-lo | O sistema alerta que o serviço não pode ser prestado e oferece a exclusão da conta |
 | CT-46-03 | US-46 | RN42 | Must | Positivo | Entrou em vigor uma nova versão obrigatória dos termos de uso | O tutor acessa o app | O sistema pede o aceite da nova versão antes de liberar as demais telas |
+| CT-46-04 | US-46 | RN25 | Should | Positivo | A empresa quer encerrar a conta | Digita o nome da empresa e a senha e depois desiste | A exclusão fica marcada para 30 dias, com e-mail, e depois é desfeita |
+| CT-46-05 | US-46 | RN25 | Should | Positivo | A exclusão da empresa foi marcada há mais de 30 dias | A rotina diária roda | A conta fica inativa e anonimizada, a equipe perde o acesso e o histórico continua guardado |
 
 ## 4. Cobertura das regras de negócio
 
@@ -172,7 +174,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN22 | CT-18-02 |
 | RN23 | CT-19-02 |
 | RN24 | CT-20-02 |
-| RN25 | CT-21-02, CT-43-02, CT-46-02 |
+| RN25 | CT-21-02, CT-43-02, CT-46-02, CT-46-04, CT-46-05 |
 | RN26 | CT-22-02, CT-35-02 |
 | RN27 | CT-33-02, CT-38-02 |
 | RN28 | CT-23-02 |

@@ -2504,6 +2504,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O usuário clica em "Excluir Conta e Dados" e insere sua senha atual para confirmar a intenção. |  |
 | 1 |  | O sistema exige dupla confirmação por segurança, executa o protocolo de anonimização ou exclusão definitiva dos dados do usuário e de seus pets vinculados, e encerra a sessão ativa. |
+| 2 |  | Na conta da empresa, a dupla confirmação é o nome da empresa digitado e a senha. A exclusão fica marcada para 30 dias depois, com aviso por e-mail; até lá a conta funciona normalmente e o usuário pode desistir. Vencido o prazo, o sistema tira a empresa da busca e do app, cancela os agendamentos futuros e os pedidos em aberto, encerra o acesso da equipe e anonimiza os dados de contato, guardando atendimentos, pagamentos e CNPJ pelo prazo da lei. |
 
 **Fluxo Alternativo FA3. Nova versão de termo obrigatório (RN42)**
 
