@@ -106,6 +106,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-29-02 | US-29 | RN35 | Should | Negativo | O administrador edita um perfil global | Tenta salvar o perfil sem nenhuma permissão | O sistema rejeita a alteração |
 | CT-30-01 | US-30 | RN36 | Could | Positivo | O administrador está em gerenciar webhooks | Cadastra uma url https com segredo de assinatura | O webhook é salvo |
 | CT-30-02 | US-30 | RN36 | Could | Negativo | O administrador está em gerenciar webhooks | Cadastra uma url http sem autenticação | O sistema bloqueia o cadastro e informa o motivo |
+| CT-30-03 | US-30 | RN36 | Could | Positivo | Há uma integração com um webhook ligado | O administrador muda a URL do webhook, tenta excluir a integração, exclui o webhook e depois a integração | A URL muda, a integração em uso é recusada e, sem o webhook, a exclusão acontece |
 | CT-31-01 | US-31 | RN37 | Must | Positivo | O tutor configurou antecedência de 30 minutos para medicamentos | Chega a dose das 20h | O tutor recebe a notificação às 19h30 |
 | CT-31-02 | US-31 | RN37 | Must | Negativo | O serviço de push está indisponível | O sistema tenta enviar uma notificação | A falha é registrada e uma nova tentativa é agendada |
 | CT-32-01 | US-32 | RN01 | Must | Positivo | Não existe empresa com o cnpj informado | A empresa informa cnpj, e-mail e senha e confirma o e-mail | A conta da empresa fica ativa |
@@ -182,7 +183,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN33 | CT-27-02 |
 | RN34 | CT-28-02 |
 | RN35 | CT-29-02 |
-| RN36 | CT-30-02 |
+| RN36 | CT-30-02, CT-30-03 |
 | RN37 | CT-31-02 |
 | RN38 | CT-24-03, CT-42-02 |
 | RN39 | CT-44-02, CT-45-02 |

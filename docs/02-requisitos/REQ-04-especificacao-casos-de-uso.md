@@ -1385,7 +1385,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O administrador seleciona uma integração e clica em "Excluir". |  |
 | 2 |  | O sistema exibe uma janela de confirmação de exclusão. |
 | 3 | O administrador confirma a exclusão. |  |
-| 4 |  | O sistema remove a integração da base de dados e finaliza a operação. |
+| 4 |  | O sistema remove a integração da base de dados e finaliza a operação. Se algum webhook estiver ligado a ela, recusa e pede para excluir o webhook antes, para nenhum aviso ficar sem destino. |
 
 **Fluxo Alternativo FA1. Ausência de permissão na criação/edição (ramifica nos fluxos principais)**
 
