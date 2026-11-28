@@ -987,6 +987,15 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O cliente usa o link ou o código QR do comprovante, sem precisar de conta, ou pede à empresa, que registra a revogação no cadastro. |  |
 | 2 |  | O sistema grava a data de revogação, inativa o cliente, anonimiza os dados dele no Jaguara, exceto o que a empresa deve guardar por lei, e avisa a empresa (RN41). |
 
+**FA7. Alterar dados do cliente**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário seleciona "alterar" num cliente ativo. |  |
+| 2 |  | O sistema abre a tela do cliente com nome, e-mail, telefone e, se o consentimento estiver vigente, as observações; o CPF aparece só para leitura. |
+| 3 | O usuário corrige os dados e confirma. |  |
+| 4 |  | O sistema valida os dados (o nome é obrigatório; o pré-cadastro precisa manter o e-mail, RN41), grava a alteração na auditoria e volta à lista. |
+
 <a id="uc-22"></a>
 
 ### UC-22 · Visualizar Perfil do Pet
