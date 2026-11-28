@@ -118,6 +118,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-35-02 | US-35 | RN26 | Should | Negativo | A empresa não tem o escopo linha_do_tempo | O funcionário tenta abrir a linha do tempo | O sistema nega o acesso |
 | CT-36-01 | US-36 | RN15 | Should | Positivo | O tutor está nos exames do pet | Registra um hemograma com o laudo anexado | O exame aparece no histórico clínico |
 | CT-36-02 | US-36 | RN30 | Should | Negativo | O compartilhamento da empresa não inclui exames | O funcionário tenta registrar um exame | O sistema nega a operação |
+| CT-36-03 | US-36 | RN30 | Should | Positivo | O pet tem um hemograma registrado | O tutor corrige a data e o resultado e depois exclui o exame; a empresa sem escopo tenta excluir | O exame muda, a empresa é recusada e, depois da exclusão, o exame sai do histórico |
 | CT-37-01 | US-37 | RN15 | Should | Positivo | O tutor está nas alergias do pet | Registra alergia grave a dipirona | A alergia aparece em destaque no perfil do pet |
 | CT-37-02 | US-37 | RN30 | Should | Negativo | O perfil do funcionário não permite alterar dados clínicos | Ele tenta excluir uma alergia | O sistema nega a operação |
 | CT-38-01 | US-38 | RN20 | Must | Positivo | A empresa está no catálogo | Cadastra banho com preço e duração de 60 minutos | O serviço fica ativo no catálogo |
@@ -174,7 +175,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN27 | CT-33-02, CT-38-02 |
 | RN28 | CT-23-02 |
 | RN29 | CT-24-02, CT-24-04, CT-39-02 |
-| RN30 | CT-36-02, CT-37-02 |
+| RN30 | CT-36-02, CT-36-03, CT-37-02 |
 | RN31 | CT-25-02 |
 | RN32 | CT-26-02 |
 | RN33 | CT-27-02 |

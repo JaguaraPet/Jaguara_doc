@@ -62,7 +62,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF32 | Disparar notificações automáticas | RN37 | UC-31 | US-31 | Notificacao, ConfiguracaoNotificacao, Notificavel | CT-31-01, CT-31-02 |
 | RF33 | Gerenciar documentos do pet | RN15, RN25, RN26, RN31 | UC-34 | US-34 | DocumentoPet | CT-34-01, CT-34-02 |
 | RF34 | Consultar linha do tempo do pet | RN15, RN24, RN26, RN30, RN31 | UC-35 | US-35 | RegistroClinico, EventoCalendario, Atendimento | CT-35-01, CT-35-02 |
-| RF35 | Gerenciar exames do pet | RN15, RN24, RN25, RN26, RN30, RN31 | UC-36 | US-36 | Exame | CT-36-01, CT-36-02 |
+| RF35 | Gerenciar exames do pet | RN15, RN24, RN25, RN26, RN30, RN31 | UC-36 | US-36 | Exame | CT-36-01, CT-36-02, CT-36-03 |
 | RF36 | Gerenciar alergias e restrições | RN15, RN24, RN25, RN26, RN30, RN31 | UC-37 | US-37 | AlergiaRestricao | CT-37-01, CT-37-02 |
 | RF37 | Gerenciar catálogo de serviços | RN20, RN27, RN31 | UC-38 | US-38 | Servico | CT-38-01, CT-38-02 |
 | RF38 | Agendar serviço (empresa) | RN14, RN20, RN24, RN29, RN37 | UC-39 | US-39 | Agendamento, EventoCalendario, Notificacao | CT-39-01, CT-39-02 |
