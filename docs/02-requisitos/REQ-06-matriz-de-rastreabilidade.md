@@ -48,7 +48,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF18 | Emitir relatórios | RN22 | UC-18 | US-18 | Relatorio | CT-18-01, CT-18-02 |
 | RF19 | Gerenciar funcionários | RN23 | UC-19 | US-19 | FuncionarioEnterprise, PerfilAcesso, Sessao | CT-19-01, CT-19-02, CT-19-03 |
 | RF20 | Consultar pets vinculados | RN24 | UC-20 | US-20 | Pet, CompartilhamentoPet, Agendamento | CT-20-01, CT-20-02 |
-| RF21 | Gerenciar clientes | RN25, RN41 | UC-21 | US-21 | Cliente, Tutor, Pet, Consentimento, TermoUso | CT-21-01, CT-21-02, CT-21-03, CT-21-04, CT-21-05, CT-21-06, CT-21-07 |
+| RF21 | Gerenciar clientes | RN25, RN41 | UC-21 | US-21 | Cliente, Tutor, Pet, Consentimento, TermoUso | CT-21-01, CT-21-02, CT-21-03, CT-21-04, CT-21-05, CT-21-06, CT-21-07, CT-21-08 |
 | RF22 | Visualizar perfil do pet | RN26 | UC-22 | US-22 | Pet, CompartilhamentoPet | CT-22-01, CT-22-02 |
 | RF23 | Registrar serviços e atendimentos | RN27, RN28 | UC-23 | US-23 | Atendimento, ItemAtendimento, Agendamento, Servico | CT-23-01, CT-23-02 |
 | RF24 | Registrar atendimentos (descontinuado, incorporado ao RF23) | – | UC-23 | US-23 | – | – |
