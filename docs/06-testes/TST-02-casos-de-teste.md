@@ -76,6 +76,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-18-02 | US-18 | RN22 | Should | Negativo | O funcionário não tem permissão de relatórios | Tenta gerar um relatório | O sistema bloqueia a ação |
 | CT-19-01 | US-19 | RN23 | Must | Positivo | A empresa tem perfis de acesso definidos | Cadastra um funcionário com perfil válido e ele confirma o e-mail | O funcionário fica ativo com o perfil escolhido |
 | CT-19-02 | US-19 | RN23 | Must | Negativo | O funcionário está com sessão ativa | A empresa remove o funcionário | Todas as sessões dele são revogadas imediatamente |
+| CT-19-03 | US-19 | RN20 | Should | Positivo | O funcionário está com sessão ativa | A empresa corrige o nome e o cargo dele | Os dados mudam e a sessão dele continua valendo |
 | CT-20-01 | US-20 | RN24 | Should | Positivo | A empresa tem pets com agendamento ou compartilhamento ativo | O funcionário abre a lista de pets vinculados | O sistema lista somente esses pets |
 | CT-20-02 | US-20 | RN24 | Should | Negativo | O pet não tem atendimento nem compartilhamento com a empresa | O funcionário tenta abrir os dados do pet | O sistema nega o acesso |
 | CT-21-01 | US-21 | RN41 | Should | Positivo | O cliente assinou o termo de consentimento da empresa | O funcionário anexa a cópia digitalizada e completa o cadastro com nome, CPF e contato | O cliente é salvo com o consentimento registrado com a versão do termo, o meio de coleta e a prova |
@@ -161,7 +162,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN17 | CT-13-02 |
 | RN18 | CT-14-02 |
 | RN19 | CT-15-02 |
-| RN20 | CT-16-02 |
+| RN20 | CT-16-02, CT-19-03 |
 | RN21 | CT-17-02 |
 | RN22 | CT-18-02 |
 | RN23 | CT-19-02 |
