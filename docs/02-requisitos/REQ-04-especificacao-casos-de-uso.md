@@ -825,10 +825,10 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Passo | Ator | Sistema |
 |---|---|---|
 | FA01.1 | A empresa seleciona a opção de editar e escolhe o funcionário |  |
-| FA01.2 |  | O sistema exibe os dados atuais do funcionário |
+| FA01.2 |  | O sistema exibe os dados atuais do funcionário: nome e cargo numa janela; o perfil de acesso na própria lista. E-mail e CPF não mudam. |
 | FA01.3 | A empresa altera os dados |  |
 | FA01.4 |  | O sistema valida os dados e o perfil de acesso (RN20) |
-| FA01.5 |  | O sistema salva as alterações e exibe a confirmação |
+| FA01.5 |  | O sistema salva as alterações e exibe a confirmação. Só a troca de perfil encerra as sessões do funcionário, para valer na hora (RN20). |
 | FA01.6 |  | A operação é finalizada. |
 
 **Fluxo Alternativo 2 - Remover funcionário (ramifica no passo 3)**
