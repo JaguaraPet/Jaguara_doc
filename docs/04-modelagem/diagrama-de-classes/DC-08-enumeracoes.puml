@@ -35,7 +35,6 @@ package pet {
   enum StatusPet {
     ATIVO
     ARQUIVADO
-    FALECIDO
   }
   enum Sexo {
     MACHO
@@ -79,11 +78,6 @@ package pet {
     LEVE
     MODERADA
     GRAVE
-  }
-  enum TipoItemMemorial {
-    FOTO
-    TEXTO
-    HOMENAGEM
   }
 }
 
@@ -289,7 +283,6 @@ Sexo -[hidden]down- TipoResponsavel
 EscopoAcesso -[hidden]down- StatusCompartilhamento
 StatusCompartilhamento -[hidden]down- TipoDocumento
 TipoAlergiaRestricao -[hidden]down- Gravidade
-Gravidade -[hidden]down- TipoItemMemorial
 TipoEvento -[hidden]down- OrigemEvento
 OrigemEvento -[hidden]down- ProvedorCalendario
 CanalNotificacao -[hidden]down- StatusNotificacao

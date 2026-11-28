@@ -4,6 +4,8 @@ title DER-06 · Administração
 
 entity "usuario" as Usuario #EFEFEF
 entity "administrador" as Administrador #EFEFEF
+entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
+entity "tutor" as Tutor #EFEFEF
 entity "log_auditoria" as LogAuditoria {
   * id : uuid <<PK>>
   --
@@ -15,11 +17,14 @@ entity "log_auditoria" as LogAuditoria {
   * nivel : nivel_log
     ip_origem : varchar(255)
     autor_id : uuid <<FK>>
+    empresa_id : uuid
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "chamado_suporte" as ChamadoSuporte {
   * id : uuid <<PK>>
   --
-  * protocolo : varchar(255) <<UK>>
+  * protocolo : varchar(255)
   * titulo : varchar(255)
   * descricao : text
   * status : status_chamado
@@ -27,6 +32,8 @@ entity "chamado_suporte" as ChamadoSuporte {
     data_fechamento : timestamptz
   * solicitante_id : uuid <<FK>>
     atendente_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "intervencao_suporte" as IntervencaoSuporte {
   * id : uuid <<PK>>
@@ -36,6 +43,8 @@ entity "intervencao_suporte" as IntervencaoSuporte {
   * acao_executada : varchar(255)
   * chamado_id : uuid <<FK>>
   * executada_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "integracao" as Integracao {
   * id : uuid <<PK>>
@@ -47,6 +56,8 @@ entity "integracao" as Integracao {
     parametros : text
   * ativa : boolean
   * configurada_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "webhook" as Webhook {
   * id : uuid <<PK>>
@@ -58,6 +69,8 @@ entity "webhook" as Webhook {
   * ativo : boolean
   * configurado_por_id : uuid <<FK>>
     integracao_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "relatorio" as Relatorio {
   * id : uuid <<PK>>
@@ -69,14 +82,41 @@ entity "relatorio" as Relatorio {
   * formato : formato_relatorio
   * gerado_em : timestamptz
   * gerado_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
+entity "demonstracao" as Demonstracao {
+  * id : uuid <<PK>>
+  --
+  * empresa_id : uuid <<FK>>
+  * tutor_id : uuid <<FK>>
+  * codigo_tutor : char(64)
+    ip_origem : varchar(255)
+  * criado_em : timestamptz
+  * expira_em : timestamptz
+  * encerrada : boolean
+}
+entity "contestacao_cnpj" as ContestacaoCnpj {
+  * id : uuid <<PK>>
+  --
+  * cnpj : char(14)
+  * nome : varchar(255)
+  * email : varchar(255)
+    telefone : varchar(20)
+  * mensagem : varchar(2000)
+    resolvida_em : timestamptz
+  * criado_em : timestamptz
+}
+
 Usuario |o--o{ LogAuditoria
-Usuario ||--o{ ChamadoSuporte
 Administrador |o--o{ ChamadoSuporte
+Usuario ||--o{ ChamadoSuporte
 ChamadoSuporte ||--o{ IntervencaoSuporte
 Administrador ||--o{ IntervencaoSuporte
 Administrador ||--o{ Integracao
 Administrador ||--o{ Webhook
 Integracao |o--o{ Webhook
 Usuario ||--o{ Relatorio
+EmpresaEnterprise ||--o| Demonstracao
+Tutor ||--o{ Demonstracao
 @enduml

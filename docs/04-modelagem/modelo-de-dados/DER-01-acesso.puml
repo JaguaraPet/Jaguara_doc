@@ -5,7 +5,7 @@ title DER-01 · Acesso
 entity "usuario" as Usuario {
   * id : uuid <<PK>>
   --
-  * email : varchar(255) <<UK>>
+  * email : varchar(255)
     senha_hash : varchar(255)
     telefone : varchar(255)
   * status : status_conta
@@ -14,13 +14,19 @@ entity "usuario" as Usuario {
     bloqueado_ate : timestamptz
   * data_cadastro : timestamptz
   * perfil_id : uuid <<FK>>
+    totp_segredo_cifrado : bytea
+    totp_pendente_cifrado : bytea
+    totp_ativado_em : timestamptz
+  * codigos_recuperacao : text[]
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "tutor" as Tutor {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * nome : varchar(255)
   * cpf_cifrado : bytea
-  * cpf_hash : char(64) <<UK>>
+  * cpf_hash : char(64)
     data_nascimento : date
     endereco_cep : varchar(10)
     endereco_logradouro : varchar(120)
@@ -29,18 +35,23 @@ entity "tutor" as Tutor {
     endereco_bairro : varchar(120)
     endereco_cidade : varchar(120)
     endereco_uf : char(2)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "administrador" as Administrador {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * nome : varchar(255)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "empresa_enterprise" as EmpresaEnterprise {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
-  * cnpj : char(14) <<UK>>
+  * cnpj : char(14)
   * razao_social : varchar(255)
   * nome_fantasia : varchar(255)
+    logo_url : varchar(2048)
   * tipo : tipo_empresa
   * endereco_cep : varchar(10)
   * endereco_logradouro : varchar(120)
@@ -49,43 +60,68 @@ entity "empresa_enterprise" as EmpresaEnterprise {
   * endereco_bairro : varchar(120)
   * endereco_cidade : varchar(120)
   * endereco_uf : char(2)
+  * verificacao : status_verificacao
+    verificacao_motivo : varchar(500)
+    verificada_em : timestamptz
+    responsavel_nome : varchar(255)
+    cnae : char(7)
+    latitude : numeric(9, 6)
+    longitude : numeric(9, 6)
+    slug : varchar(80)
+    descricao : text
+    telefone_publico : varchar(20)
+    whatsapp : varchar(20)
+    instagram : varchar(60)
+    horario_funcionamento : varchar(255)
+  * formas_pagamento : text[]
+    politica_cancelamento : text
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "funcionario_enterprise" as FuncionarioEnterprise {
-  * id : uuid <<PK>>
+  * id : uuid <<PK, FK>>
   --
   * nome : varchar(255)
   * cpf_cifrado : bytea
-  * cpf_hash : char(64) <<UK>>
+  * cpf_hash : char(64)
     cargo : varchar(255)
   * ativo : boolean
   * empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "sessao" as Sessao {
   * id : uuid <<PK>>
   --
-  * token : varchar(255) <<UK>>
+  * token : varchar(255)
   * inicio : timestamptz
   * ultima_atividade : timestamptz
     dispositivo : varchar(255)
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "identidade_externa" as IdentidadeExterna {
   * id : uuid <<PK>>
   --
-  * provedor : provedor_identidade <<UK>>
-  * id_externo : varchar(255) <<UK>>
+  * provedor : provedor_identidade
+  * id_externo : varchar(255)
     email_provedor : varchar(255)
   * data_vinculo : timestamptz
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "token_acesso" as TokenAcesso {
   * id : uuid <<PK>>
   --
-  * token : varchar(255) <<UK>>
+  * token : varchar(255)
   * tipo : tipo_token
+  * criado_em : timestamptz
   * expira_em : timestamptz
   * utilizado : boolean
   * usuario_id : uuid <<FK>>
+  * atualizado_em : timestamptz
 }
 entity "historico_senha" as HistoricoSenha {
   * id : uuid <<PK>>
@@ -93,6 +129,8 @@ entity "historico_senha" as HistoricoSenha {
   * senha_hash : varchar(255)
   * criada_em : timestamptz
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "perfil_acesso" as PerfilAcesso {
   * id : uuid <<PK>>
@@ -101,29 +139,35 @@ entity "perfil_acesso" as PerfilAcesso {
     descricao : text
   * escopo : escopo_perfil
     empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "permissao" as Permissao {
   * id : uuid <<PK>>
   --
-  * codigo : varchar(255) <<UK>>
+  * codigo : varchar(255)
   * descricao : text
   * modulo : varchar(255)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
+entity "perfil_permissao" as PerfilPermissao {
+  * perfil_acesso_id : uuid <<PK, FK>>
+  * permissao_id : uuid <<PK, FK>>
+  --
+}
+
+PerfilAcesso ||--o{ Usuario
+Usuario ||--o{ Tutor
+Usuario ||--o{ Administrador
+Usuario ||--o{ EmpresaEnterprise
 EmpresaEnterprise ||--o{ FuncionarioEnterprise
+Usuario ||--o{ FuncionarioEnterprise
 Usuario ||--o{ Sessao
 Usuario ||--o{ IdentidadeExterna
 Usuario ||--o{ TokenAcesso
 Usuario ||--o{ HistoricoSenha
-PerfilAcesso ||--o{ Usuario
 EmpresaEnterprise |o--o{ PerfilAcesso
-Usuario ||--o| Tutor
-Usuario ||--o| Administrador
-Usuario ||--o| EmpresaEnterprise
-Usuario ||--o| FuncionarioEnterprise
-entity "perfil_permissao" as PerfilPermissao {
-  * perfil_acesso_id : uuid <<PK, FK>>
-  * permissao_id : uuid <<PK, FK>>
-}
 PerfilAcesso ||--o{ PerfilPermissao
 Permissao ||--o{ PerfilPermissao
 @enduml

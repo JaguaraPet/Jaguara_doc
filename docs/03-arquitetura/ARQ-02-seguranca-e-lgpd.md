@@ -20,6 +20,7 @@
 | 2.0 | 14/11/2026 | Ricardo Guilhen | Gaps da avaliação de 10/11: classificação dos dados, dados dos pets, criptografia em repouso e de backups, CPF cifrado e mascarado, suboperadores e transferência internacional, registro das operações de tratamento, RIPD revisado e prazos de incidente. |
 | 2.1 | 14/11/2026 | Ricardo Guilhen | Ligação com os textos jurídicos (JUR-02, JUR-03 e JUR-04) e a regra RN41. |
 | 2.2 | 14/11/2026 | Ricardo Guilhen | Sessões e controle de acesso alinhados à ADR-012 e provedores de login social na lista de serviços externos. |
+| 2.3 | 01/12/2026 | Ricardo Guilhen | Controles da v1.0: verificação em duas etapas (TOTP) obrigatória na conta da empresa, segredo e códigos de recuperação protegidos, cadastro seguro com CNPJ conferido, atividade da equipe na auditoria e tokens do Mercado Pago das empresas cifrados; suboperadores da v1.0 (Mercado Pago, BrasilAPI, Anthropic, Google). |
 
 ## 1. Objetivo
 
@@ -79,7 +80,7 @@ Na dúvida, vale o nível mais alto. Um dado novo só entra no modelo com o nív
 | Logs e auditoria | Ações, IP, data | Interno | Segurança e auditoria (RN31) | Legítimo interesse (IX) | 1 ano; logs críticos 5 anos |
 | Marketing | Preferências de comunicação | Confidencial | Ofertas e novidades | Consentimento (I) | Até revogação |
 
-Os prazos de retenção são propostas para validação jurídica antes do lançamento (QA-02).
+Os prazos de retenção são propostas para validação jurídica antes do lançamento (QA-02). A v1.0 ainda não apaga dados por prazo: ela anonimiza a conta quando o titular pede a exclusão (UC-46), e é isso que a [política de privacidade 1.0 (JUR-03)](../08-juridico/JUR-03-politica-de-privacidade.md) promete. Os prazos desta tabela ficam como alvo de uma rotina de limpeza numa versão seguinte.
 
 ## 5. Dados dos pets
 
@@ -92,7 +93,6 @@ O animal não é titular de dados, mas quase tudo que se guarda sobre ele identi
 | Documentos (receitas, laudos, carteira de vacina) | Trazem nome, endereço e às vezes o CPF do tutor | Nível Restrito; armazenamento privado com URL assinada de leitura de 5 minutos, gerada só depois de checar a permissão (RN15, RN26); arquivo cifrado no armazenamento |
 | Histórico clínico, vacinas e medicamentos | Mostra rotina, gastos e condição financeira da família | Acesso por posse, responsável ou compartilhamento com escopo; leitura por empresa registrada em `LogAuditoria` |
 | Agenda e eventos | Mostram horários em que a família está fora de casa | Títulos de eventos enviados ao calendário externo sem dado de saúde; só com autorização (RN13) |
-| Memorial | Conteúdo afetivo sobre o animal falecido | Visível só ao tutor e a quem ele compartilhar |
 
 Regras do ciclo de vida:
 
@@ -100,14 +100,13 @@ Regras do ciclo de vida:
 2. **Assistente virtual:** recebe só espécie, raça, idade e alergias do pet da conversa ([ARQ-03](ARQ-03-integracoes.md), 3.5).
 3. **Exclusão da conta do tutor:** pets, fotos e documentos são excluídos ou anonimizados com o tutor (UC-46). O registro de atendimento feito por uma empresa é dela, como controladora, e fica com ela pelo prazo que ela definir conforme as normas do CFMV sobre prontuário; o Jaguara mantém essa cópia apenas no espaço da empresa e sem ligação com a conta excluída.
 4. **Pet cadastrado pela empresa para cliente sem conta:** é dado da empresa (controladora). Se o cliente criar conta depois, o pet só passa para a conta do tutor com o aceite dele ([ADR-010](adr/ADR-010-decisoes-de-dominio.md), item 3).
-5. **Pet falecido:** os dados seguem as regras acima até o tutor excluí-los; as notificações agendadas do pet são canceladas (DE-02).
 
 ## 6. Criptografia e proteção em repouso
 
 | Camada | Proteção | Chave |
 |---|---|---|
 | Disco da VPS e volume do PostgreSQL | Criptografia de disco do provedor ou LUKS | Gerida pelo provedor ou pelo time, fora do servidor |
-| Colunas de nível Restrito | AES-256-GCM na aplicação, antes de gravar: `cpf_cifrado`, credenciais de integração, tokens de calendário | Chave de dados por ambiente, em variável de ambiente do CapRover, com versão gravada junto ao valor cifrado para permitir rotação |
+| Colunas de nível Restrito | AES-256-GCM na aplicação, antes de gravar: `cpf_cifrado`, credenciais de integração, tokens de calendário, tokens do Mercado Pago das empresas e o segredo da verificação em duas etapas (`totp_segredo_cifrado`); os códigos de recuperação ficam só como hash | Chave de dados por ambiente, em variável de ambiente do CapRover, com versão gravada junto ao valor cifrado para permitir rotação |
 | Busca e unicidade de CPF | Índice cego `cpf_hash` = HMAC-SHA256 do CPF normalizado com segredo próprio; a unicidade (RN01) usa o hash e nunca o CPF em claro | Segredo do HMAC separado da chave de dados |
 | Senhas | Argon2id com sal por usuário ([ADR-009](adr/ADR-009-autenticacao-e-autorizacao.md)) | Não se aplica |
 | Arquivos (fotos e documentos) | *Bucket* privado com criptografia do lado do servidor; sem listagem pública | Chave do provedor de armazenamento |
@@ -147,12 +146,13 @@ O Jaguara só envia a cada serviço o mínimo necessário para a finalidade. A e
 | Hospedagem (VPS e PostgreSQL) | Todos | Executar a plataforma | Brasil (requisito na escolha do provedor) | Contrato de serviço; seção 6 |
 | Armazenamento de arquivos | Fotos e documentos | Guardar arquivos | Brasil, de preferência | Contrato; *bucket* privado |
 | Gateway de pagamento | Nome, e-mail e CPF do pagador, valor | Cobrança (RF43, RF44) | Brasil | Contrato do gateway, que é controlador dos dados de pagamento que coleta |
-| Calendário externo (Google, Microsoft) | Título, data e local dos eventos, sem dado de saúde | Sincronizar agenda (RN13) | Exterior | Pedido e autorização do próprio titular via OAuth (art. 33, VIII e IX) e termos do provedor |
+| Calendário externo (Google) | Título, data e local dos eventos, sem dado de saúde | Sincronizar agenda (RN13) | Exterior | Pedido e autorização do próprio titular via OAuth (art. 33, VIII e IX) e termos do provedor |
 | E-mail transacional | E-mail e texto da mensagem | Confirmação de conta, recuperação de senha e avisos | Exterior, em geral | Cláusulas-padrão contratuais da ANPD (art. 33, II, b; Resolução CD/ANPD nº 19/2024) |
 | *Push* (Expo, FCM e APNs) | Token do dispositivo e texto da notificação, sem dado de saúde nem CPF | Lembretes e avisos (RN37) | Exterior | Cláusulas-padrão contratuais; texto mínimo, como "Lembrete de medicamento do Thor" |
-| Provedor de IA do assistente | Espécie, raça, idade e alergias do pet e o texto da conversa | Assistente virtual (RF42) | Exterior | Cláusulas-padrão contratuais; contrato sem retenção e sem uso dos dados para treino; aviso ao tutor para não digitar dados pessoais |
+| Provedor de IA do assistente (Anthropic) | Dados do pet escolhido na conversa (nome, espécie, raça, idade, sexo, castração, peso, alergias, vacinas, medicamentos em uso, rotinas e próximos agendamentos) e o texto da conversa; nada do tutor | Assistente virtual (RF42) | Exterior | Cláusulas-padrão contratuais; contrato sem retenção e sem uso dos dados para treino; aviso ao tutor para não digitar dados pessoais |
 | Login social (Google, Apple) | Recebem o evento de login iniciado pelo titular; enviam ao Jaguara nome, e-mail e identificador | Login opcional de tutores (RF46) | Exterior | Escolha do próprio titular, para executar o contrato a pedido dele (art. 33, IX) |
 | Lojas e Expo EAS | Nenhum dado da plataforma | Distribuir o app | Exterior | Não se aplica |
+| BrasilAPI (consulta de CNPJ e de CEP) | CNPJ da empresa e CEP do endereço, sem dado de pessoa física | Cadastro seguro (RF55) e busca por perto | Brasil | Dados públicos da Receita Federal e dos Correios |
 
 A lista atualizada de suboperadores fica na política de privacidade. Incluir ou trocar um suboperador exige atualizar esta tabela, avisar as empresas Enterprise com 30 dias de antecedência (termos da Enterprise) e revisar o RIPD.
 
@@ -180,12 +180,12 @@ O registro é revisto junto com o RIPD (seção 11).
 
 | Área ASVS | Controle no Jaguara | Requisito |
 |---|---|---|
-| V2 Autenticação | Argon2id; senha mínima de 8 caracteres verificada contra listas de senhas vazadas; bloqueio após 5 falhas; recuperação com token de uso único de 2 h | RN03, RN05, RN06 |
+| V2 Autenticação | Argon2id; senha mínima de 8 caracteres verificada contra listas de senhas vazadas; bloqueio após 5 falhas; recuperação com token de uso único de 2 h; verificação em duas etapas por aplicativo autenticador (TOTP, RFC 6238), obrigatória na conta da empresa, com dez códigos de recuperação de uso único | RN03, RN05, RN06, RN48 |
 | V3 Sessão | Access token de 15 min; refresh token rotativo vinculado à `Sessao`; expiração por inatividade de 4 h, verificada na renovação; revogação imediata pela lista de sessões revogadas no Redis ([ADR-012](adr/ADR-012-camada-de-acesso-e-login-social.md)) | RN04, RN23 |
 | V4 Controle de acesso | *Guards* globais com RBAC por rota e negação por padrão; teste automatizado que falha se uma rota não declarar `@Publica()` ou `@Permissoes()`; verificação de posse e de compartilhamento em cada consulta de pet | RN20, RN24, RN26, RN30 |
 | V5 Validação | DTOs validados; consultas parametrizadas (Prisma); saída escapada no frontend; tipo e tamanho de arquivo checados (PDF, JPEG, PNG, até 10 MB) | RNF01 |
 | V6 Criptografia | TLS 1.2 ou superior; AES-256-GCM nas colunas de nível Restrito; índice cego HMAC-SHA256 para CPF; backups cifrados; chaves fora do repositório e com rotação anual (seção 6) | RNF01, RNF07 |
-| V7 Erros e logs | Erros sem detalhes internos; logs estruturados sem senha, token, CPF ou dado de saúde | RN31 |
+| V7 Erros e logs | Erros sem detalhes internos; logs estruturados sem senha, token, CPF ou dado de saúde; toda ação que muda dados feita pela conta da empresa ou por funcionário fica na auditoria com autor, data, hora e empresa (atividade da equipe) | RN31, RN49 |
 | V8 Proteção de dados | Classificação da seção 3; minimização (CPF só onde a regra exige); CPF mascarado; arquivos com URL assinada de curta duração; metadados de fotos removidos | LGPD |
 | V9 Comunicação | HSTS; CORS restrito às origens do app e da web | RNF01 |
 | V10 Código malicioso | `npm audit` e Dependabot na CI | RNF01 |

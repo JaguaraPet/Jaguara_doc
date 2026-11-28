@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-04 · Especificação de casos de uso |
-| Versão | 2.4 |
+| Versão | 3.5 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -23,6 +23,9 @@
 | 2.2 | 14/11/2026 | Ricardo Guilhen | Histórias de usuário (REQ-05) e referências ao REQ-00 e ao REQ-02 de volta com a documentação completa. |
 | 2.3 | 14/11/2026 | Ricardo Guilhen | Aceite dos termos no UC-01 e no UC-32 (RN42); UC-21 com coleta presencial ou por link, pré-cadastro pendente e revogação sem conta (RN41); UC-46 com nova versão de termo obrigatório. |
 | 2.4 | 14/11/2026 | Ricardo Guilhen | Login social: FA3 do UC-01 e FA04 do UC-02 (RF46, ADR-012). |
+| 3.3 | 01/12/2026 | Ricardo Guilhen | Casos de uso da v1.0 que entraram depois de 14/11 (UC-47 a UC-60); RF55 no UC-32 e RF57 no UC-44; UC-15 fora da v1.0. |
+| 3.4 | 01/12/2026 | Ricardo Guilhen | UC-61 (estadias por diária), UC-62 (produtos sem marketplace) e UC-63 (receber no local com prova); UC-44 paga pedidos, pacotes e adicionais, antes, no dia ou depois; UC-47 com a escolha do tipo de estabelecimento; UC-16 com o perfil Administrador. |
+| 3.5 | 01/12/2026 | Ricardo Guilhen | UC-64 (planos mensais) e UC-65 (receita e conta do Jaguara); UC-44 pela página do Mercado Pago; visita com vários serviços em UC-39, UC-40 e UC-41; recursos ao mesmo tempo em UC-38; testes de 26/11: histórico completo de cada cartão no UC-22 (FA4), turma da creche e entrada e saída da diária no UC-38 (FA9 e FA10), aceite numa janela com mais profissionais e recursos no UC-41 (FA8) e diária pelo dia, turma do pet e atendimento durante a estadia no UC-61 (FA3 e FA4); testes de 27/11: valor e atendimento na linha do tempo (UC-35 FA3), Hospedagem e creche numa tela própria (UC-38 FA11), pedido aberto pelo cartão com o valor (UC-41 FA9), resposta da empresa ao reembolso (UC-45 FA3), serviços durante a estadia com o horário escolhido pela empresa (UC-61 FA5) e estoque com entrada, saída, contagem e histórico (UC-62 FA4). |
 
 ## 1. Objetivo
 
@@ -55,7 +58,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | [UC-12](#uc-12) | Visualizar vacinação | RF12 | Must |
 | [UC-13](#uc-13) | Cadastrar vacinação | RF13 | Must |
 | [UC-14](#uc-14) | Gerenciar medicamentos | RF14 | Must |
-| [UC-15](#uc-15) | Gerenciar memorial de pet | RF15 | Could |
+| [UC-15](#uc-15) | Gerenciar memorial de pet (fora da v1.0) | RF15 | Won't |
 | [UC-16](#uc-16) | Gerenciar permissões dos funcionários | RF16 | Must |
 | [UC-17](#uc-17) | Emitir BI | RF17 | Could |
 | [UC-18](#uc-18) | Emitir Relatórios | RF18 | Should |
@@ -87,6 +90,25 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | [UC-44](#uc-44) | Realizar Pagamento (tutor) | RF43 | Should |
 | [UC-45](#uc-45) | Gerenciar Pagamentos | RF44 | Should |
 | [UC-46](#uc-46) | Gerenciar Privacidade e Consentimentos | RF45 | Must |
+| [UC-47](#uc-47) | Experimentar a demonstração | RF47 | Should |
+| [UC-48](#uc-48) | Ver o dia da clínica | RF48 | Should |
+| [UC-49](#uc-49) | Lembrar e confirmar o agendamento | RF49 | Should |
+| [UC-50](#uc-50) | Manter o perfil público e a página da empresa | RF50 | Should |
+| [UC-51](#uc-51) | Criar rotinas e acompanhar o dia do pet | RF51 | Should |
+| [UC-52](#uc-52) | Avaliar o atendimento | RF52 | Should |
+| [UC-53](#uc-53) | Importar clientes de uma planilha | RF53 | Could |
+| [UC-54](#uc-54) | Assinar o plano da empresa | RF54 | Should |
+| [UC-55](#uc-55) | Entrar com verificação em duas etapas | RF56 | Should |
+| [UC-56](#uc-56) | Guardar o álbum e celebrar o pet | RF58 | Could |
+| [UC-57](#uc-57) | Avisar que o pet se perdeu | RF59 | Could |
+| [UC-58](#uc-58) | Configurar a aparência e as preferências | RF60 | Could |
+| [UC-59](#uc-59) | Manter os próprios dados | RF61 | Should |
+| [UC-60](#uc-60) | Acompanhar a atividade da equipe | RF62 | Should |
+| [UC-61](#uc-61) | Hospedar e cuidar por diária | RF63 | Should |
+| [UC-62](#uc-62) | Vender produtos sem marketplace | RF64 | Should |
+| [UC-63](#uc-63) | Receber no local | RF65 | Must |
+| [UC-64](#uc-64) | Gerenciar planos mensais | RF69 | Should |
+| [UC-65](#uc-65) | Administrar a receita e a conta do Jaguara | RF70 | Must |
 
 ## 4. Especificações
 
@@ -205,7 +227,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Prioridade | Must |
 | Objetivo | Permite que o usuário redefina a sua senha de acesso por meio de um link de recuperação enviado por e-mail. |
 | Atores | Todos os usuários (Usuário-tutor, usuário-empresa, usuário-funcionário), sistema |
-| Pré-condições | O usuário deve estar cadastrado na plataforma e se encontrar na tela de login. |
+| Pré-condições | O usuário deve estar cadastrado na plataforma e se encontrar na tela de login ou, com a conta aberta, em Configurações. |
 | Pós-condições (garantia de sucesso) | Senha redefinida, token marcado como utilizado e senha anterior registrada no histórico. |
 | Classes envolvidas | Usuario, TokenAcesso, HistoricoSenha |
 | História de usuário | [US-03](REQ-05-historias-de-usuario.md#us-03) |
@@ -235,6 +257,8 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | FA02-1 |  | O sistema identifica que a senha informada está entre as três últimas utilizadas (RN06) |
 | FA02-2 |  | O sistema exibe mensagem de erro |
 | FA02-3 |  | O sistema retorna ao passo 8 do fluxo principal |
+| FA03-1 | O usuário com a conta aberta seleciona "Trocar senha" em Configurações |  |
+| FA03-2 |  | O sistema usa o e-mail da conta, sem pedir a senha nova na tela, e segue do passo 4 do fluxo principal |
 
 <a id="uc-04"></a>
 
@@ -313,6 +337,16 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O tutor solicita a remoção que deixaria o pet sem responsável principal |  |
 | 2 |  | O sistema impede a operação (RN09) |
 | 3 |  | O sistema retorna ao passo 4 do fluxo principal |
+
+**Fluxo Alternativo FA1. Pet sitter por um período (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O responsável principal informa o e-mail da conta Jaguara do pet sitter, o período (de hoje em diante, até 60 dias) e o que ele vê além de rotinas e remédios: alimentação, peso, saúde (vacinas, alergias e exames) e documentos. |  |
+| 2 |  | O sistema recusa e-mail sem conta de tutor, quem já é responsável e período que encosta em outro convite da mesma pessoa; avisa o pet sitter no app e por e-mail. |
+| 3 | O pet sitter aceita ou recusa no Início do app. |  |
+| 4 |  | Aceito, no período o pet aparece no Início do sitter com "Cuidando até"; ele marca rotinas, dá as doses e, conforme o liberado, registra refeição e peso e vê a saúde e os documentos. Não edita o pet, não compartilha nem mexe nos responsáveis. A família vê quem fez. |
+| 5 |  | No dia seguinte ao fim, o acesso acaba e os dois são avisados; o principal pode encerrar antes (o acesso cai na hora). |
 
 <a id="uc-06"></a>
 
@@ -398,7 +432,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Atores | Usuário-tutor, sistema |
 | Pré-condições | O tutor deve estar autenticado e possuir um pet cadastrado. |
 | Pós-condições (garantia de sucesso) | Refeição ou plano alimentar registrado; alerta emitido quando o limite diário é excedido. |
-| Classes envolvidas | PlanoAlimentar, RegistroAlimentacao |
+| Classes envolvidas | PlanoAlimentar, RegistroAlimentacao, RegistroPeso |
 | História de usuário | [US-08](REQ-05-historias-de-usuario.md#us-08) |
 
 **Fluxo principal**
@@ -417,6 +451,34 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 |  | O sistema identifica que o limite diário de alimentação foi ultrapassado |
 | 2 |  | O sistema exibe alerta ao tutor (RN12) |
 | 3 | O tutor confirma ou cancela o registro |  |
+
+**Fluxo Alternativo FA2. Registrar o peso (ramifica no passo 2)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor seleciona registrar peso e informa o peso em kg e o dia (padrão, hoje) |  |
+| 2 |  | O sistema recusa peso fora de 0 a 200 kg, com mais de duas casas decimais ou num dia futuro |
+| 3 |  | O sistema grava um peso por dia (pesar de novo no mesmo dia troca o daquele dia) e atualiza o peso do cadastro do pet com o mais recente |
+| 4 |  | O sistema mostra a curva de peso no período escolhido, o peso atual, quem pesou e a diferença para a pesagem anterior, sem classificar o peso (a avaliação é do veterinário) |
+
+**Fluxo Alternativo FA3. Pesar pela rotina "Pesar o pet" (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor cria a rotina pelo modelo **Pesar o pet** (todo mês, por padrão). |  |
+| 2 |  | No dia da rotina, a tela Hoje mostra o botão **Pesar** no lugar de **Feito**. |
+| 3 | O tutor toca **Pesar** e informa o peso. |  |
+| 4 |  | O sistema registra o peso e marca a rotina do dia como feita. |
+
+**Fluxo Alternativo FA4. Quando a ração acaba (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor informa o tamanho do pacote (kg) e quando abriu e escolhe a loja padrão (uma loja do Jaguara onde é cliente e que vende ração; vem marcada a do último pedido) ou "Nenhuma, só avisar". |  |
+| 2 |  | O sistema usa o consumo do dia informado, a meta do plano alimentar ou a média das refeições de pelo menos 3 dias; sem nenhum, pede os gramas por dia. |
+| 3 |  | O sistema mostra quando a ração acaba e agenda o lembrete "Comprar ração" 5 dias antes, às 9h, com a loja padrão (que abre os produtos dela) ou só o aviso. |
+| 4 | Ao abrir outro pacote, o tutor toca **Abri um pacote novo**. |  |
+| 5 |  | O sistema recomeça a conta e o lembrete a partir de hoje. |
 
 <a id="uc-09"></a>
 
@@ -533,6 +595,21 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O compartilhamento viola as permissões definidas. |  |
 | 2 |  | O sistema impede a operação. |
+
+**Fluxo Alternativo FA2. Compartilhar o dia a dia com uma empresa (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor marca, além da saúde, o **peso**, a **alimentação** e as **rotinas** do pet. |  |
+| 2 |  | O sistema aceita esses escopos (PESO, ALIMENTACAO e ROTINAS) só quando o destinatário é uma empresa; por e-mail, recusa com a mensagem de que valem só para empresas. |
+| 3 |  | A empresa passa a ver, só para ler, a curva de peso, o plano alimentar com as refeições dos últimos 7 dias e as rotinas ativas; desmarcado, nada disso aparece para ela. |
+
+**Fluxo Alternativo FA3. Ficha para quem cuida por e-mail (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor compartilha por e-mail com um pet sitter ou parente, marca **Rotinas**, **Alimentação** e **Peso** e escreve um **Recado para quem cuida**. |  |
+| 2 |  | O sistema manda o e-mail com o recado; a página do link mostra o recado, as rotinas ativas, o plano alimentar e as últimas pesagens, só para ler. Sintomas e cio continuam só para empresas. |
 
 <a id="uc-12"></a>
 
@@ -1038,6 +1115,27 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 2 |  | O sistema identifica que o usuário não tem permissão para aquele pet. |
 | 3 |  | O sistema nega o acesso ao perfil (RN26 – Acesso ao Perfil do Pet). |
 
+**Fluxo Alternativo FA2. Ver o dia a dia liberado (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Com os escopos PESO, ALIMENTACAO ou ROTINAS liberados pelo tutor, o sistema mostra a aba **Dia a dia** com a curva de peso, a alimentação e as rotinas, cada parte só se liberada. |
+| 2 | O usuário consulta o dia a dia. |  |
+| 3 |  | O sistema não oferece registro nem alteração: o dia a dia é da família, que registra pelo app. |
+
+**Fluxo Alternativo FA3. Sintomas e cio liberados (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Com os escopos SINTOMAS ou CIO, a aba **Dia a dia** mostra os sintomas dos últimos 90 dias (com foto e intensidade) e os ciclos do cio com a média, só para ler; na curva de peso, os pontos pesados na clínica aparecem em outra cor. |
+
+**Fluxo alternativo FA4. Histórico completo de um cartão (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário clica num cartão das abas Saúde ou Dia a dia (peso, alimentação, rotinas, sintomas, cio, vacinas, exames, medicamentos ou alergias). |  |
+| 2 |  | O sistema abre uma janela com o histórico inteiro daquilo, sem o corte de 7 e 90 dias do cartão: a tabela, a curva no caso do peso, e filtros de período, de tipo (quem pesou, intensidade, situação, gravidade) e busca. Passeios vêm com data, tempo e distância, ainda sem o trajeto. |
+
 <a id="uc-23"></a>
 
 ### UC-23 · Registrar Serviços e Atendimentos
@@ -1093,6 +1191,14 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O usuário tenta concluir o registro com a sessão inativa. |  |
 | 2 |  | O sistema detecta a expiração do token de acesso e redireciona para a tela de autenticação (JGR002). |
 
+**Fluxo Alternativo FA2. Pesar o pet no atendimento (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário informa o **Peso do pet hoje** (opcional), visível só quando o tutor liberou a edição clínica (ou o pet é de cliente sem conta). |  |
+| 2 |  | O sistema valida o peso (até 200 kg, duas casas) e grava o atendimento. |
+| 3 |  | O peso entra na curva de peso do tutor marcado como pesado na clínica (outra cor no gráfico) e troca o peso do mesmo dia; sem a edição clínica, a API recusa. |
+
 <a id="uc-24"></a>
 
 ### UC-24 · Controlar agenda
@@ -1146,7 +1252,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 2 |  | O sistema verifica se o agendamento ainda está ativo e habilita a edição de horário, profissional e recurso. |
 | 3 | O usuário altera os dados e confirma. |  |
 | 4 |  | O sistema verifica conflitos de agenda (RN14, RN29). |
-| 5 |  | O sistema atualiza o agendamento e notifica o tutor (JGR031). |
+| 5 |  | O sistema atualiza o agendamento e notifica o tutor (JGR031). Se o pet tem tutor com conta e o horário mudou, o novo horário fica esperando o aceite dele no app (FA15); a agenda mostra "esperando o tutor". |
 | 6 |  | O fluxo retorna ao passo 2 do fluxo principal. |
 
 **FA4. Conflito na edição (ramifica no FA3, passo 4)**
@@ -1247,6 +1353,16 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O sistema identifica que não há horários de atuação cadastrados para o período. |  |
 | 2 |  | O sistema exibe a mensagem "Nenhum horário de atuação cadastrado" e oferece a opção de cadastro (FA7). |
 | 3 |  | A operação é finalizada. |
+
+**FA15. Tutor responde à remarcação (ramifica no FA3, passo 5)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O sistema mostra ao tutor, no compromisso (Início e Agenda do app), o horário antigo e o novo, com "Aceitar novo horário" e "Não posso". |
+| 2 | O tutor aceita o novo horário. |  |
+| 3 |  | O sistema tira a marca de espera, registra a presença como confirmada e avisa a empresa. |
+| 4 | Ou o tutor escolhe "Não posso" e confirma. |  |
+| 5 |  | O sistema cancela o agendamento (e a solicitação de origem, RN38), libera o horário e avisa a empresa. O tutor pode pedir outro horário (UC-40). |
 
 <a id="uc-25"></a>
 
@@ -1593,6 +1709,20 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 5b |  | O sistema registra a falha. |
 | 5c |  | O sistema agenda nova tentativa. |
 
+**FA1. Vários canais e horários**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário escolhe, para o tipo de compromisso, mais de um canal (celular e e-mail) e até 5 antecedências (por exemplo, 1 dia antes e na hora), ou um tempo próprio de até 7 dias. |  |
+| 2 |  | O sistema gera uma notificação para cada antecedência e cada canal, sem repetir, e ignora as que já passaram. |
+
+**FA2. Lembrar mais tarde**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário toca em "Lembrar em 15 min" no aviso do celular ou em "Em 15 min" ou "Em 1 h" na lista de avisos recebidos. |  |
+| 2 |  | O sistema agenda o mesmo aviso, pelo mesmo canal, para depois do tempo pedido (de 5 minutos a 1 dia). Só o dono do aviso adia, e só um aviso já entregue. |
+
 <a id="uc-32"></a>
 
 ### UC-32 · Cadastrar usuário enterprise
@@ -1600,7 +1730,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Campo | Valor |
 |---|---|
 | Identificador | UC-32 (planilha: JGR032) |
-| Requisito | RF01 |
+| Requisito | RF01, RF55 |
 | Regras de negócio | RN01, RN02, RN42 |
 | Prioridade | Must |
 | Objetivo | Permitir o cadastro de um usuário-empresa na plataforma, com conta ativada após a confirmação do e-mail. |
@@ -1796,6 +1926,23 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O usuário tenta acessar a linha do tempo com a sessão inativa. |  |
 | 2 |  | O sistema detecta a inatividade e redireciona para a tela de autenticação (JGR002). |
 
+**Fluxo Alternativo FA2. Resumo para a consulta (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre **Resumo para a consulta** no perfil do pet. |  |
+| 2 |  | O sistema junta o peso atual e o de cerca de um mês antes, as alergias, os remédios em uso, a última dose de cada vacina com a próxima, os exames dos últimos 6 meses, os sintomas dos últimos 30 dias, a alimentação e, para fêmeas não castradas, o cio. |
+| 3 | O tutor mostra a tela ao veterinário ou toca **Compartilhar o resumo**. |  |
+| 4 |  | O sistema monta o texto simples (sem diagnóstico) e abre o compartilhamento do celular. |
+
+**Fluxo alternativo FA3. Valor e atendimento (ramifica no passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Em cada atendimento, para a família e para a empresa que atendeu (outra empresa não vê), o sistema mostra o total cobrado e quanto já foi pago, com a situação: pago, em aberto ou sem custo (pacote ou plano). |
+| 2 | O usuário toca (app) ou clica (web) no atendimento. |  |
+| 3 |  | No app, o sistema abre o que foi feito, o valor, o pago e o que falta, com "Pagar" quando falta. Na web, abre o registro do atendimento (UC-23). |
+
 <a id="uc-36"></a>
 
 ### UC-36 · Gerenciar Exames do Pet
@@ -1981,6 +2128,36 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 |  | O sistema identifica agendamento futuro ou pedido de agendamento em aberto com o serviço (ou com a sala ou equipamento). |
 | 2 |  | O sistema recusa a exclusão, mantém o item inalterado e orienta a remarcar, cancelar ou apenas desativar. |
 
+**Fluxo alternativo FA8. Recursos ao mesmo tempo**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa marca, no serviço, as salas e equipamentos que ele também ocupa (ex.: aparelho de anestesia). |  |
+| 2 |  | O sistema grava os recursos exigidos; a agenda passa a pedir todos livres no horário (RF68). |
+
+**Fluxo alternativo FA9. Turma da creche**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa cadastra um recurso do tipo Turma, com as vagas por dia, o horário de cada dia da semana (aba Horário da turma) e os pets dela (aba Pets da turma, ou a Turma no perfil do pet). |  |
+| 2 |  | O sistema guarda o pet em uma turma por empresa (pôr numa tira da outra). A diária da creche desse pet usa o horário da turma no dia da semana e uma vaga dela; no dia em que a turma não funciona, não há vaga. |
+
+**Fluxo alternativo FA10. Entrada e saída da diária**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | No serviço por diária, a empresa informa a entrada (a partir de) e a saída (até). |  |
+| 2 |  | O sistema recusa só uma das duas. Saída depois da entrada é no mesmo dia (creche); antes, no dia seguinte (hotel). Com elas, o tutor e a empresa escolhem só o dia e as diárias; sem elas (a meia diária, por exemplo), escolhem a hora de chegada. |
+
+**Fluxo alternativo FA11. Hospedagem e creche numa tela própria**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário abre Hospedagem e creche no menu. |  |
+| 2 |  | O sistema mostra o passo a passo (diárias, onde o pet fica, pets nas turmas, com o que já está feito) e as abas Diárias, Turmas da creche e Baias e quartos, em cartões. Banho, consulta e os outros serviços continuam no Catálogo; turmas e baias saem do Catálogo e do Expediente. |
+| 3 | O usuário clica num cartão ou em "+ Nova". |  |
+| 4 |  | O sistema abre a janela: na diária, o preço e o horário ("Entrada e saída fixas" ou "O tutor escolhe a hora de chegada"); na turma, os dados, o horário de cada dia e os pets; na baia, os dados. |
+
 <a id="uc-39"></a>
 
 ### UC-39 · Agendar Serviço (empresa)
@@ -2086,6 +2263,14 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 |  | O sistema detecta a expiração do token de acesso. |
 | 2 |  | O sistema redireciona o usuário para a tela de autenticação (JGR002). |
 
+**Fluxo alternativo FA9. Vários serviços na mesma visita**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa adiciona serviços em seguida (ex.: tosa depois do banho), cada um com quem faz. |  |
+| 2 |  | O sistema confere o horário de cada serviço, que começa quando o anterior termina, e os recursos de todos (RN14, RN29). |
+| 3 |  | O sistema grava a visita inteira ou nada; os serviços cobertos por plano mensal saem com preço zero (RN54). |
+
 <a id="uc-40"></a>
 
 ### UC-40 · Solicitar Agendamento de Serviço (tutor)
@@ -2181,6 +2366,13 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | FA07-3 | O usuário-tutor se autentica |  |
 | FA07-4 |  | O fluxo retorna ao passo 1 do fluxo principal |
 
+**Fluxo alternativo FA8. Serviços adicionais na mesma visita**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor marca outros serviços da empresa para depois do principal. |  |
+| 2 |  | O sistema mostra só os horários em que a visita inteira cabe (RF67) e envia o pedido com os adicionais. |
+
 <a id="uc-41"></a>
 
 ### UC-41 · Gerenciar Solicitações de Serviço
@@ -2246,6 +2438,40 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O usuário tenta interagir com a página de solicitações com a sessão inativa. |  |
 | 2 |  | O sistema detecta a expiração do token e redireciona para a tela de autenticação (JGR002). |
+
+**Fluxo alternativo FA6. Aceitar a visita**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa escolhe quem faz cada serviço adicional e aceita. |  |
+| 2 |  | O sistema cria os agendamentos da visita, um depois do outro, e avisa o tutor uma vez. |
+
+**Fluxo alternativo FA7. Propor outro horário**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O horário pedido não cabe (o pet, o profissional ou a sala já estão ocupados) ou a empresa prefere outro, e escolhe "Propor outro horário". |  |
+| 2 |  | O sistema mostra os horários livres do dia escolhido, já sem os horários ocupados do pet e de quem vai atender. |
+| 3 | A empresa escolhe o dia e o horário e confirma. |  |
+| 4 |  | O sistema aceita a solicitação no horário novo, cria o agendamento esperando o aceite do tutor (como numa remarcação, UC-24 FA5), registra no histórico (RN38) e avisa o tutor por e-mail. |
+| 5 | O tutor aceita ou recusa o novo horário no app. |  |
+
+**Fluxo alternativo FA8. Aceitar com mais profissionais e recursos**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | No cartão do pedido, o usuário escolhe "Aceitar…". |  |
+| 2 |  | O sistema abre uma janela com o pedido. No atendimento: o profissional, "Adicionar profissional" para outros, a sala (só salas) e "Adicionar recurso" com os recursos separados por tipo. Na estadia: só a vaga (baia, quarto ou turma), sem profissional, e "Automático" escolhe a turma do pet ou a primeira com vaga. |
+| 3 | O usuário escolhe e confirma "Aceitar pedido". |  |
+| 4 |  | O sistema confere cada profissional e recurso no intervalo (RN29), inclusive como profissional a mais de outro agendamento, cria o agendamento com todos eles ocupados e a agenda de cada profissional passa a mostrá-lo. Com conflito, mostra quem está ocupado e oferece propor outra data ou horário (FA7). |
+
+**Fluxo alternativo FA9. Responder pelo cartão do pedido**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Cada pedido pendente aparece num cartão com o serviço, o pet, quando, o tutor, os serviços pedidos junto e o valor estimado (preço de hoje, todas as diárias na estadia, mais os adicionais). |
+| 2 | O usuário clica no cartão. |  |
+| 3 |  | O sistema abre a janela do pedido com o valor e três opções: Aceitar (FA8), Propor outra data ou outro horário (FA7) e Recusar (FA1). Na estadia não há recurso a mais: o box de banho ficaria ocupado o dia inteiro. |
 
 <a id="uc-42"></a>
 
@@ -2380,13 +2606,13 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Campo | Valor |
 |---|---|
 | Identificador | UC-44 (planilha: JGR044) |
-| Requisito | RF43 |
+| Requisito | RF43, RF57 |
 | Regras de negócio | RN25, RN31, RN39 |
 | Prioridade | Should |
 | Objetivo | Fornecer um meio de pagamento seguro e integrado para que o usuário-tutor liquide contratações de serviços junto aos prestadores (usuário-empresa). |
 | Atores | Usuário-tutor, sistema |
 | Pré-condições | O usuário-empresa deve ter ofertas de serviços cadastradas e o usuário-tutor deve ter iniciado uma contratação válida de serviço. |
-| Pós-condições (garantia de sucesso) | Pagamento ACEITO somente após a confirmação do gateway; nota fiscal disponibilizada. |
+| Pós-condições (garantia de sucesso) | Pagamento ACEITO somente após a confirmação do Mercado Pago, com o dinheiro na conta da empresa (ou do Jaguara, no PANTERA). |
 | Classes envolvidas | Pagamento |
 | História de usuário | [US-44](REQ-05-historias-de-usuario.md#us-44) |
 
@@ -2394,21 +2620,19 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 |  | O sistema exibe o resumo financeiro contendo valores, serviços contratados, dados do destinatário (empresa) e do remetente (tutor). |
-| 2 |  | O sistema disponibiliza os meios de pagamento aceitos na plataforma. |
-| 3 | O usuário-tutor confere as informações exibidas. |  |
-| 4 | O usuário-tutor seleciona o meio de pagamento desejado (ex: cartão, Pix) e confirma. |  |
-| 5 |  | O sistema processa a transação junto ao gateway, registra o pagamento, emite a nota fiscal e a encaminha ao tutor e à empresa contratada. |
-| 6 |  | O sistema atualiza o status da contratação para pago e finaliza a operação. |
+| 1 |  | O sistema exibe o que falta pagar (atendimento, pedido, pacote, mensalidade ou PANTERA) e para quem. |
+| 2 | O usuário-tutor toca em Pagar. |  |
+| 3 |  | O sistema registra o pagamento PENDENTE e abre a página do Mercado Pago, em nome da empresa (com a taxa do Jaguara) ou do Jaguara, no PANTERA (RN55). |
+| 4 | O usuário-tutor escolhe PIX, cartão, boleto ou saldo e paga na página do Mercado Pago. |  |
+| 5 |  | O Mercado Pago avisa o Jaguara; o sistema consulta o pagamento, marca ACEITO com o meio usado e avisa o tutor e a empresa (RN39). |
+| 6 |  | O app volta, confere a confirmação e mostra "Pagamento confirmado". |
 
-**Fluxo Alternativo 1. Falha na transação ou recusa pelo gateway**
+**Fluxo Alternativo 1. Recusa ou pagamento não concluído**
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 |  | O sistema identifica uma falha (cartão recusado, saldo insuficiente ou erro de comunicação) |
-| 2 |  | O sistema exibe uma mensagem clara de erro notificando o motivo da recusa. |
-| 3 | O usuário-tutor visualiza o erro, corrige os dados do cartão ou opta por inserir outro meio de pagamento. |  |
-| 4 |  | O fluxo retorna ao passo 4 do fluxo principal para nova tentativa. |
+| 1 |  | O Mercado Pago recusa o pagamento (ou o tutor sai sem pagar). |
+| 2 |  | O sistema mostra que nada foi cobrado e deixa tentar de novo com outro meio. |
 
 **Fluxo Alternativo 2. Cancelamento voluntário pelo tutor**
 
@@ -2417,7 +2641,34 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O usuário-tutor clica no botão de cancelar antes de concluir a autorização final do pagamento. |  |
 | 1 |  | O sistema aborta a transação, descarta os dados temporários de pagamento e redireciona o usuário de volta à tela de detalhes da contratação. |
 
+**Fluxo Alternativo 3. Empresa sem conta de recebimento**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | A empresa não conectou a conta Mercado Pago: o sistema não cobra pelo app e mostra "Pague no local" (RN55). |
+
+**Fluxo Alternativo 4. Aviso perdido**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | De hora em hora, o sistema procura no Mercado Pago o pagamento das cobranças abertas e aplica a confirmação; a cobrança sem pagamento em 4 dias expira. |
+
 <a id="uc-45"></a>
+
+**Fluxo alternativo FA8. Antes, no dia, depois e adicionais**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre Pagamentos > A pagar. |  |
+| 2 |  | O sistema lista cada atendimento, pedido e pacote com o que falta pagar, inclusive os adicionais lançados no atendimento (parte paga antes). |
+| 3 | O tutor toca em "Pagar" e escolhe o meio. |  |
+| 4 |  | O sistema cobra só o que falta; conta já paga responde que já foi paga. |
+
+**Fluxo alternativo FA9. Pagamento antecipado**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Se a empresa pede pagamento antecipado, o app mostra o aviso e o botão de pagar no compromisso, e a agenda da empresa marca quem ainda não pagou. |
 
 ### UC-45 · Gerenciar Pagamentos
 
@@ -2454,6 +2705,15 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 2 | O usuário-tutor preenche o motivo detalhado da solicitação. |  |
 | 1 |  | O sistema registra o pedido de estorno vinculado à transação e notifica a administração ou a empresa prestadora. |
 | 2 |  | O sistema exibe mensagem de confirmação de envio da solicitação. |
+
+**Fluxo alternativo FA3. Resposta da empresa ao reembolso**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | Em Pagamentos, aba Recebidos, a pessoa da empresa com a permissão de registrar pagamentos clica em "Responder" no pagamento com o pedido. |  |
+| 2 |  | O sistema mostra o valor, o serviço e o motivo do tutor, com Aprovar e Negar. |
+| 3 | O usuário aprova (mensagem opcional) ou nega (com a explicação, pelo menos 10 letras). |  |
+| 4 |  | Ao aprovar o que foi pago pelo app, o sistema pede ao Mercado Pago a devolução do valor inteiro na conta da empresa; se ele não confirmar, o pedido continua em análise. Pago no local, a equipe devolve lá. Aprovado, o pagamento passa a cancelado e a conta volta a ter saldo. O tutor recebe a resposta no app e por e-mail e a vê em Pagamentos; fica registrado quem analisou. |
 
 **Fluxo Alternativo 1. Consulta sem resultados (Filtro restritivo)**
 
@@ -2515,3 +2775,678 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 3 |  | O sistema registra o `Consentimento` com a nova versão e libera o acesso. |
 | 3a | O usuário não aceita. |  |
 | 3b |  | O sistema libera só a tela de privacidade, onde o usuário pode exportar os dados e excluir a conta. |
+
+<a id="uc-47"></a>
+
+### UC-47 · Experimentar a demonstração
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-47 |
+| Requisito | RF47 |
+| Regras de negócio | RN43 |
+| Prioridade | Should |
+| Objetivo | Deixar clínicas e tutores experimentarem o Jaguara sem cadastro. |
+| Atores | Visitante |
+| Classes envolvidas | Demonstracao, EmpresaEnterprise, Tutor, Pet, Agendamento |
+| História de usuário | [US-47](REQ-05-historias-de-usuario.md#us-47) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O visitante abre a demonstração no site ou na Enterprise, escolhe o tipo de estabelecimento (clínica, pet shop, hotel, creche ou casa de cuidado) e toca em "Começar a demonstração". |  |
+| 2 |  | O sistema cria um estabelecimento de exemplo desse tipo só para ele, com uma semana de agenda, estadias, clientes, pets, produtos, pedidos e contas, e um tutor de exemplo. |
+| 3 |  | O sistema entra na Enterprise com a clínica criada e mostra a faixa de demonstração com o tempo que falta. |
+| 4 | O visitante toca em "Ver como tutor". |  |
+| 5 |  | O sistema abre o app do tutor da mesma demonstração. |
+
+**Fluxo alternativo FA1. Limite de demonstrações**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Depois de várias demonstrações na mesma hora vindas do mesmo endereço, o sistema recusa e pede para tentar mais tarde. |
+
+<a id="uc-48"></a>
+
+### UC-48 · Ver o dia da clínica
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-48 |
+| Requisito | RF48 |
+| Regras de negócio | RN20 |
+| Prioridade | Should |
+| Objetivo | Dar à clínica o resumo do dia logo ao entrar. |
+| Atores | Empresa, Funcionário |
+| Classes envolvidas | Agendamento, SolicitacaoServico, Vacinacao, Pagamento |
+| História de usuário | [US-48](REQ-05-historias-de-usuario.md#us-48) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário entra na Enterprise. |  |
+| 2 |  | O sistema abre a tela Hoje com os números do dia, a agenda com alergias e situação de cada horário e, em abas, os pedidos, as vacinas que vencem em 30 dias e as cobranças em aberto. |
+| 3 | O usuário aceita ou recusa um pedido ali mesmo, ou toca em Atender num horário. |  |
+| 4 |  | O sistema registra a resposta ou abre o registro do atendimento. |
+
+**Fluxo alternativo FA1. Sem permissão**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Itens que o perfil do funcionário não permite não aparecem (RN20). |
+
+<a id="uc-49"></a>
+
+### UC-49 · Lembrar e confirmar o agendamento
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-49 |
+| Requisito | RF49 |
+| Regras de negócio | RN37 |
+| Prioridade | Should |
+| Objetivo | Reduzir faltas aos atendimentos. |
+| Atores | Sistema, Tutor |
+| Classes envolvidas | Agendamento, Notificacao |
+| História de usuário | [US-49](REQ-05-historias-de-usuario.md#us-49) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Um dia e duas horas antes do horário, o sistema envia o lembrete ao tutor. |
+| 2 | O tutor toca em "Confirmar presença" no app. |  |
+| 3 |  | O sistema registra a confirmação, que a clínica vê na agenda e na tela Hoje. |
+
+**Fluxo alternativo FA1. Agendamento cancelado**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O lembrete de um agendamento cancelado não é enviado. |
+
+<a id="uc-50"></a>
+
+### UC-50 · Manter o perfil público e a página da empresa
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-50 |
+| Requisito | RF50 |
+| Regras de negócio | RN44 |
+| Prioridade | Should |
+| Objetivo | Divulgar a empresa e trazer tutores para o app. |
+| Atores | Empresa, Visitante |
+| Classes envolvidas | EmpresaEnterprise, Servico, Avaliacao |
+| História de usuário | [US-50](REQ-05-historias-de-usuario.md#us-50) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa abre Perfil da empresa e preenche as abas Sua página, Contato e horário e Pagamento e cancelamento. |  |
+| 2 | A empresa envia a logo, se quiser, e salva. |  |
+| 3 |  | O sistema valida o endereço da página (único, letras minúsculas, números e hífens) e publica as mudanças no app e na página pública. |
+| 4 | O visitante abre /e/<endereço>. |  |
+| 5 |  | O sistema mostra a empresa, os serviços com preço, as avaliações e o atalho para agendar pelo app. |
+
+**Fluxo alternativo FA1. Endereço já usado**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Se outra empresa já usa o endereço, o sistema recusa e pede outro. |
+
+<a id="uc-51"></a>
+
+### UC-51 · Criar rotinas e acompanhar o dia do pet
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-51 |
+| Requisito | RF51 |
+| Regras de negócio | RN45 |
+| Prioridade | Should |
+| Objetivo | Organizar o cuidado diário do pet em família. |
+| Atores | Tutor |
+| Classes envolvidas | Rotina, RegistroRotina, DoseRegistrada, CuidadorDoDia |
+| História de usuário | [US-51](REQ-05-historias-de-usuario.md#us-51) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre Rotinas no perfil do pet e escolhe um modelo ou cria a sua, com frequência e horários. |  |
+| 2 |  | O sistema salva a rotina e passa a mostrá-la na aba Rotina do Início, com lembretes. |
+| 3 | O tutor toca em "Feito" na rotina ou em "Dei" no remédio. |  |
+| 4 |  | O sistema registra quem fez e a hora, e todos os responsáveis veem. |
+| 5 | Um responsável toca em "Eu cuido hoje". |  |
+| 6 |  | O sistema marca quem cuida do pet no dia. |
+
+**Fluxo alternativo FA1. Desfazer**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor toca de novo no item feito. |  |
+| 2 |  | O sistema desfaz o registro. |
+
+**Fluxo Alternativo FA2. Anotar um sintoma (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre **Sintomas** (perfil do pet ou botão +) e escolhe o sintoma (vômito, diarreia, coceira, falta de apetite, tosse, espirro, apatia, mancando ou outro), a intensidade, o dia e a hora, e se quiser uma foto. |  |
+| 2 |  | O sistema recusa sintoma no futuro, de mais de um ano ou "Outro" sem descrição; grava e devolve a URL para enviar a foto. |
+| 3 |  | O sintoma entra na linha do tempo; com intensidade forte, o app lembra de procurar o veterinário, sem diagnosticar. A empresa só vê com o escopo SINTOMAS. |
+
+**Fluxo Alternativo FA3. Registrar o cio (ramifica no passo 1; só fêmeas não castradas)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre **Cio** e informa o começo (e o fim, se já terminou). |  |
+| 2 |  | O sistema recusa macho ou castrada, datas futuras, fim antes do início, dois ciclos em andamento e ciclos que se encostam. |
+| 3 | Quando o cio termina, o tutor toca **Terminou hoje**. |  |
+| 4 |  | O sistema mostra a duração e o intervalo médios e a data a que a média leva, como conta, sem orientação médica. A empresa só vê com o escopo CIO. |
+
+**Fluxo Alternativo FA4. Passeio com trajeto (ramifica no passo 1)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor (ou o pet sitter no período) toca **Começar passeio** e libera a localização. |  |
+| 2 |  | O sistema grava o trajeto pelo GPS com a tela acesa e mostra o tempo andando (sem as pausas), a distância e o ritmo no mapa (OpenStreetMap). |
+| 3 | O tutor marca **Xixi** e **Cocô** no caminho, pausa e toca **Terminar**, com uma observação. |  |
+| 4 |  | O sistema salva o passeio (descarta saltos de mais de 200 m do GPS, até 6 horas), marca a rotina de Passeio do dia e mostra a semana e o histórico com o mapa. A empresa, com o escopo ROTINAS, vê só o resumo da semana, sem o trajeto. |
+
+<a id="uc-52"></a>
+
+### UC-52 · Avaliar o atendimento
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-52 |
+| Requisito | RF52 |
+| Regras de negócio | RN46 |
+| Prioridade | Should |
+| Objetivo | Dar retorno à clínica e ajudar outros tutores a escolher. |
+| Atores | Tutor, Empresa |
+| Classes envolvidas | Avaliacao, Atendimento |
+| História de usuário | [US-52](REQ-05-historias-de-usuario.md#us-52) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Duas horas depois do atendimento registrado, o sistema pede a avaliação ao tutor. |
+| 2 | O tutor dá a nota, escreve o comentário e envia. |  |
+| 3 |  | O sistema guarda a avaliação e atualiza a média da empresa. |
+| 4 | A empresa abre Avaliações e responde. |  |
+| 5 |  | O sistema publica a resposta junto da avaliação. |
+
+**Fluxo alternativo FA1. Avaliação repetida**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Cada atendimento recebe uma avaliação só: quem avaliou pode mudar a própria nota, e outro responsável do pet recebe a recusa "Outro responsável já avaliou este atendimento". |
+
+<a id="uc-53"></a>
+
+### UC-53 · Importar clientes de uma planilha
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-53 |
+| Requisito | RF53 |
+| Regras de negócio | RN25, RN41 |
+| Prioridade | Could |
+| Objetivo | Trazer a base de clientes da clínica sem redigitar. |
+| Atores | Empresa |
+| Classes envolvidas | Cliente, Pet, Consentimento |
+| História de usuário | [US-53](REQ-05-historias-de-usuario.md#us-53) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa toca em Importar planilha em Clientes e envia o CSV. |  |
+| 2 |  | O sistema mostra a prévia, com as linhas válidas e as com erro. |
+| 3 | A empresa confirma a declaração de que os clientes autorizaram o uso dos dados e importa. |  |
+| 4 |  | O sistema cadastra os clientes e pets e informa quantos entraram e por que os demais ficaram de fora. |
+
+**Fluxo alternativo FA1. Cliente já cadastrado**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Quem já é cliente fica de fora, com o motivo. |
+
+<a id="uc-54"></a>
+
+### UC-54 · Assinar o plano da empresa
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-54 |
+| Requisito | RF54 |
+| Regras de negócio | RN47 |
+| Prioridade | Should |
+| Objetivo | Sustentar a plataforma com a assinatura das empresas. |
+| Atores | Empresa, Sistema |
+| Classes envolvidas | AssinaturaEmpresa, Pagamento |
+| História de usuário | [US-54](REQ-05-historias-de-usuario.md#us-54) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa abre Plano e escolhe um plano. |  |
+| 2 |  | O sistema leva ao Mercado Pago para autorizar a cobrança mensal. |
+| 3 |  | Ao receber o aviso do Mercado Pago, o sistema ativa o plano e o limite de usuários. |
+
+**Fluxo alternativo FA1. Limite de usuários**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa tenta convidar mais pessoas do que o plano permite. |  |
+| 2 |  | O sistema recusa com "O plano permite até N usuários". |
+
+<a id="uc-55"></a>
+
+### UC-55 · Entrar com verificação em duas etapas
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-55 |
+| Requisito | RF56 |
+| Regras de negócio | RN48 |
+| Prioridade | Should |
+| Objetivo | Proteger as contas que guardam dados de clientes e pagamentos. |
+| Atores | Empresa, Funcionário |
+| Classes envolvidas | Usuario |
+| História de usuário | [US-55](REQ-05-historias-de-usuario.md#us-55) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário abre Configurações → Segurança e toca em ativar. |  |
+| 2 |  | O sistema mostra o QR Code do segredo. |
+| 3 | O usuário lê o QR Code no aplicativo autenticador e digita o código. |  |
+| 4 |  | O sistema ativa a verificação e mostra os dez códigos de recuperação. |
+| 5 | No login seguinte, o usuário informa a senha e o código. |  |
+| 6 |  | O sistema confere o código e entra. |
+
+**Fluxo alternativo FA1. Celular perdido**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário digita um código de recuperação no lugar do código do aplicativo. |  |
+| 2 |  | O sistema aceita uma vez e marca o código como usado. |
+
+<a id="uc-56"></a>
+
+### UC-56 · Guardar o álbum e celebrar o pet
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-56 |
+| Requisito | RF58 |
+| Regras de negócio | RN09 |
+| Prioridade | Could |
+| Objetivo | Guardar a história do pet e celebrar as datas. |
+| Atores | Tutor |
+| Classes envolvidas | FotoPet, Pet |
+| História de usuário | [US-56](REQ-05-historias-de-usuario.md#us-56) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor abre Álbum no perfil do pet e adiciona uma foto com legenda. |  |
+| 2 |  | O sistema guarda a foto e a mostra no álbum e na linha do tempo. |
+| 3 |  | No aniversário do pet, o sistema mostra o cartão de festa no Início. |
+| 4 | O tutor toca em Compartilhar. |  |
+| 5 |  | O sistema abre o compartilhamento do celular com a mensagem. |
+
+**Fluxo alternativo FA1. Foto grande demais**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Foto com mais de 8 MB é recusada. |
+
+<a id="uc-57"></a>
+
+### UC-57 · Avisar que o pet se perdeu
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-57 |
+| Requisito | RF59 |
+| Regras de negócio | RN09 |
+| Prioridade | Could |
+| Objetivo | Ajudar o pet a voltar para casa. |
+| Atores | Tutor, Visitante |
+| Classes envolvidas | Pet |
+| História de usuário | [US-57](REQ-05-historias-de-usuario.md#us-57) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor toca em "Meu pet se perdeu" e informa onde foi visto e um telefone. |  |
+| 2 |  | O sistema cria a página pública e o cartaz com QR Code. |
+| 3 | Quem encontra o pet lê o QR Code. |  |
+| 4 |  | O sistema mostra a página com a foto e o contato. |
+| 5 | O tutor toca em "Encontrei!". |  |
+| 6 |  | O sistema encerra o aviso. |
+
+<a id="uc-58"></a>
+
+### UC-58 · Configurar a aparência e as preferências
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-58 |
+| Requisito | RF60 |
+| Regras de negócio | — |
+| Prioridade | Could |
+| Objetivo | Deixar cada pessoa usar o Jaguara do jeito que fica melhor para ela. |
+| Atores | Tutor, Empresa, Funcionário |
+| Classes envolvidas | — |
+| História de usuário | [US-58](REQ-05-historias-de-usuario.md#us-58) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário abre Configurações (no Perfil do app ou na engrenagem da Enterprise). |  |
+| 2 | O usuário escolhe a aparência. |  |
+| 3 |  | O sistema troca as cores na hora e guarda a escolha no aparelho. |
+
+<a id="uc-59"></a>
+
+### UC-59 · Manter os próprios dados
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-59 |
+| Requisito | RF61 |
+| Regras de negócio | — |
+| Prioridade | Should |
+| Objetivo | Manter os dados de contato de cada pessoa em dia. |
+| Atores | Tutor, Empresa, Funcionário |
+| Classes envolvidas | Usuario, Tutor, FuncionarioEnterprise |
+| História de usuário | [US-59](REQ-05-historias-de-usuario.md#us-59) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário abre Meus dados. |  |
+| 2 |  | O sistema mostra nome, telefone, e-mail, perfil e empresa. |
+| 3 | O usuário muda o nome ou o telefone e salva. |  |
+| 4 |  | O sistema confere os dados e guarda. |
+
+**Fluxo alternativo FA1. Telefone sem DDD**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O sistema recusa e pede o DDD e o número. |
+
+<a id="uc-60"></a>
+
+### UC-60 · Acompanhar a atividade da equipe
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-60 |
+| Requisito | RF62 |
+| Regras de negócio | RN31, RN49 |
+| Prioridade | Should |
+| Objetivo | Saber quem fez cada ação no sistema. |
+| Atores | Empresa |
+| Classes envolvidas | LogAuditoria |
+| História de usuário | [US-60](REQ-05-historias-de-usuario.md#us-60) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | Um funcionário faz uma ação que muda dados (por exemplo, aceita um pedido). |  |
+| 2 |  | O sistema registra quem fez, quando e a empresa. |
+| 3 | A empresa abre Atividade da equipe e filtra por pessoa ou período. |  |
+| 4 |  | O sistema mostra as ações, com a frase de cada uma. |
+
+**Fluxo alternativo FA1. Sem permissão**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Funcionário sem a permissão de ver a equipe não acessa a atividade. |
+
+<a id="uc-61"></a>
+
+### UC-61 · Hospedar e cuidar por diária
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-61 |
+| Requisito | RF63 |
+| Regras de negócio | RN50, RN51, RN27 |
+| Prioridade | Should |
+| Objetivo | Atender hospedagem, creche e cuidado diurno cobrados por diária, com vaga, entrada e saída de fato e o diário que o tutor acompanha. |
+| Atores | Tutor, Empresa, Funcionário |
+| Classes envolvidas | Servico, Recurso, Agendamento, RegistroEstadia, PacoteDiarias |
+| História de usuário | [US-61](REQ-05-historias-de-usuario.md#us-61) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa cadastra o serviço cobrado por diária e as baias, quartos ou salas com o número de vagas. |  |
+| 2 | O tutor escolhe o serviço no app, o dia da entrada e as diárias. |  |
+| 3 |  | O sistema mostra só os horários de chegada com vaga para todas as diárias e o total estimado. |
+| 4 | O tutor envia o pedido e a empresa aceita (UC-41). |  |
+| 5 |  | O sistema cria a estadia na primeira vaga livre, com o preço da diária vezes as diárias, e ela aparece em todos os dias na agenda. |
+| 6 | No dia, a equipe registra a entrada do pet. |  |
+| 7 |  | O sistema avisa o tutor no app e marca a estadia como "Hospedado". |
+| 8 | A equipe escreve no diário (texto e foto) durante a estadia. |  |
+| 9 |  | O tutor recebe o aviso e vê o diário no app. |
+| 10 | A equipe registra a saída. |  |
+| 11 |  | O sistema fecha a estadia como realizada e lança a conta. |
+
+**Fluxo alternativo FA1. Sem vaga**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Sem vaga para todas as diárias, o dia não oferece horários e o pedido é recusado com "não há vaga para todo o período". |
+
+**Fluxo alternativo FA2. Pacote de diárias**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa vende ao pet um pacote de diárias pelo perfil do pet. |  |
+| 2 |  | Cada estadia do mesmo serviço sai pelo pacote, com preço zero, enquanto houver diárias; cancelar a estadia devolve as diárias. |
+
+**Fluxo alternativo FA3. Diária pelo dia e turma do pet**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O serviço tem entrada e saída (UC-38 FA10) ou o pet está numa turma (UC-38 FA9). |  |
+| 2 |  | O tutor escolhe só o dia e as diárias; o sistema mostra a entrada a partir da hora da turma (creche) ou do serviço e a saída até a hora da saída, no mesmo dia ou no seguinte, e grava a estadia nesse período. Ao aceitar sem escolher a vaga, a estadia vai para a turma do pet, se tiver lugar. |
+
+**Fluxo alternativo FA4. Atendimento durante a estadia**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa marca banho, consulta ou avaliação para o pet que está em estadia nela. |  |
+| 2 |  | O sistema aceita: o pet já está lá. Continua recusando (RN14) dois atendimentos ao mesmo tempo, duas estadias ao mesmo tempo e estadia e atendimento em empresas diferentes. |
+
+**Fluxo alternativo FA5. Serviços durante a estadia**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | Ao pedir a diária, o tutor marca serviços para "Durante a estadia" (banho, tosa, consulta). Não escolhe hora. |  |
+| 2 |  | O sistema confere que são serviços da mesma empresa e soma o preço ao total estimado. |
+| 3 | Ao aceitar, a empresa escolhe, para cada serviço, o dia (entre a entrada e a saída), quem faz e um horário livre. |  |
+| 4 |  | O sistema confere o horário dentro da estadia, sem dois serviços ao mesmo tempo nem conflito do profissional e da sala (RN29), e cria um atendimento para cada um, ligado à estadia. Propor outra data leva os serviços junto, no mesmo horário. |
+
+<a id="uc-62"></a>
+
+### UC-62 · Vender produtos
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-62 |
+| Requisito | RF64 |
+| Regras de negócio | RN52 |
+| Prioridade | Should |
+| Objetivo | Deixar a loja vender ração, petiscos, acessórios e medicamentos sem virar marketplace. |
+| Atores | Tutor, Empresa, Funcionário |
+| Classes envolvidas | Produto, Pedido, ItemPedido, Pagamento |
+| História de usuário | [US-62](REQ-05-historias-de-usuario.md#us-62) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa cadastra os produtos, com foto, preço e, se quiser, o estoque. |  |
+| 2 | O tutor abre Produtos no app (das lojas em que é cliente), busca e filtra por tipo. |  |
+| 3 | O tutor monta a reserva numa loja e escolhe retirar ou, se a loja entrega, receber pela entrega da própria loja. |  |
+| 4 |  | O sistema reserva o estoque, avisa a loja e oferece o pagamento pelo app. |
+| 5 | A loja marca o pedido como separado. |  |
+| 6 |  | O tutor recebe o aviso de que está pronto. |
+| 7 | A loja marca como retirado ou entregue. |  |
+
+**Fluxo alternativo FA1. Outra loja**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor tenta pôr na reserva um produto de outra loja. |  |
+| 2 |  | O sistema avisa que cada reserva é de uma loja e oferece terminar a atual ou começar outra. |
+
+**Fluxo alternativo FA2. Venda no balcão**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A equipe lança os produtos em Vendas, com ou sem cliente. |  |
+| 2 |  | O sistema registra a venda já entregue e abre o "Recebi no local" (UC-63). |
+
+**Fluxo alternativo FA3. Cancelamento**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O tutor desiste enquanto a loja não separou e o pedido não foi pago, ou a loja cancela com um motivo; o estoque volta. |
+
+**Fluxo alternativo FA4. Estoque com histórico**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O estoque controlado sai na venda do atendimento, na venda no balcão e na reserva pelo app, e volta no cancelamento; cada movimento fica no histórico com o saldo depois, quem fez e o pedido ou o atendimento. |
+| 2 | No Catálogo, aba Produtos, o usuário clica no estoque do produto (ou em "Entrada, saída ou contagem" no cadastro). |  |
+| 3 |  | O sistema abre a janela com o saldo, o aviso de estoque baixo (com o mínimo do cadastro) e o histórico. |
+| 4 | O usuário registra uma entrada (compra do fornecedor), uma saída (com motivo: perda, vencido, uso interno) ou uma contagem (quantas há na prateleira). |  |
+| 5 |  | O sistema recusa saída maior que o saldo e contagem feita enquanto houve uma venda, atualiza o saldo e registra no histórico. O filtro "Estoque baixo ou esgotado" lista o que repor. |
+
+<a id="uc-63"></a>
+
+### UC-63 · Receber no local
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-63 |
+| Requisito | RF65 |
+| Regras de negócio | RN53, RN31 |
+| Prioridade | Must |
+| Objetivo | Registrar o pagamento feito no balcão sem perder o controle. |
+| Atores | Empresa, Funcionário |
+| Classes envolvidas | Pagamento, LogAuditoria |
+| História de usuário | [US-63](REQ-05-historias-de-usuario.md#us-63) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A equipe abre a conta (no detalhe do compromisso, em Pagamentos > A receber, em Vendas ou no pacote do pet) e toca em "Recebi no local". |  |
+| 2 | A equipe informa o valor, a forma (dinheiro, Pix, crédito ou débito) e anexa o comprovante. |  |
+| 3 |  | O sistema confere que o valor não passa do que falta, grava quem marcou e quando, guarda o comprovante e registra na auditoria. |
+| 4 |  | A conta fica paga (ou com parte paga) para a empresa e para o tutor no app. |
+
+**Fluxo alternativo FA1. Sem comprovante**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | Sem comprovante, o sistema exige a justificativa (pelo menos 10 letras). |
+
+**Fluxo alternativo FA2. Relatório**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa abre Pagamentos > Recebidos no local. |  |
+| 2 |  | O sistema lista os recebimentos com quem marcou, a justificativa e o link do comprovante, e baixa em Excel ou CSV. |
+
+<a id="uc-64"></a>
+
+### UC-64 · Gerenciar planos mensais
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-64 |
+| Requisito | RF69 |
+| Regras de negócio | RN54, RN55, RN56 |
+| Prioridade | Should |
+| Objetivo | Oferecer aos clientes um plano mensal (ex.: 4 banhos por mês), com cobrança automática ou mensalidade. |
+| Atores | Empresa, Funcionário, Tutor |
+| Classes envolvidas | PlanoCliente, ItemPlanoCliente, AssinaturaCliente, Agendamento, Pagamento |
+| História de usuário | [US-64](REQ-05-historias-de-usuario.md#us-64) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | Quem tem a permissão financeiro:configurar cria o plano em Serviços > Planos mensais: nome, valor por mês e quantas vezes cada serviço. |  |
+| 2 | O tutor abre a página da empresa no app, escolhe o plano e o pet e assina. |  |
+| 3 |  | Com a conta da empresa conectada, o sistema abre a autorização da cobrança automática no Mercado Pago, na conta da empresa (RN55). |
+| 4 |  | O Mercado Pago confirma; o plano fica ativo até a próxima cobrança. |
+| 5 |  | Cada serviço coberto marcado no mês sai com preço zero até acabar o saldo (RN54); o tutor e a empresa veem o uso do mês. |
+
+**Fluxo alternativo FA1. Mensalidade paga no app ou no local**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | A empresa assina o plano para o pet (ou a empresa não recebe pelo app). |  |
+| 2 |  | A mensalidade aparece em "A pagar" e em "A receber"; paga no app ou no Recebi no local, o plano vale por mais um mês. |
+| 3 |  | No fim do mês sem pagamento, o plano fica atrasado e a mensalidade volta a aparecer. |
+
+**Fluxo alternativo FA2. Cancelar**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor ou a empresa cancela o plano. |  |
+| 2 |  | O sistema cancela a cobrança automática no Mercado Pago; o mês pago continua valendo. |
+
+<a id="uc-65"></a>
+
+### UC-65 · Administrar a receita e a conta do Jaguara
+
+| Campo | Valor |
+|---|---|
+| Identificador | UC-65 |
+| Requisito | RF70 |
+| Regras de negócio | RN55, RN56, RN31 |
+| Prioridade | Must |
+| Objetivo | Ver o que o Jaguara recebe e configurar a conta Mercado Pago que recebe. |
+| Atores | Administrador |
+| Classes envolvidas | ConfiguracaoPagamento, Assinatura, AssinaturaEmpresa, Pagamento |
+| História de usuário | [US-65](REQ-05-historias-de-usuario.md#us-65) |
+
+**Fluxo principal**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O administrador abre Receita do Jaguara e escolhe o mês. |  |
+| 2 |  | O sistema mostra a receita do PANTERA, a prevista do plano Enterprise, a taxa sobre os pagamentos às empresas e as assinaturas, e baixa em Excel ou CSV. |
+
+**Fluxo alternativo FA1. Configurar ou trocar a conta**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O administrador abre Recebimentos do Jaguara, cola as credenciais do aplicativo Mercado Pago e a taxa, e salva. |  |
+| 2 |  | O sistema pede o código da verificação em duas etapas (RN56), confere o token no Mercado Pago e guarda as credenciais cifradas. |
+| 3 |  | Trocando de conta, as renovações automáticas da conta antiga são canceladas lá e continuam valendo até o fim do período pago. |

@@ -4,6 +4,7 @@ title DER-03 · Rotina e notificação
 
 entity "usuario" as Usuario #EFEFEF
 entity "pet" as Pet #EFEFEF
+entity "tutor" as Tutor #EFEFEF
 entity "evento_calendario" as EventoCalendario {
   * id : uuid <<PK>>
   --
@@ -18,6 +19,8 @@ entity "evento_calendario" as EventoCalendario {
   * pet_id : uuid <<FK>>
   * criado_por_id : uuid <<FK>>
     calendario_externo_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "calendario_externo" as CalendarioExterno {
   * id : uuid <<PK>>
@@ -28,27 +31,91 @@ entity "calendario_externo" as CalendarioExterno {
   * autorizado : boolean
     ultima_sincronizacao : timestamptz
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "plano_alimentar" as PlanoAlimentar {
   * id : uuid <<PK>>
   --
   * alimento : varchar(255)
-  * meta_diaria_gramas : numeric(10,2)
-    limite_diario_gramas : numeric(10,2)
+  * meta_diaria_gramas : numeric(10, 2)
+    limite_diario_gramas : numeric(10, 2)
   * refeicoes_por_dia : integer
   * data_inicio : date
   * ativo : boolean
   * pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "registro_alimentacao" as RegistroAlimentacao {
   * id : uuid <<PK>>
   --
   * data_hora : timestamptz
   * alimento : varchar(255)
-  * quantidade_gramas : numeric(10,2)
+  * quantidade_gramas : numeric(10, 2)
     observacao : text
   * pet_id : uuid <<FK>>
     plano_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "registro_peso" as RegistroPeso {
+  * id : uuid <<PK>>
+  --
+  * data : date
+  * peso_kg : numeric(10, 2)
+    observacao : varchar(500)
+  * pet_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+    empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "registro_sintoma" as RegistroSintoma {
+  * id : uuid <<PK>>
+  --
+  * data_hora : timestamptz
+  * tipo : tipo_sintoma
+  * intensidade : intensidade_sintoma
+    descricao : varchar(500)
+    foto_chave : varchar(255)
+  * pet_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "passeio" as Passeio {
+  * id : uuid <<PK>>
+  --
+  * inicio : timestamptz
+  * fim : timestamptz
+  * duracao_segundos : integer
+  * distancia_metros : integer
+  * trajeto : jsonb
+  * marcas : jsonb
+    observacao : varchar(500)
+  * pet_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+}
+entity "estoque_racao" as EstoqueRacao {
+  * id : uuid <<PK>>
+  --
+  * pacote_gramas : integer
+  * aberto_em : date
+    consumo_diario_gramas : integer
+  * pet_id : uuid <<FK>> <<UK>>
+    empresa_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "registro_cio" as RegistroCio {
+  * id : uuid <<PK>>
+  --
+  * inicio : date
+    fim : date
+    observacao : varchar(500)
+  * pet_id : uuid <<FK>>
+    tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
 }
 entity "notificacao" as Notificacao {
   * id : uuid <<PK>>
@@ -63,6 +130,8 @@ entity "notificacao" as Notificacao {
   * destinatario_id : uuid <<FK>>
   * origem_tipo : varchar(40)
   * origem_id : uuid
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "configuracao_notificacao" as ConfiguracaoNotificacao {
   * id : uuid <<PK>>
@@ -72,14 +141,74 @@ entity "configuracao_notificacao" as ConfiguracaoNotificacao {
   * antecedencia_minutos : integer
   * ativa : boolean
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
-Pet ||--o{ EventoCalendario
-Usuario ||--o{ EventoCalendario
+entity "cuidador_do_dia" as CuidadorDoDia {
+  * pet_id : uuid <<PK, FK>>
+  * data : date <<PK>>
+  --
+  * tutor_id : uuid <<FK>>
+  * definido_em : timestamptz
+}
+entity "rotina" as Rotina {
+  * id : uuid <<PK>>
+  --
+  * pet_id : uuid <<FK>>
+  * titulo : varchar(120)
+  * tipo : tipo_rotina
+  * frequencia : frequencia_rotina
+    intervalo_dias : integer
+  * dias_semana : integer[]
+  * horarios : text[]
+  * data_inicio : date
+  * ativa : boolean
+  * criado_por_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "registro_rotina" as RegistroRotina {
+  * id : uuid <<PK>>
+  --
+  * rotina_id : uuid <<FK>>
+  * data : date
+  * horario : varchar(5)
+  * feito_por_id : uuid <<FK>>
+  * feito_em : timestamptz
+}
+entity "dispositivo_push" as DispositivoPush {
+  * id : uuid <<PK>>
+  --
+  * token : varchar(255)
+  * plataforma : varchar(20)
+  * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+
 CalendarioExterno |o--o{ EventoCalendario
+Usuario ||--o{ EventoCalendario
+Pet ||--o{ EventoCalendario
 Usuario ||--o{ CalendarioExterno
 Pet ||--o{ PlanoAlimentar
 Pet ||--o{ RegistroAlimentacao
 PlanoAlimentar |o--o{ RegistroAlimentacao
-Usuario ||--o{ ConfiguracaoNotificacao
+Pet ||--o{ RegistroPeso
+Tutor |o--o{ RegistroPeso
+Pet ||--o{ RegistroSintoma
+Tutor |o--o{ RegistroSintoma
+Pet ||--o{ RegistroCio
+Pet ||--o{ Passeio
+Tutor |o--o{ Passeio
+Pet ||--o| EstoqueRacao
+Tutor |o--o{ RegistroCio
 Usuario ||--o{ Notificacao
+Usuario ||--o{ ConfiguracaoNotificacao
+Pet ||--o{ CuidadorDoDia
+Tutor ||--o{ CuidadorDoDia
+Pet ||--o{ Rotina
+Usuario ||--o{ Rotina
+Rotina ||--o{ RegistroRotina
+Usuario ||--o{ RegistroRotina
+Usuario ||--o{ DispositivoPush
 @enduml

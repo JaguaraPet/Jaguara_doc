@@ -2,54 +2,72 @@
 !include _estilo.iuml
 title DER-05 · Financeiro, comunicação e privacidade
 
-entity "usuario" as Usuario #EFEFEF
-entity "tutor" as Tutor #EFEFEF
 entity "pet" as Pet #EFEFEF
-entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
 entity "agendamento" as Agendamento #EFEFEF
+entity "pedido" as Pedido #EFEFEF
+entity "pacote_diarias" as PacoteDiarias #EFEFEF
+entity "tutor" as Tutor #EFEFEF
+entity "empresa_enterprise" as EmpresaEnterprise #EFEFEF
+entity "usuario" as Usuario #EFEFEF
 entity "cliente" as Cliente #EFEFEF
 entity "funcionario_enterprise" as FuncionarioEnterprise #EFEFEF
 entity "categoria_despesa" as CategoriaDespesa {
   * id : uuid <<PK>>
   --
-  * nome : varchar(255) <<UK>>
+  * nome : varchar(255)
     descricao : text
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "despesa" as Despesa {
   * id : uuid <<PK>>
   --
   * descricao : text
-  * valor : numeric(12,2)
+  * valor : numeric(12, 2)
   * data : date
     comprovante_url : varchar(2048)
   * pet_id : uuid <<FK>>
   * categoria_id : uuid <<FK>>
     pagamento_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "pagamento" as Pagamento {
   * id : uuid <<PK>>
   --
-  * codigo_transacao : varchar(255) <<UK>>
-  * valor : numeric(12,2)
+  * codigo_transacao : varchar(255)
+  * valor : numeric(12, 2)
   * data_hora : timestamptz
   * metodo : metodo_pagamento
   * status : status_pagamento
     data_confirmacao : timestamptz
-    nota_fiscal_url : varchar(2048)
-  * pagador_id : uuid <<FK>>
+    pagador_id : uuid <<FK>>
     recebedor_id : uuid <<FK>>
     agendamento_id : uuid <<FK>>
     assinatura_id : uuid <<FK>>
+    pedido_id : uuid <<FK>>
+    pacote_id : uuid <<FK>>
+    assinatura_cliente_id : uuid <<FK>>
+  * no_local : boolean
+    registrado_por_id : uuid <<FK>>
+    comprovante_url : varchar(2048)
+    justificativa : varchar(500)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "solicitacao_reembolso" as SolicitacaoReembolso {
   * id : uuid <<PK>>
   --
   * motivo : text
-  * valor : numeric(12,2)
+  * valor : numeric(12, 2)
   * data_solicitacao : timestamptz
   * status : status_reembolso
     data_analise : timestamptz
+    resposta : varchar(500)
+    analisado_por_id : uuid <<FK>>
   * pagamento_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "assinatura" as Assinatura {
   * id : uuid <<PK>>
@@ -58,7 +76,10 @@ entity "assinatura" as Assinatura {
   * data_inicio : date
     data_fim : date
   * status : status_assinatura
+    gateway_id : varchar(255)
   * tutor_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "conversa" as Conversa {
   * id : uuid <<PK>>
@@ -69,6 +90,8 @@ entity "conversa" as Conversa {
   * tutor_id : uuid <<FK>>
     empresa_id : uuid <<FK>>
     pet_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "mensagem" as Mensagem {
   * id : uuid <<PK>>
@@ -79,16 +102,20 @@ entity "mensagem" as Mensagem {
     anexo_url : varchar(2048)
   * conversa_id : uuid <<FK>>
     remetente_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "termo_uso" as TermoUso {
   * id : uuid <<PK>>
   --
-  * tipo : tipo_termo <<UK>>
-  * versao : varchar(255) <<UK>>
+  * tipo : tipo_termo
+  * versao : varchar(255)
   * titulo : varchar(255)
   * conteudo : text
   * data_vigencia : date
   * obrigatorio : boolean
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "consentimento" as Consentimento {
   * id : uuid <<PK>>
@@ -99,11 +126,13 @@ entity "consentimento" as Consentimento {
     ip_origem : varchar(255)
   * meio_coleta : meio_coleta
     evidencia_url : varchar(2048)
-    token_link : varchar(255) <<UK>>
+    token_link : varchar(255)
     usuario_id : uuid <<FK>>
     cliente_id : uuid <<FK>>
     registrado_por_id : uuid <<FK>>
   * termo_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
 entity "solicitacao_privacidade" as SolicitacaoPrivacidade {
   * id : uuid <<PK>>
@@ -113,24 +142,70 @@ entity "solicitacao_privacidade" as SolicitacaoPrivacidade {
   * status : status_solicitacao_privacidade
     data_conclusao : timestamptz
   * usuario_id : uuid <<FK>>
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
 }
-Pet ||--o{ Despesa
+entity "assinatura_empresa" as AssinaturaEmpresa {
+  * id : uuid <<PK>>
+  --
+  * empresa_id : uuid <<FK>>
+  * plano : plano_empresa
+  * status : status_assinatura_empresa
+  * teste_ate : timestamptz
+    periodo_ate : timestamptz
+    gateway_id : varchar(255)
+  * criado_em : timestamptz
+  * atualizado_em : timestamptz
+}
+entity "conta_recebimento" as ContaRecebimento {
+  * id : uuid <<PK>>
+  --
+  * empresa_id : uuid <<FK>>
+  * conta_gateway_id : varchar(64)
+  * token_cifrado : bytea
+    renovacao_cifrada : bytea
+  * expira_em : timestamptz
+  * conectada_em : timestamptz
+  * atualizado_em : timestamptz
+}
+
 CategoriaDespesa ||--o{ Despesa
 Pagamento |o--o{ Despesa
-Tutor ||--o{ Pagamento
-EmpresaEnterprise |o--o{ Pagamento
+Pet ||--o{ Despesa
 Agendamento |o--o{ Pagamento
 Assinatura |o--o{ Pagamento
+Tutor |o--o{ Pagamento
+Pedido |o--o{ Pagamento
+PacoteDiarias |o--o{ Pagamento
+Usuario |o--o{ Pagamento
+EmpresaEnterprise |o--o{ Pagamento
 Pagamento ||--o{ SolicitacaoReembolso
+Usuario |o--o{ SolicitacaoReembolso
 Tutor ||--o{ Assinatura
-Tutor ||--o{ Conversa
 EmpresaEnterprise |o--o{ Conversa
 Pet |o--o{ Conversa
+Tutor ||--o{ Conversa
 Conversa ||--o{ Mensagem
 Usuario |o--o{ Mensagem
-Usuario |o--o{ Consentimento
 Cliente |o--o{ Consentimento
 FuncionarioEnterprise |o--o{ Consentimento
 TermoUso ||--o{ Consentimento
+Usuario |o--o{ Consentimento
 Usuario ||--o{ SolicitacaoPrivacidade
+EmpresaEnterprise ||--o| AssinaturaEmpresa
+EmpresaEnterprise ||--o| ContaRecebimento
+entity "configuracao_pagamento" as ConfiguracaoPagamento {
+  * id : integer <<PK>>
+  --
+    access_token_cifrado : bytea
+    webhook_segredo_cifrado : bytea
+    client_id : varchar(64)
+    client_secret_cifrado : bytea
+  * taxa_plataforma : numeric(5, 2)
+    conta_nome : varchar(255)
+    conta_id : varchar(64)
+    configurada_por_id : uuid <<FK>>
+  * atualizado_em : timestamptz
+}
+Usuario |o--o{ ConfiguracaoPagamento
 @enduml

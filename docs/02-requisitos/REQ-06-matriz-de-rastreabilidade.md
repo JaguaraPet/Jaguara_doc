@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-06 · Matriz de rastreabilidade |
-| Versão | 1.3 |
+| Versão | 3.5 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -19,6 +19,9 @@
 | 1.1 | 14/11/2026 | Ricardo Guilhen | RF21 com a classe Pet e o caso de teste CT-21-03 (cliente sem conta, ADR-010). |
 | 1.2 | 14/11/2026 | Ricardo Guilhen | RN41 e RN42 ligadas a RF01, RF21 e RF45, com os casos de teste CT-01-03, CT-21-04 a CT-21-06 e CT-46-03. |
 | 1.3 | 14/11/2026 | Ricardo Guilhen | RF46 (login social) com UC-01, UC-02, US-02 e os casos de teste CT-02-03 e CT-02-04. |
+| 3.3 | 01/12/2026 | Ricardo Guilhen | Rastreabilidade dos requisitos da v1.0 que entraram depois de 14/11 (RF47 a RF62, RN43 a RN49); RF15 fora da v1.0. |
+| 3.4 | 01/12/2026 | Ricardo Guilhen | RF63 a RF66 e RN50 a RN53 (estadias, produtos, recebimento no local e pagar antes ou depois). |
+| 3.5 | 01/12/2026 | Ricardo Guilhen | RF67 a RF70 e RN54 a RN56 (visitas, recursos ao mesmo tempo, planos mensais, receita e conta do Jaguara). |
 
 ## 1. Objetivo
 
@@ -42,7 +45,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF12 | Visualizar vacinação | RN16 | UC-12 | US-12 | Vacinacao | CT-12-01, CT-12-02 |
 | RF13 | Cadastrar vacinação | RN17 | UC-13 | US-13 | Vacinacao, Notificacao | CT-13-01, CT-13-02 |
 | RF14 | Gerenciar medicamentos | RN18 | UC-14 | US-14 | TratamentoMedicamentoso, Notificacao | CT-14-01, CT-14-02 |
-| RF15 | Gerenciar memorial do pet | RN19 | UC-15 | US-15 | Memorial, ItemMemorial, Pet | CT-15-01, CT-15-02 |
+| RF15 | Gerenciar memorial do pet (fora da v1.0) | RN19 | UC-15 | US-15 | Memorial, ItemMemorial, Pet | — |
 | RF16 | Gerenciar permissões | RN20 | UC-16 | US-16 | PerfilAcesso, Permissao, FuncionarioEnterprise | CT-16-01, CT-16-02 |
 | RF17 | Emitir BI | RN21 | UC-17 | US-17 | Agendamento, Atendimento, Pagamento | CT-17-01, CT-17-02 |
 | RF18 | Emitir relatórios | RN22 | UC-18 | US-18 | Relatorio | CT-18-01, CT-18-02 |
@@ -74,6 +77,30 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF44 | Gerenciar pagamentos | RN22, RN25, RN31, RN39 | UC-45 | US-45 | Pagamento, SolicitacaoReembolso | CT-45-01, CT-45-02 |
 | RF45 | Gerenciar privacidade e consentimentos | RN15, RN25, RN26, RN31, RN41, RN42 | UC-46 | US-46 | Consentimento, TermoUso, SolicitacaoPrivacidade | CT-46-01, CT-46-02, CT-46-03, CT-46-04, CT-46-05 |
 | RF46 | Login social | RN01, RN42 | UC-01, UC-02 | US-02 | Usuario, Tutor, IdentidadeExterna | CT-02-03, CT-02-04 |
+| RF47 | Experimentar a demonstração | RN43 | UC-47 | US-47 | Demonstracao, EmpresaEnterprise, Tutor, Pet, Agendamento | CT-47-01, CT-47-02 |
+| RF48 | Ver o dia da clínica | RN20 | UC-48 | US-48 | Agendamento, SolicitacaoServico, Vacinacao, Pagamento | CT-48-01, CT-48-02 |
+| RF49 | Lembrar e confirmar o agendamento | RN37 | UC-49 | US-49 | Agendamento, Notificacao | CT-49-01, CT-49-02 |
+| RF50 | Manter o perfil público e a página da empresa | RN44 | UC-50 | US-50 | EmpresaEnterprise, Servico, Avaliacao | CT-50-01, CT-50-02 |
+| RF51 | Criar rotinas e acompanhar o dia do pet | RN45 | UC-51 | US-51 | Rotina, RegistroRotina, DoseRegistrada, CuidadorDoDia | CT-51-01, CT-51-02 |
+| RF52 | Avaliar o atendimento | RN46 | UC-52 | US-52 | Avaliacao, Atendimento | CT-52-01, CT-52-02 |
+| RF53 | Importar clientes de uma planilha | RN25, RN41 | UC-53 | US-53 | Cliente, Pet, Consentimento | CT-53-01, CT-53-02 |
+| RF54 | Assinar o plano da empresa | RN47 | UC-54 | US-54 | AssinaturaEmpresa, Pagamento | CT-54-01, CT-54-02 |
+| RF55 | Verificar a empresa no cadastro | RN44 | UC-32 | US-32 | EmpresaEnterprise, ContestacaoCnpj | CT-32-03, CT-32-04 |
+| RF56 | Entrar com verificação em duas etapas | RN48 | UC-55 | US-55 | Usuario | CT-55-01, CT-55-02 |
+| RF57 | Receber direto na conta do Mercado Pago | RN39 | UC-44 | US-44 | ContaRecebimento, Pagamento | CT-44-03, CT-44-04 |
+| RF58 | Guardar o álbum e celebrar o pet | RN09 | UC-56 | US-56 | FotoPet, Pet | CT-56-01, CT-56-02 |
+| RF59 | Avisar que o pet se perdeu | RN09 | UC-57 | US-57 | Pet | CT-57-01, CT-57-02 |
+| RF60 | Configurar a aparência e as preferências | — | UC-58 | US-58 | — | CT-58-01, CT-58-02 |
+| RF61 | Manter os próprios dados | — | UC-59 | US-59 | Usuario, Tutor, FuncionarioEnterprise | CT-59-01, CT-59-02 |
+| RF62 | Acompanhar a atividade da equipe | RN31, RN49 | UC-60 | US-60 | LogAuditoria | CT-60-01, CT-60-02 |
+| RF63 | Hospedar e cuidar por diária | RN50, RN51 | UC-61 | US-61 | Servico, Recurso, Agendamento, RegistroEstadia, PacoteDiarias | CT-61-01, CT-61-02, CT-61-03 |
+| RF64 | Vender produtos sem marketplace | RN52 | UC-62 | US-62 | Produto, Pedido, ItemPedido | CT-62-01, CT-62-02 |
+| RF65 | Receber no local com prova | RN53 | UC-63 | US-63 | Pagamento, LogAuditoria | CT-63-01, CT-63-02 |
+| RF66 | Pagar antes, no dia ou depois | RN27, RN39, RN53, RN55 | UC-44 | US-44 | Pagamento | CT-44-01, CT-44-02 |
+| RF67 | Vários serviços na mesma visita | RN14, RN29 | UC-39, UC-40, UC-41 | US-39, US-40 | Agendamento, SolicitacaoAdicional | CT-39-03, CT-40-03 |
+| RF68 | Serviço com vários recursos ao mesmo tempo | RN29 | UC-38, UC-39 | US-38, US-39 | ServicoRecurso, AgendamentoRecurso | CT-39-04 |
+| RF69 | Planos mensais para os clientes | RN54, RN55, RN56 | UC-64 | US-64 | PlanoCliente, ItemPlanoCliente, AssinaturaCliente | CT-64-01, CT-64-02 |
+| RF70 | Receita e conta de recebimento do Jaguara | RN55, RN56 | UC-65 | US-65 | ConfiguracaoPagamento, Assinatura, AssinaturaEmpresa | CT-65-01, CT-65-02 |
 
 ## 3. Regra de negócio → casos de uso
 
@@ -121,6 +148,20 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RN40 | UC-33, UC-40, UC-41 |
 | RN41 | UC-21, UC-46 |
 | RN42 | UC-01, UC-32, UC-46 |
+| RN43 | UC-47 |
+| RN44 | UC-32, UC-33, UC-50 |
+| RN45 | UC-51 |
+| RN46 | UC-52 |
+| RN47 | UC-19, UC-54 |
+| RN48 | UC-02, UC-55 |
+| RN49 | UC-25, UC-60 |
+| RN50 | UC-61 |
+| RN51 | UC-61 |
+| RN52 | UC-62 |
+| RN53 | UC-44, UC-63 |
+| RN54 | UC-64 |
+| RN55 | UC-44, UC-64, UC-65 |
+| RN56 | UC-64, UC-65 |
 
 ## 4. Verificações
 

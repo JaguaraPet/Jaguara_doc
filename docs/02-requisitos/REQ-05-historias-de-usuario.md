@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-05 · Histórias de usuário e critérios de aceitação |
-| Versão | 1.3 |
+| Versão | 3.5 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -20,6 +20,9 @@
 | 1.1 | 14/11/2026 | Ricardo Guilhen | US-21 atende clientes sem conta no Jaguara (ADR-010, item 3). |
 | 1.2 | 14/11/2026 | Ricardo Guilhen | US-21 com consentimento presencial e por link, pré-cadastro pendente e revogação (RN41); cenários de aceite dos termos em US-01 e US-46 (RN42). |
 | 1.3 | 14/11/2026 | Ricardo Guilhen | Cenários de login social em US-02 (RF46). |
+| 3.3 | 01/12/2026 | Ricardo Guilhen | Histórias da v1.0 que entraram depois de 14/11 (US-47 a US-60), com cenários em Gherkin. |
+| 3.4 | 01/12/2026 | Ricardo Guilhen | US-61 (estadias por diária), US-62 (produtos sem marketplace) e US-63 (receber no local com prova). |
+| 3.5 | 01/12/2026 | Ricardo Guilhen | US-64 (planos mensais) e US-65 (receita e conta do Jaguara). |
 
 ## 1. Objetivo
 
@@ -1130,4 +1133,448 @@ Funcionalidade: US-46 Gerenciar Privacidade e Consentimentos
     Dado que entrou em vigor uma nova versão obrigatória dos termos de uso
     Quando o tutor acessa o app
     Então o sistema pede o aceite da nova versão antes de liberar as demais telas
+```
+
+<a id="us-47"></a>
+
+### US-47 · Experimentar a demonstração
+
+> Como dono de clínica que ainda não usa o Jaguara, quero experimentar o sistema com uma clínica de exemplo, para decidir se ele serve para a minha clínica sem cadastrar nada.
+
+**Caso de uso:** [UC-47](REQ-04-especificacao-casos-de-uso.md#uc-47) · **Requisito:** RF47 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-47 Experimentar a demonstração
+
+  Cenário: O visitante começa a demonstração
+    Dado que a demonstração está habilitada no ambiente
+    Quando o visitante começa a demonstração
+    Então a clínica de exemplo é criada com agenda e clientes, e a sessão entra na Enterprise
+
+  Cenário: O visitante tenta entrar de novo
+    Dado que a demonstração já passou de 48 horas
+    Quando o visitante tenta entrar de novo
+    Então as contas da demonstração ficam inativas, os dados ficam sem acesso e a sessão não abre
+```
+
+<a id="us-48"></a>
+
+### US-48 · Ver o dia da clínica
+
+> Como recepcionista da clínica, quero ver o dia da clínica numa tela só, para responder pedidos e atender sem procurar em várias telas.
+
+**Caso de uso:** [UC-48](REQ-04-especificacao-casos-de-uso.md#uc-48) · **Requisito:** RF48 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-48 Ver o dia da clínica
+
+  Cenário: O usuário abre a tela Hoje
+    Dado que a clínica tem agendamentos e pedidos no dia
+    Quando o usuário abre a tela Hoje
+    Então a agenda, os pedidos e as vacinas do dia aparecem
+
+  Cenário: O usuário abre a tela Hoje
+    Dado que não há agendamentos no dia
+    Quando o usuário abre a tela Hoje
+    Então a agenda mostra "Nenhum atendimento marcado para hoje" com o atalho para agendar
+```
+
+<a id="us-49"></a>
+
+### US-49 · Lembrar e confirmar o agendamento
+
+> Como tutor, quero receber o lembrete do agendamento e confirmar a presença, para não esquecer o horário e avisar a clínica que vou.
+
+**Caso de uso:** [UC-49](REQ-04-especificacao-casos-de-uso.md#uc-49) · **Requisito:** RF49 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-49 Lembrar e confirmar o agendamento
+
+  Cenário: Chega a hora do lembrete
+    Dado que há um agendamento para amanhã
+    Quando chega a hora do lembrete
+    Então o tutor recebe o lembrete e pode confirmar a presença
+
+  Cenário: Chega a hora do lembrete
+    Dado que o agendamento foi cancelado
+    Quando chega a hora do lembrete
+    Então nenhum lembrete é enviado
+```
+
+<a id="us-50"></a>
+
+### US-50 · Manter o perfil público e a página da empresa
+
+> Como dono de clínica, quero manter a página da empresa com logo, contatos e horário, para divulgar no Instagram e trazer tutores.
+
+**Caso de uso:** [UC-50](REQ-04-especificacao-casos-de-uso.md#uc-50) · **Requisito:** RF50 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-50 Manter o perfil público e a página da empresa
+
+  Cenário: A empresa salva o perfil com um endereço livre e a logo
+    Dado que a empresa está verificada
+    Quando a empresa salva o perfil com um endereço livre e a logo
+    Então a página pública mostra os dados novos e a logo
+
+  Cenário: A empresa tenta salvar o mesmo endereço
+    Dado que outra empresa já usa o endereço
+    Quando a empresa tenta salvar o mesmo endereço
+    Então o sistema recusa com "Este endereço já é de outra empresa"
+```
+
+<a id="us-51"></a>
+
+### US-51 · Criar rotinas e acompanhar o dia do pet
+
+> Como tutor que divide o pet com a família, quero criar rotinas e marcar o que já foi feito, para ninguém dar o remédio duas vezes ou esquecer o passeio.
+
+**Caso de uso:** [UC-51](REQ-04-especificacao-casos-de-uso.md#uc-51) · **Requisito:** RF51 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-51 Criar rotinas e acompanhar o dia do pet
+
+  Cenário: O tutor marca a rotina como feita
+    Dado que o pet tem uma rotina diária
+    Quando o tutor marca a rotina como feita
+    Então a rotina aparece como feita, com o nome de quem fez
+
+  Cenário: Ele tenta marcar a rotina
+    Dado que o tutor não é responsável pelo pet
+    Quando ele tenta marcar a rotina
+    Então o sistema nega o acesso
+```
+
+<a id="us-52"></a>
+
+### US-52 · Avaliar o atendimento
+
+> Como tutor, quero avaliar o atendimento, para contar como foi e ajudar outros tutores.
+
+**Caso de uso:** [UC-52](REQ-04-especificacao-casos-de-uso.md#uc-52) · **Requisito:** RF52 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-52 Avaliar o atendimento
+
+  Cenário: O tutor envia nota 5 com comentário
+    Dado que o atendimento foi registrado
+    Quando o tutor envia nota 5 com comentário
+    Então a avaliação aparece para a empresa e conta na média
+
+  Cenário: Outro responsável tenta avaliar
+    Dado que um responsável já avaliou o atendimento
+    Quando outro responsável do pet tenta avaliar
+    Então o sistema recusa com "Outro responsável já avaliou este atendimento"
+    E quem avaliou pode mudar a própria nota
+```
+
+<a id="us-53"></a>
+
+### US-53 · Importar clientes de uma planilha
+
+> Como dono de clínica, quero importar os clientes de uma planilha, para não redigitar a base que já tenho.
+
+**Caso de uso:** [UC-53](REQ-04-especificacao-casos-de-uso.md#uc-53) · **Requisito:** RF53 · **Prioridade:** Could
+
+```gherkin
+# language: pt
+Funcionalidade: US-53 Importar clientes de uma planilha
+
+  Cenário: A empresa importa a planilha
+    Dado que o CSV tem nomes válidos
+    Quando a empresa importa a planilha
+    Então os clientes entram e o resumo mostra quantos
+
+  Cenário: A empresa importa a planilha
+    Dado que uma linha não tem nome
+    Quando a empresa importa a planilha
+    Então a linha fica de fora com o motivo
+```
+
+<a id="us-54"></a>
+
+### US-54 · Assinar o plano da empresa
+
+> Como dono de clínica, quero assinar um plano com teste grátis, para usar o sistema com a minha equipe.
+
+**Caso de uso:** [UC-54](REQ-04-especificacao-casos-de-uso.md#uc-54) · **Requisito:** RF54 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-54 Assinar o plano da empresa
+
+  Cenário: Ela assina o plano Equipe
+    Dado que a empresa está no teste grátis
+    Quando ela assina o plano Equipe
+    Então o plano fica ativo com até 10 usuários
+
+  Cenário: Ela convida mais um funcionário
+    Dado que a empresa está no limite do plano
+    Quando ela convida mais um funcionário
+    Então o sistema recusa pelo limite
+```
+
+<a id="us-55"></a>
+
+### US-55 · Entrar com verificação em duas etapas
+
+> Como dono de clínica, quero proteger a conta com a verificação em duas etapas, para evitar que alguém entre só com a minha senha.
+
+**Caso de uso:** [UC-55](REQ-04-especificacao-casos-de-uso.md#uc-55) · **Requisito:** RF56 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-55 Entrar com verificação em duas etapas
+
+  Cenário: O usuário entra com a senha e o código certo
+    Dado que a verificação está ativa
+    Quando o usuário entra com a senha e o código certo
+    Então a sessão é aberta
+
+  Cenário: O usuário digita um código errado
+    Dado que a verificação está ativa
+    Quando o usuário digita um código errado
+    Então o login é recusado
+```
+
+<a id="us-56"></a>
+
+### US-56 · Guardar o álbum e celebrar o pet
+
+> Como tutor, quero guardar fotos do pet e celebrar o aniversário, para ter a história dele num lugar só.
+
+**Caso de uso:** [UC-56](REQ-04-especificacao-casos-de-uso.md#uc-56) · **Requisito:** RF58 · **Prioridade:** Could
+
+```gherkin
+# language: pt
+Funcionalidade: US-56 Guardar o álbum e celebrar o pet
+
+  Cenário: Ele adiciona uma foto ao álbum
+    Dado que o tutor é responsável pelo pet
+    Quando ele adiciona uma foto ao álbum
+    Então a foto aparece no álbum e na linha do tempo
+
+  Cenário: O tutor tenta enviá-la
+    Dado que a foto passa de 8 MB
+    Quando o tutor tenta enviá-la
+    Então o sistema recusa a foto
+```
+
+<a id="us-57"></a>
+
+### US-57 · Avisar que o pet se perdeu
+
+> Como tutor, quero avisar que o pet se perdeu com um cartaz e QR Code, para quem encontrar falar comigo rápido.
+
+**Caso de uso:** [UC-57](REQ-04-especificacao-casos-de-uso.md#uc-57) · **Requisito:** RF59 · **Prioridade:** Could
+
+```gherkin
+# language: pt
+Funcionalidade: US-57 Avisar que o pet se perdeu
+
+  Cenário: O tutor cria o aviso
+    Dado que o pet está ativo
+    Quando o tutor cria o aviso
+    Então a página pública e o cartaz ficam disponíveis
+
+  Cenário: Alguém abre o link antigo
+    Dado que o aviso foi encerrado
+    Quando alguém abre o link antigo
+    Então a página informa que o pet já voltou
+```
+
+<a id="us-58"></a>
+
+### US-58 · Configurar a aparência e as preferências
+
+> Como usuário do Jaguara, quero escolher a aparência e as preferências, para usar o sistema do jeito que fica melhor para mim.
+
+**Caso de uso:** [UC-58](REQ-04-especificacao-casos-de-uso.md#uc-58) · **Requisito:** RF60 · **Prioridade:** Could
+
+```gherkin
+# language: pt
+Funcionalidade: US-58 Configurar a aparência e as preferências
+
+  Cenário: O usuário escolhe o modo escuro
+    Dado que o sistema do aparelho está no modo claro
+    Quando o usuário escolhe o modo escuro
+    Então as telas passam para o modo escuro e a escolha fica guardada
+
+  Cenário: Ele marca reduzir as animações
+    Dado que o usuário está nas Configurações da web
+    Quando ele marca reduzir as animações
+    Então as transições deixam de animar
+```
+
+<a id="us-59"></a>
+
+### US-59 · Manter os próprios dados
+
+> Como usuário do Jaguara, quero mudar o meu nome e telefone, para manter os meus dados de contato em dia.
+
+**Caso de uso:** [UC-59](REQ-04-especificacao-casos-de-uso.md#uc-59) · **Requisito:** RF61 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-59 Manter os próprios dados
+
+  Cenário: Ele muda o nome e o telefone
+    Dado que o tutor está logado
+    Quando ele muda o nome e o telefone
+    Então os dados novos ficam salvos
+
+  Cenário: Ele informa um telefone sem DDD
+    Dado que o tutor está logado
+    Quando ele informa um telefone sem DDD
+    Então o sistema recusa o telefone
+```
+
+<a id="us-60"></a>
+
+### US-60 · Acompanhar a atividade da equipe
+
+> Como dono de clínica, quero ver quem fez cada ação no sistema, para saber quem aceitou um pedido ou alterou um cadastro.
+
+**Caso de uso:** [UC-60](REQ-04-especificacao-casos-de-uso.md#uc-60) · **Requisito:** RF62 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-60 Acompanhar a atividade da equipe
+
+  Cenário: A empresa abre a atividade
+    Dado que um funcionário registrou um atendimento
+    Quando a empresa abre a atividade
+    Então aparece "Registrou um atendimento" com o nome dele e a hora
+
+  Cenário: Ele tenta abrir a atividade
+    Dado que um atendente sem permissão de ver a equipe
+    Quando ele tenta abrir a atividade
+    Então o sistema nega o acesso
+```
+
+<a id="us-61"></a>
+
+### US-61 · Hospedar e cuidar por diária
+
+> Como dono de hotel ou creche, quero receber estadias por diária com vagas, entrada, saída e diário, para o tutor acompanhar o pet de longe.
+
+**Caso de uso:** [UC-61](REQ-04-especificacao-casos-de-uso.md#uc-61) · **Requisito:** RF63 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-61 Hospedar e cuidar por diária
+
+  Cenário: O tutor pede três noites
+    Dado um hotel com uma vaga livre de 25 a 28 de novembro
+    Quando o tutor pede a hospedagem com entrada em 25 de novembro e 3 noites
+    Então o pedido é enviado com o total de 3 diárias
+
+  Cenário: A equipe escreve no diário
+    Dado uma estadia com a entrada registrada
+    Quando a equipe escreve "Almoçou tudo" com uma foto
+    Então o tutor recebe o aviso e vê o registro no diário do app
+
+  Cenário: A estadia sai pelo pacote
+    Dado um pet com pacote de 10 diárias e 4 usadas
+    Quando a empresa marca uma diária da creche para ele
+    Então o preço sai zero e o pacote fica com 5 diárias
+```
+
+<a id="us-62"></a>
+
+### US-62 · Vender produtos
+
+> Como dono de pet shop, quero que meus clientes reservem produtos pelo app para retirar ou receber da própria loja, sem virar marketplace.
+
+**Caso de uso:** [UC-62](REQ-04-especificacao-casos-de-uso.md#uc-62) · **Requisito:** RF64 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-62 Vender produtos
+
+  Cenário: O tutor reserva para retirar
+    Dado um pet shop com ração em estoque
+    Quando o tutor reserva 2 rações para retirar
+    Então a loja recebe o pedido e o estoque cai 2
+
+  Cenário: Produto de outra loja
+    Dado uma reserva começada no pet shop A
+    Quando o tutor tenta pôr um produto do pet shop B
+    Então o app avisa que cada reserva é de uma loja
+```
+
+<a id="us-63"></a>
+
+### US-63 · Receber no local
+
+> Como dono de clínica, quero que a recepção registre o que recebeu no balcão com o comprovante, para não perder o controle do "recebi na clínica".
+
+**Caso de uso:** [UC-63](REQ-04-especificacao-casos-de-uso.md#uc-63) · **Requisito:** RF65 · **Prioridade:** Must
+
+```gherkin
+# language: pt
+Funcionalidade: US-63 Receber no local
+
+  Cenário: Recebimento com comprovante
+    Dado uma consulta realizada de R$ 180,00 sem pagamento
+    Quando a recepção registra R$ 180,00 no cartão com a foto do comprovante
+    Então a conta fica paga e o recebimento aparece em "Recebidos no local" com o nome de quem marcou
+
+  Cenário: Sem comprovante
+    Dado uma conta a receber
+    Quando a recepção tenta registrar sem comprovante e sem justificativa
+    Então o sistema pede a justificativa
+```
+
+<a id="us-64"></a>
+
+### US-64 · Planos mensais
+
+> Como dono de pet shop, quero vender um plano de 4 banhos por mês com cobrança automática, para o cliente voltar todo mês e eu receber em dia.
+
+**Caso de uso:** [UC-64](REQ-04-especificacao-casos-de-uso.md#uc-64) · **Requisito:** RF69 · **Prioridade:** Should
+
+```gherkin
+# language: pt
+Funcionalidade: US-64 Planos mensais
+
+  Cenário: Banho coberto pelo plano
+    Dado o Thor com o plano "Banho todo mês" pago, com 1 banho por mês
+    Quando a recepção marca o primeiro banho do mês
+    Então o banho sai com preço zero
+    E o segundo banho do mês sai pelo preço normal
+
+  Cenário: Cobrança automática no cartão
+    Dado uma empresa que recebe pelo Mercado Pago
+    Quando o tutor assina o plano com cobrança automática
+    Então o plano fica ativo depois da autorização no Mercado Pago
+```
+
+<a id="us-65"></a>
+
+### US-65 · Receita e conta do Jaguara
+
+> Como administrador do Jaguara, quero ver quanto entrou e configurar a conta que recebe, para controlar o dinheiro da plataforma.
+
+**Caso de uso:** [UC-65](REQ-04-especificacao-casos-de-uso.md#uc-65) · **Requisito:** RF70 · **Prioridade:** Must
+
+```gherkin
+# language: pt
+Funcionalidade: US-65 Receita e conta do Jaguara
+
+  Cenário: Receita do mês
+    Dado assinantes do PANTERA com renovação automática
+    Quando o administrador abre a Receita do Jaguara
+    Então vê os assinantes, a receita do mês e se os pagamentos estão simulados
+
+  Cenário: Trocar a conta exige o código
+    Dado a conta do Jaguara configurada
+    Quando o administrador salva outra conta sem a verificação em duas etapas
+    Então o sistema recusa e pede o código do aplicativo autenticador
 ```

@@ -18,6 +18,7 @@
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Telas do app do tutor e da web Enterprise e administração, ligadas aos casos de uso. |
 | 1.1 | 14/11/2026 | Ricardo Guilhen | Aceite dos termos no cadastro e em nova versão (RN42), termo de consentimento e clientes pendentes na web Enterprise e página pública do termo do cliente (RN41). |
 | 1.2 | 14/11/2026 | Ricardo Guilhen | Entrada por login social no app do tutor (RF46). |
+| 1.3 | 01/12/2026 | Ricardo Guilhen | Telas conferidas com a v1.0: tela Hoje e menu por área na Enterprise, plano, avaliações, horários, perfil da empresa, atividade da equipe e Configurações (meus dados, aparência, segurança e privacidade); no app, início em abas com o botão de +, perfil do pet em abas, rotinas, álbum, pet perdido, Configurações e Meus dados; site público, página do termo do cliente e verificação de empresas na administração. Memorial fora do produto. Testes de 26/11: a pílula do topo do Início (+, Pantera e sino) em todas as telas do app; seletores de data, hora e número nos campos; na Enterprise, o aceite do pedido numa janela, a aba Pets da turma no recurso, a turma no perfil do pet e a janela de histórico de cada cartão das abas Saúde e Dia a dia. Testes de 27/11: Hospedagem e creche no menu Gestão (abas Diárias, Turmas da creche e Baias e quartos, cada cartão em janela), o pedido aberto pelo cartão, a janela do estoque no Catálogo, a resposta ao reembolso em Pagamentos e, no app, a gaveta do atendimento na linha do tempo. |
 
 ## 1. Objetivo
 
@@ -26,7 +27,8 @@ Listar todas as telas da versão 1.0, como se navega entre elas e qual caso de u
 ## 2. Princípios
 
 - Tarefas principais do tutor em até 3 toques a partir da tela inicial (RNF06).
-- Navegação por abas no app (Início, Pets, Agenda, Serviços, Perfil) e menu lateral na web.
+- Navegação por abas no app (Início, Pets, Agenda, Serviços, Perfil) e menu lateral na web, com o topo e o menu parados e as listas rolando por dentro.
+- Telas com muitas partes usam abas; formulários longos, etapas; toda tela aberta a partir de outra tem o voltar no topo (UX-02, seção 8).
 - Toda tela de dados do pet mostra antes as alergias graves (UC-37).
 - Ações destrutivas pedem confirmação; ações sem volta (excluir conta) pedem a senha.
 
@@ -36,48 +38,69 @@ Listar todas as telas da versão 1.0, como se navega entre elas e qual caso de u
 flowchart LR
   A[Boas-vindas] --> B[Cadastro UC-01]
   B --> BT[Termos de uso e política de privacidade RN42]
-  C --> NT[Aceite de nova versão dos termos UC-46]
-  NT --> H
   A --> C[Login UC-02]
   A --> SO[Continuar com Google ou Apple RF46]
   SO --> B
   SO --> H
   C --> C1[Recuperar senha UC-03]
+  C --> NT[Aceite de nova versão dos termos UC-46]
+  NT --> H
   C --> H((Início))
+  A --> DM[Demonstração pelo link da Enterprise]
+  DM --> H
+  H --> HR[Abas Rotina, Agenda e Vacinas]
+  H --> MAIS[Botão +: rotina, refeição, remédio, vacina, despesa, agendar, novo pet]
+  H --> NO[Notificações UC-31]
   H --> P[Pets]
   H --> AG[Agenda]
   H --> S[Serviços]
   H --> PF[Perfil]
-  P --> P1[Novo pet UC-04]
+  P --> P1[Novo pet em 3 etapas UC-04]
   P --> P2[Perfil do pet UC-04]
-  P2 --> V[Vacinas UC-12 / UC-13]
-  P2 --> M[Medicamentos UC-14]
-  P2 --> EX[Exames UC-36]
-  P2 --> AL[Alergias UC-37]
-  P2 --> DOC[Documentos UC-34]
-  P2 --> LT[Linha do tempo UC-35]
-  P2 --> ALI[Alimentação UC-08]
-  P2 --> DESP[Despesas UC-06]
+  P2 --> PR[Resumo: dados, alergias e vacinas]
+  P2 --> PE[Editar dados, arquivar e excluir UC-04]
+  P2 --> SA[Aba Saúde]
+  SA --> V[Vacinas UC-12 / UC-13]
+  SA --> M[Medicamentos em 2 etapas UC-14]
+  SA --> EX[Exames UC-36]
+  SA --> AL[Alergias UC-37]
+  SA --> LT[Linha do tempo UC-35]
+  SA --> DOC[Documentos UC-34]
+  P2 --> DD[Aba Dia a dia]
+  DD --> RO[Rotinas]
+  DD --> ALI[Alimentação e ração UC-08]
+  DD --> PAS[Passeios com mapa UC-51]
+  DD --> PES[Peso: curva UC-08]
+  DD --> SIN[Sintomas UC-51]
+  DD --> CIO[Cio UC-51]
+  DD --> RES[Resumo para a consulta UC-35]
+  DD --> ALB[Álbum]
+  DD --> DESP[Despesas UC-06]
   DESP --> REL[Relatório UC-07]
-  P2 --> RESP[Responsáveis UC-05]
-  P2 --> COMP[Compartilhar UC-11]
-  P2 --> MEM[Memorial UC-15]
+  P2 --> FA[Aba Família]
+  FA --> RESP[Responsáveis e pet sitter UC-05]
+  FA --> COMP[Compartilhar UC-11]
+  FA --> PERD[Pet perdido: cartaz e QR Code]
   AG --> EV[Evento UC-10]
-  AG --> CAL[Calendário externo UC-09]
-  S --> CAT[Catálogo da empresa UC-33]
+  AG --> CAL[Google Agenda UC-09]
+  S --> CAT[Página da empresa UC-33]
   CAT --> SOL[Solicitar agendamento UC-40]
-  S --> MS[Minhas solicitações UC-42]
+  CAT --> CH[Conversa com a empresa UC-43]
+  H --> MS[Minhas solicitações UC-42]
   MS --> PAG[Pagar UC-44]
-  S --> CH[Chat UC-43]
+  PF --> MD[Meus dados]
+  PF --> CF[Configurações]
+  CF --> AP[Aparência: igual ao celular, claro ou escuro]
+  CF --> NOT[Notificações UC-31]
+  CF --> PRIV[Privacidade e dados UC-46]
   PF --> PG[Pagamentos UC-45]
-  PF --> PRIV[Privacidade UC-46]
-  PF --> NOT[Notificações UC-31]
+  PF --> PAN[Plano PANTERA e assistente UC-43]
 ```
 
 | Tela | Caso de uso | Toques a partir do Início |
 |---|---|---|
-| Registrar vacina | UC-13 | 3 (Pets → pet → Vacinas) |
-| Registrar medicamento | UC-14 | 3 |
+| Registrar vacina | UC-13 | 2 (+ → Vacina) |
+| Registrar medicamento | UC-14 | 2 (+ → Remédio) |
 | Criar evento | UC-10 | 2 (Agenda → novo) |
 | Solicitar serviço | UC-40 | 3 (Serviços → empresa → serviço) |
 | Acompanhar solicitação | UC-42 | 2 |
@@ -86,36 +109,44 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  L[Login UC-02] --> D((Painel))
-  CE[Cadastro da empresa UC-32] --> L
+  L[Login UC-02] --> D((Hoje))
+  CE[Cadastro da empresa em 4 etapas UC-32] --> L
   CE --> CT[Termos da Enterprise e política de privacidade RN42]
+  DE[Demonstração] --> D
+  D --> HL[Abas Pedidos, Vacinas e Cobranças]
   D --> AGD[Agenda semanal UC-24]
   AGD --> NA[Novo agendamento UC-39]
-  AGD --> AT[Registrar atendimento UC-23]
-  D --> SO[Solicitações UC-41]
-  D --> CA[Catálogo UC-38]
+  AGD --> AT[Registrar atendimento em etapas UC-23]
+  D --> SO[Pedidos UC-41]
   D --> CL[Clientes UC-21]
-  CL --> CLT[Termo de consentimento: imprimir ou enviar link RN41]
+  CL --> CLT[Termo de consentimento: anexar ou enviar link RN41]
   CL --> CLP[Clientes pendentes UC-21]
-  D --> PV[Pets vinculados UC-20]
+  D --> PV[Pets UC-20]
+  PV --> NP[Cadastrar pet: tutor já cadastrado ou novo tutor UC-21]
   PV --> PP[Perfil do pet UC-22]
-  PP --> LT[Linha do tempo UC-35]
   PP --> EX[Exames UC-36]
   PP --> AL[Alergias UC-37]
-  D --> CH[Chat UC-43]
-  D --> FN[Funcionários UC-19]
-  FN --> PE[Perfis e permissões UC-16]
-  D --> BI[Indicadores UC-17]
-  D --> RE[Relatórios UC-18]
+  D --> AV[Avaliações]
+  D --> CH[Conversas UC-43]
+  D --> CA[Catálogo: serviços, salas, produtos e planos UC-38]
+  D --> HO[Horários UC-38]
+  D --> FN[Equipe: abas Pessoas UC-19, Perfis de acesso UC-16 e Atividade]
   D --> PG[Pagamentos recebidos UC-45]
-  D --> PR[Privacidade UC-46]
+  D --> BI[Indicadores: abas Painel UC-17 e Relatórios UC-18]
+  D --> PEMP[Perfil da empresa: abas e logo]
+  D --> PL[Plano]
+  D --> CF[Configurações]
+  CF --> MD[Meus dados]
+  CF --> AP[Aparência]
+  CF --> SEG[Segurança: verificação em duas etapas]
+  CF --> PR[Privacidade UC-46]
 ```
 
-Funcionários veem apenas os itens liberados pelo seu perfil (RN20).
+O menu é dividido em **Operação** (Hoje, Agenda, Pedidos), **Clientes** (Clientes, Pets, Avaliações, Conversas), **Gestão** (Catálogo, Expediente, Equipe, com as abas Pessoas, Perfis de acesso e Atividade, Pagamentos e Indicadores, com as abas Painel e Relatórios) e **Conta** (Perfil da empresa, Plano, Configurações). Funcionários veem apenas os itens liberados pelo seu perfil (RN20). O topo traz o voltar, a logo e o nome da empresa, quem está logado e a engrenagem das Configurações. Em **Pedidos**, o cartão inteiro abre a janela do pedido (aceitar, propor outra data ou recusar); **Hospedagem e creche** (menu Gestão) tem as abas Diárias, Turmas da creche e Baias e quartos, cada cartão abrindo na janela; no Catálogo, o estoque do produto abre a janela de entradas, saídas e histórico; em Pagamentos, **Responder** abre a resposta ao reembolso; no perfil do pet, cada cartão das abas Saúde e Dia a dia abre a janela do histórico completo; no recurso do tipo Turma, a janela ganha a aba **Pets da turma**.
 
 ### 4.1 Página pública do termo do cliente
 
-O cliente sem conta recebe um link (ou lê o código QR do comprovante) que abre uma página web sem login, com o termo ([JUR-04](../08-juridico/JUR-04-termo-consentimento-cliente.md)), os dados da empresa e os botões "Concordo" e, depois do aceite, "Revogar consentimento" (UC-21, RN41).
+O cliente sem conta recebe um link (`/termo/<código>` na web Enterprise) que abre uma página sem login, com o termo ([JUR-04](../08-juridico/JUR-04-termo-consentimento-cliente.md)), os dados da empresa e os botões "Concordo" e, depois do aceite, "Revogar consentimento" (UC-21, RN41).
 
 ```mermaid
 flowchart LR
@@ -125,12 +156,24 @@ flowchart LR
   CP --> RV[Revogar consentimento]
 ```
 
+### 4.2 Site público
+
+```mermaid
+flowchart LR
+  IN((Início do site)) --> EMP[Para empresas: planos e demonstração]
+  IN --> DT[Demonstração do tutor no navegador]
+  IN --> APK[Baixar o app para Android]
+  VT[Página da empresa /e/endereço] --> APP[Agendar pelo app]
+  PP[Pet perdido /perdido/código] --> CONT[Falar com o tutor]
+```
+
 ## 5. Web de administração
 
 ```mermaid
 flowchart LR
   L[Login UC-02] --> D((Painel admin))
   D --> MO[Monitoramento e logs UC-25]
+  D --> VE[Verificação de empresas e contestações de CNPJ]
   D --> SU[Chamados de suporte UC-26]
   D --> IN[Integrações UC-27]
   D --> CO[Contas de usuários UC-28]
@@ -142,8 +185,10 @@ flowchart LR
 
 | Aplicação | Telas | Casos de uso cobertos |
 |---|---|---|
-| App do tutor | 31 | UC-01 a UC-15, UC-31, UC-33 a UC-37, UC-40, UC-42 a UC-46 |
-| Web Enterprise | 20 | UC-02, UC-16 a UC-24, UC-32, UC-35 a UC-39, UC-41, UC-43, UC-45, UC-46 |
-| Web de administração | 7 | UC-02, UC-25 a UC-30 |
+| App do tutor | 42 | UC-01 a UC-14, UC-31, UC-33 a UC-37, UC-40, UC-42 a UC-46 |
+| Web Enterprise | 28 | UC-02, UC-03, UC-16 a UC-24, UC-32, UC-35 a UC-39, UC-41, UC-43, UC-45, UC-46 |
+| Página do termo do cliente | 1 | UC-21 |
+| Site público | 4 | Divulgação, página da empresa e pet perdido |
+| Web de administração | 9 | UC-02, UC-25 a UC-30 |
 
-Os 46 casos de uso têm pelo menos uma tela.
+Os casos de uso têm pelo menos uma tela, menos o UC-15 (memorial), que saiu do produto na v1.0.

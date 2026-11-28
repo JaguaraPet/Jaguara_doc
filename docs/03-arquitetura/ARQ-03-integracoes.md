@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ARQ-03 · Especificação das integrações externas |
-| Versão | 1.0 |
+| Versão | 1.2 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/11/2026 |
@@ -16,6 +16,8 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Contratos, autenticação, eventos e tratamento de falhas de cada integração. |
+| 1.1 | 01/12/2026 | Ricardo Guilhen | Provedores da v1.0: Mercado Pago (API de Orders, marketplace e assinaturas dos planos), Google Agenda, Expo Push, API da Anthropic e armazenamento S3; consulta de CNPJ e coordenadas do CEP pela BrasilAPI. |
+| 1.2 | 01/12/2026 | Ricardo Guilhen | Pagamento pela página do Mercado Pago (Checkout Pro), credenciais do Jaguara configuradas e trocadas pela administração (com a verificação em duas etapas na hora), dinheiro de empresa só na conta dela, PANTERA e planos das empresas com cobrança automática. |
 
 ## 1. Objetivo
 
@@ -23,17 +25,21 @@ Especificar cada integração do Jaguara com sistemas externos de forma que o pr
 
 ## 2. Visão geral
 
-| Integração | Porta | Provedor sugerido para a v1.0 | Requisitos | Direção |
+| Integração | Porta | Provedor na v1.0 | Requisitos | Direção |
 |---|---|---|---|---|
-| Pagamento | `GatewayPagamento` | Mercado Pago (PIX, cartão e boleto, com ambiente de testes) | RF43, RF44, RN39 | Saída e webhook de entrada |
-| Calendário | `CalendarioExterno` | Google Calendar API e Microsoft Graph | RF09, RN13 | Saída (OAuth 2.0) |
-| E-mail | `EnvioEmail` | Serviço de e-mail transacional com API HTTP | RF01, RF03, RF32 | Saída |
+| Pagamento | `GatewayPagamento` | Mercado Pago, Checkout Pro: o tutor paga na página do Mercado Pago (PIX, cartão, boleto ou saldo); sem credenciais, um gateway simulado que aprova na hora | RF43, RF44, RF66, RN39, RN55 | Saída e webhook de entrada |
+| Recebimento direto | OAuth do marketplace | Mercado Pago: a empresa conecta a própria conta e o pagamento cai nela, com a taxa da plataforma | RF57 | Saída (OAuth 2.0) |
+| Assinaturas recorrentes | `GatewayAssinaturas` | Mercado Pago (preapproval): plano Enterprise e PANTERA na conta do Jaguara; planos das empresas na conta de cada empresa | RF54, RF69, RN47, RN54 | Saída e webhook de entrada |
+| Calendário | `CalendarioExterno` | Google Calendar API (só leitura) | RF09, RN13 | Saída (OAuth 2.0) |
+| E-mail | `EnvioEmail` | Serviço de e-mail transacional com API HTTP; SMTP (Mailpit) em desenvolvimento | RF01, RF03, RF32 | Saída |
 | *Push* | `EnvioPush` | Expo Push Service (FCM e APNs) | RF32, RN37 | Saída |
-| Assistente virtual | `AssistenteVirtual` | API de modelo de linguagem | RF42 | Saída |
+| Assistente virtual | `AssistenteVirtual` | API da Anthropic (modelo em `IA_MODELO`); sem chave, respostas simuladas | RF42 | Saída |
 | Arquivos | `ArmazenamentoArquivos` | Armazenamento compatível com S3 | RF33, RF35 | Saída (URL assinada) |
 | Webhooks de saída | `PublicadorWebhook` | Implementação própria | RF31, RN36 | Saída |
+| Consulta de CNPJ | `ConsultaCnpj` | BrasilAPI (dados da Receita Federal) | RF55, RN44 | Saída |
+| Coordenadas do CEP | `Geocodificador` | BrasilAPI (CEP v2) | RF39 (busca por perto) | Saída |
 
-Os provedores são sugestões da padronização; a escolha final é registrada em ADR quando a integração for implementada.
+Cada provedor fica atrás da sua porta e pode ser trocado sem mexer no domínio; sem credenciais, os adaptadores simulados mantêm o ambiente funcionando.
 
 ## 3. Especificações
 
@@ -41,12 +47,12 @@ Os provedores são sugestões da padronização; a escolha final é registrada e
 
 | Item | Especificação |
 |---|---|
-| Operações | `criarCobranca(pagamento)`, `consultar(codigoTransacao)`, `estornar(pagamento, valor)` |
-| Autenticação | Token de acesso do gateway, cifrado em `Integracao.credenciaisCifradas` |
+| Operações | `criarCheckout(pagamento)` (preferência com `external_reference` = id do pagamento), `consultar(idDoPagamento, tokenDoVendedor)`, `buscarPorReferencia(idDoPagamento, tokenDoVendedor)` |
+| Autenticação | Token de acesso da conta do Jaguara, cifrado em `configuracao_pagamento` (configurado e trocado na administração com a verificação em duas etapas; as variáveis `MP_*` do servidor são o plano B). Serviço, pedido, pacote e plano de uma empresa usam o token dela (OAuth), com a taxa em `marketplace_fee`; sem conta conectada, não há cobrança pelo app (RN55) |
 | Idempotência | `pagamento.id` como chave de idempotência |
 | Entrada | Webhook `POST /webhooks/pagamentos` com assinatura validada antes de qualquer processamento |
 | Estados | Mapeamento do status do provedor para `StatusPagamento` (RN39): aprovado → ACEITO; rejeitado → RECUSADO; cancelado ou expirado → CANCELADO |
-| Falhas | Gateway indisponível: pagamento permanece PENDENTE e o tutor tenta de novo; webhook perdido: reconciliação a cada hora por `consultar` |
+| Falhas | Gateway indisponível: pagamento permanece PENDENTE e o tutor tenta de novo; webhook perdido: a cada hora, `buscarPorReferencia` nas cobranças abertas; sem pagamento em 4 dias, a cobrança expira (CANCELADO) |
 | Testes | Ambiente de testes do provedor e cartões de teste |
 
 ### 3.2 Calendário externo
@@ -91,7 +97,7 @@ Os provedores são sugestões da padronização; a escolha final é registrada e
 | Item | Especificação |
 |---|---|
 | Fluxo | A API gera URL assinada de envio (5 min); o app envia direto ao armazenamento; a API registra o `arquivoUrl` |
-| Restrições | PDF, JPEG e PNG; até 10 MB por arquivo |
+| Restrições | Documentos e termos: PDF, JPEG e PNG, até 10 MB; fotos do pet e logo da empresa: JPG, PNG, WEBP ou HEIC, até 8 MB |
 | Acesso | URL assinada de leitura gerada apenas após verificar a permissão (RN15, RN26) |
 
 ### 3.7 Webhooks de saída
@@ -101,6 +107,15 @@ Os provedores são sugestões da padronização; a escolha final é registrada e
 | Eventos | `solicitacao.criada`, `solicitacao.status_alterado`, `agendamento.criado`, `agendamento.cancelado`, `atendimento.finalizado`, `pagamento.confirmado` |
 | Segurança | Somente HTTPS; cabeçalho `X-Jaguara-Assinatura` com HMAC-SHA256 do corpo e do carimbo de tempo (RN36) |
 | Entrega | Pelo menos uma vez; até 5 tentativas com espera exponencial; identificador do evento para o destinatário descartar duplicatas |
+
+### 3.8 Consulta de CNPJ e coordenadas do CEP
+
+| Item | Especificação |
+|---|---|
+| Operações | `consultar(cnpj)` devolve situação, razão social, endereço, CNAE e quadro de sócios; `doCep(cep)` devolve latitude e longitude |
+| Uso | Cadastro seguro da empresa (CNPJ ativo e do ramo pet, sócio verificado na hora) e busca de empresas por perto |
+| Falhas | CNPJ sem resposta: a empresa fica em verificação para a equipe conferir; CEP sem coordenadas: a empresa vai para o fim da busca por perto |
+| Testes | `CONSULTA_CNPJ=simulada` e `GEOCODIFICADOR=simulado` sem internet |
 
 ## 4. Configuração
 

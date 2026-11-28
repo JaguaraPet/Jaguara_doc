@@ -4,8 +4,8 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-02 · Termos de uso do Jaguara Enterprise e acordo de tratamento de dados pessoais |
-| Versão | 0.1 |
-| Status | Rascunho |
+| Versão | 1.0 |
+| Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
 | Tarefa Jira | JAG-216 |
@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir dos gaps da avaliação de 10/11/2026. |
+| 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 e publicado como a versão 1.0 aceita no cadastro da empresa: teste grátis de 14 dias, planos mensais e 7 dias de tolerância depois de uma cobrança recusada. |
 
 ## 1. Objetivo
 
@@ -65,7 +66,7 @@ O Jaguara oferece à empresa, como serviço de software pela internet, ferrament
 
 ### A.5 Planos e pagamento
 
-O plano, o preço e a forma de cobrança da empresa aparecem antes da contratação. Mudança de preço é avisada com 30 dias de antecedência e vale a partir do ciclo seguinte. Falta de pagamento por mais de 30 dias pode levar à suspensão do acesso, depois de aviso.
+A empresa começa com 14 dias de teste grátis e depois escolhe um plano mensal, cobrado de forma recorrente pelo gateway de pagamento. O plano, o preço, o número de usuários e a forma de cobrança aparecem antes da contratação, na página Plano. Mudança de preço é avisada com 30 dias de antecedência e vale a partir do ciclo seguinte. Se uma cobrança for recusada, a empresa tem 7 dias para regularizar; depois disso, ficam bloqueadas as ações que dependem do plano, como convidar funcionários, até o pagamento. Os dados e o acesso ao que já existe continuam disponíveis.
 
 ### A.6 Integrações e *webhooks*
 
@@ -119,5 +120,5 @@ Lei brasileira. Fica eleito o foro da comarca da sede da empresa contratante.
 | ID | Questão | Encaminhamento |
 |---|---|---|
 | QA-01 | Validação jurídica do texto, em especial do limite de responsabilidade (A.8) | Orientador ou assessoria jurídica |
-| QA-02 | Planos e preços da Enterprise | Faixas de preço do [GES-09](../01-gestao/GES-09-mercado-e-concorrencia.md), seção 7.2, depois da pesquisa com usuários |
+| QA-02 | Planos e preços da Enterprise | Resolvida na v1.0: Essencial (R$ 59, até 3 usuários), Equipe (R$ 119, até 10) e Clínica (R$ 229, até 30), por mês; revisar depois da pesquisa com usuários ([GES-09](../01-gestao/GES-09-mercado-e-concorrencia.md), seção 7.2) |
 | QA-03 | Razão social, CNPJ e endereço do Jaguara | Depois da formalização da empresa |

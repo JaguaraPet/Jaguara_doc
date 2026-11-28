@@ -18,10 +18,8 @@ package pet {
     - castrado : Boolean
     - fotoUrl : String [0..1]
     - status : StatusPet
-    - dataFalecimento : Date [0..1]
     + arquivar()
     + excluir()
-    + marcarComoFalecido(data : Date)
     + possuiHistorico() : Boolean
     + responsavelPrincipal() : Tutor
   }
@@ -49,19 +47,6 @@ package pet {
     - status : StatusCompartilhamento
     + permite(escopo : EscopoAcesso) : Boolean
     + revogar()
-  }
-
-  class Memorial {
-    - mensagem : String
-    - dataCriacao : DateTime
-    - publico : Boolean
-  }
-
-  class ItemMemorial {
-    - tipo : TipoItemMemorial
-    - conteudo : String [0..1]
-    - arquivoUrl : String [0..1]
-    - dataRegistro : DateTime
   }
 
   class DocumentoPet {
@@ -128,8 +113,6 @@ Tutor "tutores 1..*" -- "pets 0..*" Pet
 Pet "1" *-- "compartilhamentos 0..*" CompartilhamentoPet
 CompartilhamentoPet "0..*" --> "empresa 0..1" EmpresaEnterprise
 
-Pet "1" *-- "memorial 0..1" Memorial
-Memorial "1" *-- "itens 0..*" ItemMemorial
 Pet "1" *-- "documentos 0..*" DocumentoPet
 Pet "1" *-- "alergias 0..*" AlergiaRestricao
 
@@ -138,4 +121,21 @@ RegistroClinico <|-- Vacinacao
 RegistroClinico <|-- Exame
 RegistroClinico <|-- TratamentoMedicamentoso
 RegistroClinico "0..*" --> "registradoPor 1" Usuario
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class FotoPet {
+  - chave : String
+  - legenda : String [0..1]
+  - tiradaEm : Date
+}
+
+class DoseRegistrada {
+  - previstaPara : DateTime
+  - feitoEm : DateTime
+}
+
+Pet "1" -- "*" FotoPet
+Usuario "1" -- "*" FotoPet
+TratamentoMedicamentoso "1" -- "*" DoseRegistrada
+Usuario "1" -- "*" DoseRegistrada
 @enduml

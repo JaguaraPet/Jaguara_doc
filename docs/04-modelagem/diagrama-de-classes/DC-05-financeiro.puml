@@ -61,4 +61,24 @@ Pagamento "0..*" --> "agendamento 0..1" Agendamento
 Pagamento "0..*" -left-> "assinatura 0..1" Assinatura
 note right of Pagamento : {xor}\nagendamento ou assinatura
 Pagamento "1" *-- "reembolsos 0..*" SolicitacaoReembolso
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class AssinaturaEmpresa {
+  - plano : PlanoEmpresa
+  - status : StatusAssinaturaEmpresa
+  - testeAte : DateTime
+  - periodoAte : DateTime [0..1]
+  - gatewayId : String [0..1]
+}
+
+class ContaRecebimento {
+  - contaGatewayId : String
+  - tokenCifrado : Bytes
+  - renovacaoCifrada : Bytes [0..1]
+  - expiraEm : DateTime
+  - conectadaEm : DateTime
+}
+
+EmpresaEnterprise "1" -- "*" AssinaturaEmpresa
+EmpresaEnterprise "1" -- "*" ContaRecebimento
 @enduml

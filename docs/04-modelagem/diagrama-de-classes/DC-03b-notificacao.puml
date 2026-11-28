@@ -43,4 +43,12 @@ Notificavel <|.. Vacinacao
 Notificavel <|.. TratamentoMedicamentoso
 Notificavel <|.. Agendamento
 Notificavel <|.. SolicitacaoServico
+
+' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
+class DispositivoPush {
+  - token : String
+  - plataforma : String
+}
+
+Usuario "1" -- "*" DispositivoPush
 @enduml
