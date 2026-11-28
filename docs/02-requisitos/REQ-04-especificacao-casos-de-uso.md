@@ -1194,8 +1194,8 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O usuário seleciona um horário de atuação e clica em "editar". |  |
 | 2 | O usuário altera os dados. |  |
-| 3 |  | O sistema valida os dados, verifica sobreposição e checa se há agendamentos já existentes no período (RN29). |
-| 4 |  | O sistema atualiza o horário de atuação. |
+| 3 |  | O sistema valida os dados, verifica sobreposição com outro horário do mesmo profissional ou recurso (RN29) e informa quantos agendamentos futuros caem no horário atual. |
+| 4 |  | O sistema atualiza o dia e as horas; o profissional ou recurso continua o mesmo. |
 | 5 |  | O fluxo retorna ao passo 2 do fluxo principal. |
 
 **FA9. Excluir horário de atuação (ramifica no passo 2)**
@@ -1203,7 +1203,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Passo | Ator | Sistema |
 |---|---|---|
 | 1 | O usuário seleciona um horário de atuação e clica em "excluir". |  |
-| 2 |  | O sistema verifica agendamentos existentes no período antes de pedir confirmação. |
+| 2 |  | O sistema informa quantos agendamentos futuros caem no horário e pede a confirmação. |
 | 3 | O usuário confirma a exclusão. |  |
 | 4 |  | O sistema remove o horário de atuação. |
 | 5 |  | O fluxo retorna ao passo 2 do fluxo principal. |
@@ -1235,9 +1235,9 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 | O sistema identifica sobreposição de horários ou agendamentos afetados (RN29). |  |
+| 1 |  | O sistema identifica sobreposição com outro horário do mesmo profissional ou recurso (RN29). |
 | 2 |  | O sistema bloqueia a ação e informa o motivo. |
-| 3 | O usuário ajusta os dados, remarca ou cancela os agendamentos correspondentes (FA3, FA5). |  |
+| 3 | O usuário ajusta os dados. Se houver agendamentos futuros no horário, o sistema só avisa: eles continuam marcados, e o usuário pode remarcá-los ou cancelá-los (FA3, FA5). |  |
 | 4 |  | O fluxo retorna ao passo 2 do fluxo principal. |
 
 **FA14. Agenda sem horários de atuação (ramifica no passo 2)**
@@ -1247,23 +1247,6 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O sistema identifica que não há horários de atuação cadastrados para o período. |  |
 | 2 |  | O sistema exibe a mensagem "Nenhum horário de atuação cadastrado" e oferece a opção de cadastro (FA7). |
 | 3 |  | A operação é finalizada. |
-
-**Fluxo Alternativo 10 – Sobreposição ou agendamentos existentes no período (ramifica nos FA07, FA08 e FA09)**
-
-| Passo | Ator | Sistema |
-|---|---|---|
-| FA10-1 |  | O sistema identifica sobreposição de horários ou agendamentos no período afetado (RN29) |
-| FA10-2 |  | O sistema bloqueia a ação e informa o motivo |
-| FA10-3 | O usuário ajusta os dados ou remarca ou cancela os agendamentos (FA03, FA05) |  |
-| FA10-4 |  | O fluxo retorna ao passo 2 do fluxo principal |
-
-**Fluxo Alternativo 11 – Agenda sem horários de atuação (ramifica no passo 2)**
-
-| Passo | Ator | Sistema |
-|---|---|---|
-| FA11-1 |  | O sistema identifica que não há horários de atuação cadastrados |
-| FA11-2 |  | O sistema exibe a mensagem "Nenhum horário de atuação cadastrado" e oferece o cadastro (FA07) |
-| FA11-3 |  | A operação é finalizada |
 
 <a id="uc-25"></a>
 
