@@ -491,6 +491,15 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 2 |  | O sistema impede o cadastro. |
 | 3 |  | Retorna ao passo 3 (fluxo principal). |
 
+**FA2. Alterar ou excluir evento**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O tutor toca num evento que ele criou. |  |
+| 2 |  | O sistema abre o evento com os dados atuais e as opções de salvar e excluir. Agendamentos com empresas e eventos de outro calendário não abrem para edição. |
+| 3 | O tutor altera os dados e salva, ou exclui e confirma. |  |
+| 4 |  | O sistema confere o conflito de novo, sem contar o próprio evento (RN14), e troca o lembrete pelo do horário novo; na exclusão, cancela o lembrete (RN37). |
+
 <a id="uc-11"></a>
 
 ### UC-11 · Compartilhar perfil do pet

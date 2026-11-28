@@ -58,6 +58,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-09-02 | US-09 | RN13 | Could | Negativo | O tutor iniciou a sincronização | Nega o acesso no provedor do calendário | A sincronização é cancelada e nada é importado |
 | CT-10-01 | US-10 | RN14 | Must | Positivo | O pet não tem compromisso às 10h de sábado | O tutor cria uma consulta para esse horário | O evento é criado e o lembrete é agendado |
 | CT-10-02 | US-10 | RN14 | Must | Negativo | O pet já tem um compromisso às 10h de sábado | O tutor cria outro evento no mesmo horário | O sistema impede o cadastro por conflito de agenda |
+| CT-10-03 | US-10 | RN14 | Should | Positivo | O tutor tem uma consulta às 10h de sábado | Muda a consulta para as 9h | O evento muda de horário sem acusar conflito com ele mesmo e o lembrete passa para o horário novo |
 | CT-11-01 | US-11 | RN15 | Should | Positivo | O tutor está no perfil do pet | Compartilha apenas vacinas e alergias com um e-mail | O destinatário recebe acesso somente a vacinas e alergias |
 | CT-11-02 | US-11 | RN15 | Should | Negativo | Um compartilhamento libera apenas vacinas | O destinatário tenta abrir os exames do pet | O sistema nega o acesso |
 | CT-12-01 | US-12 | RN16 | Must | Positivo | O pet tem três vacinações válidas | O tutor abre o histórico de vacinação | O sistema lista as três vacinações em ordem de aplicação |
@@ -156,7 +157,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN11 | CT-07-02 |
 | RN12 | CT-08-02 |
 | RN13 | CT-09-02 |
-| RN14 | CT-10-02, CT-40-02 |
+| RN14 | CT-10-02, CT-10-03, CT-40-02 |
 | RN15 | CT-11-02, CT-34-02 |
 | RN16 | CT-12-02 |
 | RN17 | CT-13-02 |

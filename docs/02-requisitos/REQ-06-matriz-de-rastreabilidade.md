@@ -37,7 +37,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF07 | Emitir relatório de despesas | RN11 | UC-07 | US-07 | Relatorio, Despesa | CT-07-01, CT-07-02 |
 | RF08 | Registrar alimentação | RN12 | UC-08 | US-08 | PlanoAlimentar, RegistroAlimentacao | CT-08-01, CT-08-02 |
 | RF09 | Sincronizar calendário externo | RN13 | UC-09 | US-09 | CalendarioExterno, EventoCalendario | CT-09-01, CT-09-02 |
-| RF10 | Gerenciar calendário | RN14 | UC-10 | US-10 | EventoCalendario, Notificacao | CT-10-01, CT-10-02 |
+| RF10 | Gerenciar calendário | RN14 | UC-10 | US-10 | EventoCalendario, Notificacao | CT-10-01, CT-10-02, CT-10-03 |
 | RF11 | Compartilhar perfil do pet | RN15 | UC-11 | US-11 | CompartilhamentoPet | CT-11-01, CT-11-02 |
 | RF12 | Visualizar vacinação | RN16 | UC-12 | US-12 | Vacinacao | CT-12-01, CT-12-02 |
 | RF13 | Cadastrar vacinação | RN17 | UC-13 | US-13 | Vacinacao, Notificacao | CT-13-01, CT-13-02 |
