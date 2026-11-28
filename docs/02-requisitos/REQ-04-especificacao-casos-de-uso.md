@@ -943,11 +943,11 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 2 | O usuário informa o nome e um contato do cliente. |  |
 | 3 |  | O sistema cria o pré-cadastro e procura uma conta de tutor com o CPF ou o e-mail informado. |
 | 4 | O usuário escolhe o meio de consentimento "assinatura presencial". |  |
-| 5 |  | O sistema gera o termo de consentimento em PDF, com os dados da empresa e a versão vigente. |
+| 5 |  | O sistema gera o termo de consentimento em PDF, com os dados da empresa, a versão vigente e o nome e o CPF do cliente já digitados, para imprimir. |
 | 6 | O usuário colhe a assinatura do cliente e anexa a cópia digitalizada. |  |
 | 7 |  | O sistema registra o `Consentimento` com a versão do termo, o meio `ASSINATURA_PRESENCIAL`, a cópia como prova e o funcionário, e libera o cadastro completo (RN41). |
 | 8 | O usuário completa os dados e cadastra os pets atendidos. |  |
-| 9 |  | O sistema salva o cadastro, ligado à conta do tutor quando ela existe, e gera o comprovante com o código QR de revogação. |
+| 9 |  | O sistema salva o cadastro, ligado à conta do tutor quando ela existe, e gera o comprovante com o código QR de revogação, para imprimir ou fotografar na hora; com e-mail informado, o comprovante também vai por e-mail. |
 
 **FA1. Consentimento por link digital (ramifica no passo 4)**
 
