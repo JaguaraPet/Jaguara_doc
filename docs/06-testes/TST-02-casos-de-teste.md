@@ -121,6 +121,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-36-03 | US-36 | RN30 | Should | Positivo | O pet tem um hemograma registrado | O tutor corrige a data e o resultado e depois exclui o exame; a empresa sem escopo tenta excluir | O exame muda, a empresa é recusada e, depois da exclusão, o exame sai do histórico |
 | CT-37-01 | US-37 | RN15 | Should | Positivo | O tutor está nas alergias do pet | Registra alergia grave a dipirona | A alergia aparece em destaque no perfil do pet |
 | CT-37-02 | US-37 | RN30 | Should | Negativo | O perfil do funcionário não permite alterar dados clínicos | Ele tenta excluir uma alergia | O sistema nega a operação |
+| CT-37-03 | US-37 | RN30 | Should | Positivo | O tutor liberou a edição clínica à clínica e o pet tem alergia leve a frango | O profissional muda a gravidade para grave e depois exclui a alergia | A alergia passa a aparecer em destaque e, depois da confirmação, sai do perfil |
 | CT-38-01 | US-38 | RN20 | Must | Positivo | A empresa está no catálogo | Cadastra banho com preço e duração de 60 minutos | O serviço fica ativo no catálogo |
 | CT-38-02 | US-38 | RN27 | Must | Negativo | Existe agendamento de banho contratado por r$ 60,00 | A empresa altera o preço para r$ 70,00 | O agendamento existente mantém r$ 60,00 |
 | CT-38-03 | US-38 | - | Must | Negativo | O banho tem um agendamento futuro | A empresa tenta excluir o banho e, depois de cancelar o agendamento, exclui de novo | A primeira exclusão é recusada; a segunda tira o banho do catálogo e o agendamento antigo continua com ele |
@@ -175,7 +176,7 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | RN27 | CT-33-02, CT-38-02 |
 | RN28 | CT-23-02 |
 | RN29 | CT-24-02, CT-24-04, CT-39-02 |
-| RN30 | CT-36-02, CT-36-03, CT-37-02 |
+| RN30 | CT-36-02, CT-36-03, CT-37-02, CT-37-03 |
 | RN31 | CT-25-02 |
 | RN32 | CT-26-02 |
 | RN33 | CT-27-02 |
