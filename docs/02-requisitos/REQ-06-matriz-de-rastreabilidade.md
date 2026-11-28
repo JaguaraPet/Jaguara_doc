@@ -58,7 +58,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF28 | Gerenciar integrações | RN33 | UC-27 | US-27 | Integracao | CT-27-01, CT-27-02 |
 | RF29 | Gerenciar contas de usuários | RN34 | UC-28 | US-28 | Usuario, LogAuditoria | CT-28-01, CT-28-02 |
 | RF30 | Gerenciar permissões globais | RN35 | UC-29 | US-29 | PerfilAcesso, Permissao | CT-29-01, CT-29-02 |
-| RF31 | Gerenciar webhooks | RN36 | UC-30 | US-30 | Webhook, Integracao | CT-30-01, CT-30-02 |
+| RF31 | Gerenciar webhooks | RN36 | UC-30 | US-30 | Webhook, Integracao | CT-30-01, CT-30-02, CT-30-03 |
 | RF32 | Disparar notificações automáticas | RN37 | UC-31 | US-31 | Notificacao, ConfiguracaoNotificacao, Notificavel | CT-31-01, CT-31-02 |
 | RF33 | Gerenciar documentos do pet | RN15, RN25, RN26, RN31 | UC-34 | US-34 | DocumentoPet | CT-34-01, CT-34-02 |
 | RF34 | Consultar linha do tempo do pet | RN15, RN24, RN26, RN30, RN31 | UC-35 | US-35 | RegistroClinico, EventoCalendario, Atendimento | CT-35-01, CT-35-02 |
