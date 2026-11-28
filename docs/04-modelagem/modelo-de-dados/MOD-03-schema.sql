@@ -784,7 +784,6 @@ ALTER TABLE consentimento ADD CONSTRAINT ck_consentimento_titular CHECK ((usuari
 ALTER TABLE consentimento ADD CONSTRAINT ck_consentimento_evidencia CHECK (meio_coleta <> 'ASSINATURA_PRESENCIAL' OR evidencia_url IS NOT NULL);  -- RC-31 / RN41
 ALTER TABLE consentimento ADD CONSTRAINT ck_consentimento_ip CHECK (meio_coleta = 'ASSINATURA_PRESENCIAL' OR ip_origem IS NOT NULL);  -- RC-31
 ALTER TABLE horario_atuacao ADD CONSTRAINT ck_horario_xor CHECK ((funcionario_id IS NULL) <> (recurso_id IS NULL));  -- RC-20
-ALTER TABLE horario_atuacao ADD CONSTRAINT ck_horario_intervalo CHECK (hora_inicio < hora_fim);
 ALTER TABLE pagamento ADD CONSTRAINT ck_pagamento_xor CHECK ((agendamento_id IS NULL) <> (assinatura_id IS NULL));  -- RC-27
 ALTER TABLE pagamento ADD CONSTRAINT ck_pagamento_aceito CHECK (status <> 'ACEITO' OR data_confirmacao IS NOT NULL);  -- RC-26 / RN39
 ALTER TABLE pagamento ADD CONSTRAINT ck_pagamento_valor CHECK (valor > 0);

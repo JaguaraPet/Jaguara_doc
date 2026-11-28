@@ -1183,8 +1183,8 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Passo | Ator | Sistema |
 |---|---|---|
 | 1 | O usuário seleciona "novo horário de atuação". |  |
-| 2 | O usuário define profissional ou recurso, dias e período. |  |
-| 3 |  | O sistema valida os dados e verifica sobreposição (RN29). |
+| 2 | O usuário define profissional ou recurso, dias e período. Um fim antes do início, ou igual a ele, é um plantão: o horário vira a noite e termina no dia seguinte (igual ao início, 24 horas). |  |
+| 3 |  | O sistema valida os dados e verifica sobreposição (RN29), contando a madrugada do plantão no dia seguinte. |
 | 4 |  | O sistema registra o horário de atuação. |
 | 5 |  | O fluxo retorna ao passo 2 do fluxo principal. |
 
