@@ -52,7 +52,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF22 | Visualizar perfil do pet | RN26 | UC-22 | US-22 | Pet, CompartilhamentoPet | CT-22-01, CT-22-02 |
 | RF23 | Registrar serviços e atendimentos | RN27, RN28 | UC-23 | US-23 | Atendimento, ItemAtendimento, Agendamento, Servico | CT-23-01, CT-23-02 |
 | RF24 | Registrar atendimentos (descontinuado, incorporado ao RF23) | – | UC-23 | US-23 | – | – |
-| RF25 | Controlar agenda | RN29 | UC-24 | US-24 | Agendamento, HorarioAtuacao, Recurso, FuncionarioEnterprise | CT-24-01, CT-24-02 |
+| RF25 | Controlar agenda | RN29 | UC-24 | US-24 | Agendamento, HorarioAtuacao, Recurso, FuncionarioEnterprise | CT-24-01, CT-24-02, CT-24-03 |
 | RF26 | Monitorar desempenho e logs | RN31 | UC-25 | US-25 | LogAuditoria | CT-25-01, CT-25-02 |
 | RF27 | Prestar suporte operacional | RN32 | UC-26 | US-26 | ChamadoSuporte, IntervencaoSuporte, LogAuditoria | CT-26-01, CT-26-02 |
 | RF28 | Gerenciar integrações | RN33 | UC-27 | US-27 | Integracao | CT-27-01, CT-27-02 |
