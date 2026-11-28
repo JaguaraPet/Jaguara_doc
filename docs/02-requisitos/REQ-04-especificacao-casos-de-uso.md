@@ -2076,6 +2076,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |  | O usuário tenta buscar um pet que não está cadastrado na base ao fazer um agendamento direto. |  |
 | 1 |  | O sistema identifica que o cliente/pet não existe. |
 | 2 |  | O sistema oferece o redirecionamento para o cadastro de cliente e pet (JGR021). |
+| 3 |  | Ao voltar, o agendamento mantém o serviço, a data, o profissional e o recurso já escolhidos, e o pet novo aparece na lista. |
 
 **Fluxo Alternativo FA8 – Sessão expirada**
 
