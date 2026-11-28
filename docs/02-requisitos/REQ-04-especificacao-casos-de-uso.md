@@ -1934,8 +1934,8 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | 1 | O usuário seleciona um serviço e clica em "Excluir". |  |
 | 2 |  | O sistema exibe uma janela de confirmação de exclusão. |
 | 3 | O usuário confirma a exclusão. |  |
-| 4 |  | O sistema remove o serviço do catálogo ativo e atualiza a listagem. |
-| 5 |  | A operação é finalizada. |
+| 4 |  | O sistema remove o serviço do catálogo ativo e atualiza a listagem. Se o serviço nunca foi usado, ele é apagado; se já tem agendamentos ou atendimentos, continua neles e só sai do catálogo. |
+| 5 |  | A operação é finalizada. Salas e equipamentos seguem o mesmo fluxo, e os horários de disponibilidade deles saem junto. |
 
 **FA3. Desistência da exclusão (ramifica no FA2, passo 2)**
 
@@ -1964,6 +1964,13 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O usuário tenta interagir com o catálogo com a sessão inativa. |  |
 | 2 |  | O sistema detecta a expiração do token de acesso e redireciona para a tela de autenticação (JGR002). |
+
+**FA7. Exclusão com agendamento futuro (ramifica no FA2, passo 3)**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 |  | O sistema identifica agendamento futuro ou pedido de agendamento em aberto com o serviço (ou com a sala ou equipamento). |
+| 2 |  | O sistema recusa a exclusão, mantém o item inalterado e orienta a remarcar, cancelar ou apenas desativar. |
 
 <a id="uc-39"></a>
 
