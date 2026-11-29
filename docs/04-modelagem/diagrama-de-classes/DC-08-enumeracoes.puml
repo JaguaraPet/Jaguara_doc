@@ -104,12 +104,6 @@ package rotina {
   enum OrigemEvento {
     MANUAL
     AGENDAMENTO
-    CALENDARIO_EXTERNO
-  }
-  enum ProvedorCalendario {
-    GOOGLE
-    OUTLOOK
-    APPLE
   }
 }
 
@@ -284,7 +278,6 @@ EscopoAcesso -[hidden]down- StatusCompartilhamento
 StatusCompartilhamento -[hidden]down- TipoDocumento
 TipoAlergiaRestricao -[hidden]down- Gravidade
 TipoEvento -[hidden]down- OrigemEvento
-OrigemEvento -[hidden]down- ProvedorCalendario
 CanalNotificacao -[hidden]down- StatusNotificacao
 CategoriaServico -[hidden]down- TipoRecurso
 TipoRecurso -[hidden]down- DiaSemana
@@ -304,7 +297,7 @@ TipoRelatorio -[hidden]down- FormatoRelatorio
 TipoEmpresa -[hidden]down- StatusSolicitacao
 TipoResponsavel -[hidden]down- MetodoPagamento
 StatusTratamento -[hidden]down- TipoConversa
-ProvedorCalendario -[hidden]down- TipoSolicitacaoPrivacidade
+OrigemEvento -[hidden]down- TipoSolicitacaoPrivacidade
 StatusNotificacao -[hidden]down- NivelLog
 StatusNotificacao -[hidden]down- TipoRelatorio
 @enduml

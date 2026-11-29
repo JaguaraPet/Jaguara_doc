@@ -26,6 +26,7 @@
 | 3.3 | 01/12/2026 | Ricardo Guilhen | Casos de uso da v1.0 que entraram depois de 14/11 (UC-47 a UC-60); RF55 no UC-32 e RF57 no UC-44; UC-15 fora da v1.0. |
 | 3.4 | 01/12/2026 | Ricardo Guilhen | UC-61 (estadias por diária), UC-62 (produtos sem marketplace) e UC-63 (receber no local com prova); UC-44 paga pedidos, pacotes e adicionais, antes, no dia ou depois; UC-47 com a escolha do tipo de estabelecimento; UC-16 com o perfil Administrador. |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | UC-64 (planos mensais) e UC-65 (receita e conta do Jaguara); UC-44 pela página do Mercado Pago; visita com vários serviços em UC-39, UC-40 e UC-41; recursos ao mesmo tempo em UC-38; testes de 26/11: histórico completo de cada cartão no UC-22 (FA4), turma da creche e entrada e saída da diária no UC-38 (FA9 e FA10), aceite numa janela com mais profissionais e recursos no UC-41 (FA8) e diária pelo dia, turma do pet e atendimento durante a estadia no UC-61 (FA3 e FA4); testes de 27/11: valor e atendimento na linha do tempo (UC-35 FA3), Hospedagem e creche numa tela própria (UC-38 FA11), pedido aberto pelo cartão com o valor (UC-41 FA9), resposta da empresa ao reembolso (UC-45 FA3), serviços durante a estadia com o horário escolhido pela empresa (UC-61 FA5) e estoque com entrada, saída, contagem e histórico (UC-62 FA4). |
+| 3.6 | 01/12/2026 | Nathan Rodrigues | UC-09 passa a ser Pôr compromisso no Google Agenda: o tutor leva o compromisso com um toque, sem conectar conta. Importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Objetivo
 
@@ -52,7 +53,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | [UC-06](#uc-06) | Controlar despesas | RF06 | Should |
 | [UC-07](#uc-07) | Emitir relatório de despesas | RF07 | Should |
 | [UC-08](#uc-08) | Registrar alimentação | RF08 | Should |
-| [UC-09](#uc-09) | Sincronizar calendário externo | RF09 | Could |
+| [UC-09](#uc-09) | Pôr compromisso no Google Agenda | RF09 | Could |
 | [UC-10](#uc-10) | Gerenciar calendário | RF10 | Must |
 | [UC-11](#uc-11) | Compartilhar perfil do pet | RF11 | Should |
 | [UC-12](#uc-12) | Visualizar vacinação | RF12 | Must |
@@ -482,7 +483,7 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 
 <a id="uc-09"></a>
 
-### UC-09 · Sincronizar calendário externo
+### UC-09 · Pôr compromisso no Google Agenda
 
 | Campo | Valor |
 |---|---|
@@ -490,32 +491,31 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 | Requisito | RF09 |
 | Regras de negócio | RN13 |
 | Prioridade | Could |
-| Objetivo | Permite que o usuário sincronize o calendário externo ao aplicativo e combine seus compromissos com o calendário do aplicativo. |
-| Atores | Usuário-tutor |
-| Pré-condições | O usuário deve estar autenticado ("logado") como usuário "Tutor", através do menu principal seleciona a opção de "Calendário" e encontra na tela a opção de "Sincronizar calendário". |
-| Pós-condições (garantia de sucesso) | Calendário externo autorizado e eventos sincronizados com o calendário do aplicativo. |
-| Classes envolvidas | CalendarioExterno, EventoCalendario |
+| Objetivo | Levar um compromisso da agenda do pet para o Google Agenda do tutor, com título, horário e local já preenchidos, sem conectar a conta do Google ao Jaguara. |
+| Atores | Usuário-tutor; Google Agenda (secundário) |
+| Pré-condições | O tutor está autenticado e tem um compromisso futuro na aba Agenda (evento que ele criou ou agendamento com uma empresa). |
+| Pós-condições (garantia de sucesso) | O Google Agenda abre com o compromisso preenchido e o tutor decide se salva. Nada é lido da agenda do tutor (RN13). |
+| Classes envolvidas | EventoCalendario, Agendamento |
 | História de usuário | [US-09](REQ-05-historias-de-usuario.md#us-09) |
 
 **Fluxo principal**
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 | O tutor acessa as configurações de calendário. |  |
-| 2 | Seleciona a opção de sincronização. |  |
-| 3 |  | O sistema apresenta os calendários disponíveis. |
-| 4 | O tutor autoriza o acesso ao calendário externo. |  |
-| 5 |  | O sistema valida a autorização. |
-| 6 |  | O sistema sincroniza os eventos. |
-| 7 |  | O sistema confirma a sincronização. |
+| 1 | O tutor abre a aba **Agenda**. |  |
+| 2 |  | O sistema mostra os compromissos dos próximos 30 dias; cada compromisso futuro tem **Pôr no Google Agenda**. |
+| 3 | O tutor toca **Pôr no Google Agenda** num compromisso. |  |
+| 4 |  | O sistema abre o Google Agenda (app ou site) com o título (e o nome do pet, quando a lista junta todos os pets), o início, o fim (1 hora depois, quando o compromisso não tem fim), o local e a descrição. |
+| 5 | O tutor confere e salva no Google Agenda. |  |
 
 **Fluxos alternativos**
 
 | Passo | Ator | Sistema |
 |---|---|---|
-| 1 |  | O sistema identifica ausência de autorização. |
-| 2 |  | A sincronização é cancelada. |
-| 3 |  | O sistema informa o usuário. |
+| FA01-1 |  | No passo 2, o compromisso que já começou não mostra **Pôr no Google Agenda** |
+| FA02-1 |  | No passo 4, sem o app do Google Agenda no aparelho, o sistema abre o site do Google Agenda no navegador |
+| FA03-1 | No passo 5, o tutor fecha o Google Agenda sem salvar |  |
+| FA03-2 |  | Nada muda no Jaguara |
 
 <a id="uc-10"></a>
 

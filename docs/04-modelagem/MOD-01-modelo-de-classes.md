@@ -20,6 +20,7 @@
 | 1.3 | 14/11/2026 | Ricardo Guilhen | Classe `IdentidadeExterna`, enumeração `ProvedorIdentidade`, `senhaHash` opcional e restrição RC-32 para o login social (RF46, ADR-012). Tarefa JAG-217. |
 | 1.4 | 01/12/2026 | Ricardo Guilhen | Classes da v1.0 que entraram depois de 14/11 (FotoPet, DoseRegistrada, Rotina, RegistroRotina, CuidadorDoDia, DispositivoPush, Avaliacao, AssinaturaEmpresa, ContaRecebimento, Demonstracao, ContestacaoCnpj), com os atributos do banco; o detalhe de cada coluna fica no MOD-03. |
 | 1.5 | 01/12/2026 | Ricardo Guilhen | Quadro das classes da v1.0 (seção 7.12), com produtos, pedidos, pacotes e diário da estadia, recursos ao mesmo tempo, visitas, planos mensais das empresas e a conta do Jaguara. |
+| 1.6 | 01/12/2026 | Nathan Rodrigues | Sai `CalendarioExterno` (e `idExterno`, `ProvedorCalendario` e a origem CALENDARIO_EXTERNO): importar a agenda pessoal saiu, porque traria compromissos que não são do pet. Entram `DispositivoConfiavel` (lembrar o aparelho por 30 dias) e `Notificacao.lidaEm` (lido e não lido no sino). |
 
 ## 1. Objetivo
 
@@ -86,7 +87,7 @@ Diagramas: `DC-nn`. Restrições de integridade: `RC-nn`. Questões em aberto: `
 | `acesso` | Identidade, autenticação, sessões e controle de acesso. | `Usuario`, `Tutor`, `Administrador`, `EmpresaEnterprise`, `FuncionarioEnterprise`, `Endereco`, `Sessao`, `TokenAcesso`, `HistoricoSenha`, `PerfilAcesso`, `Permissao` |
 | `pet` | Cadastro do pet, responsáveis, compartilhamento, documentos e alergias. | `Pet`, `Especie`, `Raca`, `ResponsavelPet`, `CompartilhamentoPet`, `DocumentoPet`, `AlergiaRestricao` |
 | `saude` | Histórico clínico: vacinação, exames e tratamentos. | `RegistroClinico`, `Vacinacao`, `Exame`, `TratamentoMedicamentoso` |
-| `rotina` | Calendário, integração com calendários externos e alimentação. | `EventoCalendario`, `CalendarioExterno`, `PlanoAlimentar`, `RegistroAlimentacao` |
+| `rotina` | Calendário e alimentação. | `EventoCalendario`, `PlanoAlimentar`, `RegistroAlimentacao` |
 | `notificacao` | Lembretes automáticos e preferências de envio. | `Notificavel`, `Notificacao`, `ConfiguracaoNotificacao` |
 | `atendimento` | Operação das empresas: clientes, catálogo, agenda, solicitações e atendimentos. | `Cliente`, `Servico`, `Recurso`, `HorarioAtuacao`, `SolicitacaoServico`, `HistoricoSolicitacao`, `Agendamento`, `Atendimento`, `ItemAtendimento` |
 | `financeiro` | Despesas, pagamentos, reembolsos e assinaturas. | `CategoriaDespesa`, `Despesa`, `Pagamento`, `SolicitacaoReembolso`, `Assinatura` |
@@ -280,6 +281,20 @@ Operações:
 
 - `estaExpirada() : Boolean`
 - `encerrar()`
+
+#### DispositivoConfiavel (classe)
+
+Aparelho que o usuário pediu para lembrar por 30 dias depois do código da verificação em duas etapas: enquanto vale, o login nele não pede o código de novo.
+
+| Atributo | Tipo | Mult. | Restrição | Descrição |
+|---|---|---|---|---|
+| `token` | `String` | 1 | `{unique}` | Resumo (hash) do token guardado no aparelho |
+| `dispositivo` | `String` | 0..1 |  | Aparelho e navegador de origem |
+| `expiraEm` | `DateTime` | 1 |  | Fim dos 30 dias |
+
+Operações:
+
+- `vale(agora : DateTime) : Boolean`
 
 #### IdentidadeExterna (classe)
 
@@ -508,28 +523,10 @@ Compromisso do pet no calendário do aplicativo.
 | `dataHoraFim` | `DateTime` | 0..1 |  | Fim |
 | `local` | `String` | 0..1 |  | Local |
 | `origem` | `OrigemEvento` | 1 |  | Como o evento foi criado |
-| `idExterno` | `String` | 0..1 |  | Identificador no calendário externo |
 
 Operações:
 
 - `temConflito(outro : EventoCalendario) : Boolean`
-
-#### CalendarioExterno (classe)
-
-Calendário de terceiros (Google, Outlook, Apple) autorizado pelo usuário.
-
-| Atributo | Tipo | Mult. | Restrição | Descrição |
-|---|---|---|---|---|
-| `provedor` | `ProvedorCalendario` | 1 |  | Provedor do calendário |
-| `contaExterna` | `String` | 1 |  | Conta no provedor |
-| `tokenAutorizacao` | `String` | 1 |  | Credencial OAuth (armazenada cifrada) |
-| `autorizado` | `Boolean` | 1 |  | Indica se o usuário autorizou |
-| `ultimaSincronizacao` | `DateTime` | 0..1 |  | Última sincronização concluída |
-
-Operações:
-
-- `sincronizar()`
-- `revogarAutorizacao()`
 
 #### PlanoAlimentar (classe)
 
@@ -585,6 +582,7 @@ Mensagem enviada a um usuário por push, e-mail ou SMS.
 | `dataEnvio` | `DateTime` | 0..1 |  | Quando foi enviada |
 | `status` | `StatusNotificacao` | 1 |  | Situação atual |
 | `tentativas` | `Integer` | 1 |  | Tentativas de envio |
+| `lidaEm` | `DateTime` | 0..1 |  | Quando o destinatário abriu o aviso no sino; vazio = não lido |
 
 Operações:
 
@@ -1035,8 +1033,7 @@ O `Agendamento` ganhou `visitaId` (serviços da mesma visita) e a ligação com 
 | `pet` | `Gravidade` | LEVE, MODERADA, GRAVE |
 | `saude` | `StatusTratamento` | ATIVO, FINALIZADO, SUSPENSO |
 | `rotina` | `TipoEvento` | CONSULTA, VACINA, MEDICAMENTO, EXAME, CIRURGIA, BANHO_TOSA, HOSPEDAGEM, COMPROMISSO, OUTRO |
-| `rotina` | `OrigemEvento` | MANUAL, AGENDAMENTO, CALENDARIO_EXTERNO |
-| `rotina` | `ProvedorCalendario` | GOOGLE, OUTLOOK, APPLE |
+| `rotina` | `OrigemEvento` | MANUAL, AGENDAMENTO |
 | `acesso` | `ProvedorIdentidade` | GOOGLE, APPLE |
 | `notificacao` | `CanalNotificacao` | PUSH, EMAIL, SMS |
 | `notificacao` | `StatusNotificacao` | AGENDADA, ENVIADA, FALHOU, CANCELADA |
@@ -1083,7 +1080,7 @@ Restrições que a notação gráfica não expressa. Escritas em OCL quando poss
 | RC-13 | `Vacinacao` | consulta exibe apenas registros com valido = true | RN16 |
 | RC-14 | `TratamentoMedicamentoso` | status = StatusTratamento::ATIVO implies existem Notificacao agendadas; finalizar() cancela as pendentes | RN18 |
 | RC-15 | `CompartilhamentoPet` | empresa só acessa dados do pet se status = ATIVO e o escopo pedido está em escopos, ou se há Agendamento da empresa para o pet | RN15, RN24, RN26, RN30 |
-| RC-16 | `CalendarioExterno` | sincronizar() requer autorizado = true | RN13 |
+| RC-16 | `EventoCalendario` | Nada é importado de calendários externos; o compromisso só vai ao Google Agenda quando o tutor pede | RN13 |
 | RC-17 | `PlanoAlimentar` | excedeuLimite(d) = consumoDoDia(d) > limiteDiarioGramas (gera alerta) | RN12 |
 | RC-18 | `Despesa` | categoria tem multiplicidade 1 | RN10 |
 | RC-19 | `EventoCalendario, Agendamento` | não há sobreposição de horário para o mesmo pet, profissional ou recurso entre agendamentos ativos | RN14, RN29 |
@@ -1116,7 +1113,7 @@ Restrições que a notação gráfica não expressa. Escritas em OCL quando poss
 | RF06 | Controlar despesas | Despesa, CategoriaDespesa |
 | RF07 | Relatório de despesas | Relatorio |
 | RF08 | Registrar alimentação | PlanoAlimentar, RegistroAlimentacao |
-| RF09 | Calendário externo | CalendarioExterno |
+| RF09 | Pôr compromisso no Google Agenda | EventoCalendario, Agendamento |
 | RF10 | Gerenciar calendário | EventoCalendario |
 | RF11 | Compartilhar perfil | CompartilhamentoPet |
 | RF12, RF13 | Vacinação | Vacinacao |

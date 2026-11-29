@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Padrão de identificadores e correspondência entre as numerações da planilha de casos de uso. |
+| 1.1 | 01/12/2026 | Nathan Rodrigues | UC-09 passa a ser Pôr compromisso no Google Agenda. Importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Objetivo
 
@@ -57,7 +58,7 @@ Em 30/10/2026 o JGR024 (Registrar atendimentos) foi incorporado ao JGR023 e a pl
 | UC-06 | JGR006 | JGR006 | Controlar despesas | RF06 |
 | UC-07 | JGR007 | JGR007 | Emitir relatório de despesas | RF07 |
 | UC-08 | JGR008 | JGR008 | Registrar alimentação | RF08 |
-| UC-09 | JGR009 | JGR009 | Sincronizar calendário externo | RF09 |
+| UC-09 | JGR009 | JGR009 | Pôr compromisso no Google Agenda | RF09 |
 | UC-10 | JGR010 | JGR010 | Gerenciar calendário | RF10 |
 | UC-11 | JGR011 | JGR011 | Compartilhar perfil do pet | RF11 |
 | UC-12 | JGR012 | JGR012 | Visualizar vacinação | RF12 |

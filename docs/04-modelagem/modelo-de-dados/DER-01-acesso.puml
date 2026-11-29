@@ -101,6 +101,15 @@ entity "sessao" as Sessao {
   * criado_em : timestamptz
   * atualizado_em : timestamptz
 }
+entity "dispositivo_confiavel" as DispositivoConfiavel {
+  * id : uuid <<PK>>
+  --
+  * token : varchar(255)
+  * usuario_id : uuid <<FK>>
+    dispositivo : varchar(255)
+  * expira_em : timestamptz
+  * criado_em : timestamptz
+}
 entity "identidade_externa" as IdentidadeExterna {
   * id : uuid <<PK>>
   --
@@ -164,6 +173,7 @@ Usuario ||--o{ EmpresaEnterprise
 EmpresaEnterprise ||--o{ FuncionarioEnterprise
 Usuario ||--o{ FuncionarioEnterprise
 Usuario ||--o{ Sessao
+Usuario ||--o{ DispositivoConfiavel
 Usuario ||--o{ IdentidadeExterna
 Usuario ||--o{ TokenAcesso
 Usuario ||--o{ HistoricoSenha

@@ -18,6 +18,7 @@
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Miguel Drozino | Diagrama único com os 46 casos de uso (JAG-2). |
 | 2.0 | 01/11/2026 | Ricardo Guilhen | Adequação à notação UML 2.5.1 em PlantUML, dividida em quatro visões (JAG-61). |
+| 2.1 | 01/12/2026 | Nathan Rodrigues | O ator secundário Calendário externo passa a ser o Google Agenda (UC-09). |
 
 ## 1. Objetivo
 
@@ -45,7 +46,7 @@ Mostrar quem interage com o Jaguara e para quê: os atores, os 46 casos de uso e
 | Funcionário Enterprise | Primário | Usuário vinculado à empresa, com acesso conforme perfil (RN20) |
 | Administrador | Primário | Operador da plataforma |
 | Sistema (agendador) | Temporal | Dispara as notificações programadas |
-| Calendário externo, Gateway de pagamento, Provedor de IA, Serviço de e-mail, Serviço de notificação, Sistema parceiro | Secundários | Sistemas externos ([ARQ-03](../03-arquitetura/ARQ-03-integracoes.md)) |
+| Google Agenda, Gateway de pagamento, Provedor de IA, Serviço de e-mail, Serviço de notificação, Sistema parceiro | Secundários | Sistemas externos ([ARQ-03](../03-arquitetura/ARQ-03-integracoes.md)) |
 
 ## 4. Diagramas
 

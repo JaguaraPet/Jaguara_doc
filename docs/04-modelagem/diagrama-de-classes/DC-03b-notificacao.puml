@@ -23,6 +23,7 @@ class Notificacao {
   - dataEnvio : DateTime [0..1]
   - status : StatusNotificacao
   - tentativas : Integer
+  - lidaEm : DateTime [0..1]
   + enviar() : Boolean
   + reagendar()
 }

@@ -22,6 +22,7 @@
 | 3.3 | 01/12/2026 | Ricardo Guilhen | Casos de teste da v1.0 que entraram depois de 14/11 (CT-32-03 a CT-60-02, 32 casos); CT-15 fora da v1.0 com o memorial. |
 | 3.4 | 01/12/2026 | Ricardo Guilhen | CT-61 a CT-63: estadias por diária, produtos sem marketplace e recebimento no local (7 casos). |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | CT-39-03, CT-39-04, CT-40-03, CT-64-01, CT-64-02, CT-65-01 e CT-65-02 (visitas, recursos ao mesmo tempo, planos mensais, receita e conta do Jaguara); CT-44 pela página do Mercado Pago. |
+| 3.6 | 01/12/2026 | Nathan Rodrigues | CT-09-01 e CT-09-02 do UC-09 novo (Pôr compromisso no Google Agenda); importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Objetivo
 
@@ -57,8 +58,8 @@ Especificar os casos de teste de sistema e de aceitação do Jaguara. Cada caso 
 | CT-07-02 | US-07 | RN11 | Should | Negativo | O pet não tem despesas no período escolhido | O tutor gera o relatório | O sistema informa que não há dados para o período |
 | CT-08-01 | US-08 | RN12 | Should | Positivo | O pet tem plano com limite diário de 300 g e nenhum consumo no dia | O tutor registra uma refeição de 200 g | A refeição é registrada e o consumo do dia passa a ser 200 g |
 | CT-08-02 | US-08 | RN12 | Should | Negativo | O pet já consumiu 250 g de um limite diário de 300 g | O tutor registra uma refeição de 100 g | A refeição é registrada e o sistema alerta que o limite foi excedido |
-| CT-09-01 | US-09 | RN13 | Could | Positivo | O tutor tem conta google | Autoriza o acesso ao calendário externo | Os eventos são sincronizados com o calendário do aplicativo |
-| CT-09-02 | US-09 | RN13 | Could | Negativo | O tutor iniciou a sincronização | Nega o acesso no provedor do calendário | A sincronização é cancelada e nada é importado |
+| CT-09-01 | US-09 | RN13 | Could | Positivo | O pet tem um banho marcado para amanhã às 10h no Pet Shop Patas | O tutor toca em Pôr no Google Agenda | O Google Agenda abre com "Banho", amanhã das 10h às 11h, no Pet Shop Patas |
+| CT-09-02 | US-09 | RN13 | Could | Negativo | O tutor tem outros compromissos no Google Agenda | Abre a aba Agenda do Jaguara | Só aparecem os compromissos dos pets; nada é lido do Google |
 | CT-10-01 | US-10 | RN14 | Must | Positivo | O pet não tem compromisso às 10h de sábado | O tutor cria uma consulta para esse horário | O evento é criado e o lembrete é agendado |
 | CT-10-02 | US-10 | RN14 | Must | Negativo | O pet já tem um compromisso às 10h de sábado | O tutor cria outro evento no mesmo horário | O sistema impede o cadastro por conflito de agenda |
 | CT-10-03 | US-10 | RN14 | Should | Positivo | O tutor tem uma consulta às 10h de sábado | Muda a consulta para as 9h | O evento muda de horário sem acusar conflito com ele mesmo e o lembrete passa para o horário novo |

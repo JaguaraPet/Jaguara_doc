@@ -67,6 +67,13 @@ class Sessao {
   + encerrar()
 }
 
+class DispositivoConfiavel {
+  - token : String {unique}
+  - dispositivo : String [0..1]
+  - expiraEm : DateTime
+  + vale(agora : DateTime) : Boolean
+}
+
 class IdentidadeExterna {
   - provedor : ProvedorIdentidade
   - idExterno : String
@@ -118,4 +125,5 @@ TokenAcesso -[hidden]down- HistoricoSenha
 Usuario "0..*" -right-> "perfil 1" PerfilAcesso
 PerfilAcesso "0..*" --> "permissoes 1..*" Permissao
 EmpresaEnterprise "dona 0..1" *-- "perfis 0..*" PerfilAcesso
+Usuario "1" *-- "aparelhosLembrados 0..*" DispositivoConfiavel
 @enduml

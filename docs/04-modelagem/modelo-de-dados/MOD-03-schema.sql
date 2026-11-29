@@ -21,8 +21,7 @@ CREATE TYPE gravidade AS ENUM ('LEVE', 'MODERADA', 'GRAVE');
 CREATE TYPE meio_coleta AS ENUM ('ACEITE_NO_APP', 'ASSINATURA_PRESENCIAL', 'LINK_DIGITAL');
 CREATE TYPE metodo_pagamento AS ENUM ('CARTAO_CREDITO', 'CARTAO_DEBITO', 'PIX', 'BOLETO');
 CREATE TYPE nivel_log AS ENUM ('INFO', 'ALERTA', 'CRITICO');
-CREATE TYPE origem_evento AS ENUM ('MANUAL', 'AGENDAMENTO', 'CALENDARIO_EXTERNO');
-CREATE TYPE provedor_calendario AS ENUM ('GOOGLE', 'OUTLOOK', 'APPLE');
+CREATE TYPE origem_evento AS ENUM ('MANUAL', 'AGENDAMENTO');
 CREATE TYPE provedor_identidade AS ENUM ('GOOGLE', 'APPLE');
 CREATE TYPE sexo AS ENUM ('MACHO', 'FEMEA');
 CREATE TYPE status_agendamento AS ENUM ('AGENDADO', 'CANCELADO', 'REALIZADO', 'NAO_COMPARECEU');
@@ -318,21 +317,8 @@ CREATE TABLE evento_calendario (
   data_hora_fim timestamptz,
   local varchar(255),
   origem origem_evento NOT NULL,
-  id_externo varchar(255),
   pet_id uuid NOT NULL,
   criado_por_id uuid NOT NULL,
-  calendario_externo_id uuid,
-  criado_em timestamptz NOT NULL DEFAULT now(),
-  atualizado_em timestamptz NOT NULL DEFAULT now()
-);
-CREATE TABLE calendario_externo (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  provedor provedor_calendario NOT NULL,
-  conta_externa varchar(255) NOT NULL,
-  token_autorizacao varchar(255) NOT NULL,
-  autorizado boolean NOT NULL,
-  ultima_sincronizacao timestamptz,
-  usuario_id uuid NOT NULL,
   criado_em timestamptz NOT NULL DEFAULT now(),
   atualizado_em timestamptz NOT NULL DEFAULT now()
 );
@@ -709,8 +695,6 @@ ALTER TABLE registro_clinico ADD CONSTRAINT fk_registro_clinico_pet_id FOREIGN K
 ALTER TABLE registro_clinico ADD CONSTRAINT fk_registro_clinico_registrado_por_id FOREIGN KEY (registrado_por_id) REFERENCES usuario(id) ON DELETE RESTRICT;
 ALTER TABLE evento_calendario ADD CONSTRAINT fk_evento_calendario_pet_id FOREIGN KEY (pet_id) REFERENCES pet(id) ON DELETE CASCADE;
 ALTER TABLE evento_calendario ADD CONSTRAINT fk_evento_calendario_criado_por_id FOREIGN KEY (criado_por_id) REFERENCES usuario(id) ON DELETE RESTRICT;
-ALTER TABLE evento_calendario ADD CONSTRAINT fk_evento_calendario_calendario_externo_id FOREIGN KEY (calendario_externo_id) REFERENCES calendario_externo(id) ON DELETE RESTRICT;
-ALTER TABLE calendario_externo ADD CONSTRAINT fk_calendario_externo_usuario_id FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE RESTRICT;
 ALTER TABLE plano_alimentar ADD CONSTRAINT fk_plano_alimentar_pet_id FOREIGN KEY (pet_id) REFERENCES pet(id) ON DELETE CASCADE;
 ALTER TABLE registro_alimentacao ADD CONSTRAINT fk_registro_alimentacao_pet_id FOREIGN KEY (pet_id) REFERENCES pet(id) ON DELETE CASCADE;
 ALTER TABLE registro_alimentacao ADD CONSTRAINT fk_registro_alimentacao_plano_id FOREIGN KEY (plano_id) REFERENCES plano_alimentar(id) ON DELETE RESTRICT;
@@ -1940,3 +1924,32 @@ FROM "produto" WHERE "estoque" IS NOT NULL;
 ALTER TABLE "solicitacao_reembolso" ADD COLUMN "resposta" VARCHAR(500);
 ALTER TABLE "solicitacao_reembolso" ADD COLUMN "analisado_por_id" UUID;
 ALTER TABLE "solicitacao_reembolso" ADD CONSTRAINT "fk_solicitacao_reembolso_analisado_por_id" FOREIGN KEY ("analisado_por_id") REFERENCES "usuario"("id") ON DELETE SET NULL ON UPDATE NO ACTION;
+
+-- 29/11/2026: aparelho lembrado por 30 dias na verificação em duas etapas.
+CREATE TABLE "dispositivo_confiavel" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "token" VARCHAR(255) NOT NULL,
+    "usuario_id" UUID NOT NULL,
+    "dispositivo" VARCHAR(255),
+    "expira_em" TIMESTAMPTZ(6) NOT NULL,
+    "criado_em" TIMESTAMPTZ(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "dispositivo_confiavel_pkey" PRIMARY KEY ("id")
+);
+CREATE UNIQUE INDEX "dispositivo_confiavel_token_key" ON "dispositivo_confiavel"("token");
+CREATE INDEX "ix_dispositivo_confiavel_usuario" ON "dispositivo_confiavel"("usuario_id");
+ALTER TABLE "dispositivo_confiavel" ADD CONSTRAINT "fk_dispositivo_confiavel_usuario_id" FOREIGN KEY ("usuario_id") REFERENCES "usuario"("id") ON DELETE CASCADE ON UPDATE NO ACTION;
+
+-- 29/11/2026: aviso lido no sino do app.
+ALTER TABLE "notificacao" ADD COLUMN "lida_em" TIMESTAMPTZ(6);
+CREATE INDEX "ix_notificacao_nao_lida" ON "notificacao"("destinatario_id") WHERE "status" = 'ENVIADA' AND "lida_em" IS NULL;
+
+-- 29/11/2026: preços das assinaturas do Jaguara mudados pela administração.
+CREATE TABLE "preco_plataforma" (
+    "chave" VARCHAR(20) NOT NULL,
+    "valor_mensal" DECIMAL(10,2) NOT NULL,
+    "atualizado_por_id" UUID,
+    "atualizado_em" TIMESTAMPTZ(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "preco_plataforma_pkey" PRIMARY KEY ("chave"),
+    CONSTRAINT "ck_preco_plataforma_chave" CHECK ("chave" IN ('PANTERA', 'ESSENCIAL', 'EQUIPE', 'CLINICA')),
+    CONSTRAINT "ck_preco_plataforma_valor" CHECK ("valor_mensal" > 0)
+);

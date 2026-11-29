@@ -208,4 +208,11 @@ entity "configuracao_pagamento" as ConfiguracaoPagamento {
   * atualizado_em : timestamptz
 }
 Usuario |o--o{ ConfiguracaoPagamento
+entity "preco_plataforma" as PrecoPlataforma {
+  * chave : varchar(20) <<PK>>
+  --
+  * valor_mensal : numeric(10, 2)
+    atualizado_por_id : uuid
+  * atualizado_em : timestamptz
+}
 @enduml

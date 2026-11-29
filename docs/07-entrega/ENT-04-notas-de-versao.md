@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 0.1 | 01/11/2026 | Ricardo Guilhen | Estrutura e escopo planejado da v1.0. |
 | 1.0 | 01/12/2026 | Ricardo Guilhen | Notas da versão 1.0.0: funcionalidades por público, qualidade, compatibilidade, limitações conhecidas e o que vem depois; testes de 26/11 (seletores no app, barra do topo em todas as telas, pedido em janela com mais profissionais e recursos, turmas da creche, entrada e saída da diária, histórico completo dos cartões); testes de 27/11 (pedido pelo cartão com valor, serviços durante a estadia, Hospedagem e creche, estoque com histórico, resposta ao reembolso, valor na linha do tempo, stories do aniversário). |
+| 1.1 | 01/12/2026 | Nathan Rodrigues | Rotina: Pôr no Google Agenda no lugar da sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 Todas as mudanças relevantes do Jaguara são registradas aqui. As versões seguem o Versionamento Semântico (`MAIOR.MENOR.CORREÇÃO`).
 
@@ -43,7 +44,7 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 - Conta: cadastro com aceite dos termos, confirmação por e-mail, login com bloqueio depois de 5 erros, login com Google e Apple, recuperação de senha (também com a conta aberta, sempre pelo link do e-mail) e aceite obrigatório quando os termos mudam (UC-01, UC-02, UC-03, RF46).
 - Pets: lista com filtro por situação, cadastro com foto, espécie e raça, edição, arquivamento e desarquivamento, exclusão do pet sem histórico, e responsáveis que dividem os cuidados (UC-04, UC-05).
 - Saúde: vacinas com próxima dose, medicamentos com lembrete por dose, exames com laudo, alergias e restrições com destaque das graves, documentos de até 10 MB e linha do tempo (UC-12 a UC-14, UC-34 a UC-37).
-- Rotina: agenda de eventos por pet, sincronização com o Google Agenda, notificações push e por e-mail com preferências por tipo (os dois canais e até 5 horários de aviso, com tempo próprio) e "lembrar daqui a 15 min", e plano alimentar com registro das refeições (UC-08, UC-09, UC-10, UC-31).
+- Rotina: agenda de eventos por pet, cada compromisso futuro levado ao Google Agenda com um toque, notificações push e por e-mail com preferências por tipo (os dois canais e até 5 horários de aviso, com tempo próprio) e "lembrar daqui a 15 min", e plano alimentar com registro das refeições (UC-08, UC-09, UC-10, UC-31).
 - Gastos: despesas por categoria e relatório mensal em PDF (UC-06, UC-07).
 - Serviços: busca de empresas por nome e categoria, catálogo, solicitação com horários livres, acompanhamento com histórico e cancelamento, e pagamento com PIX, cartão ou boleto (UC-33, UC-40, UC-42, UC-44).
 - Compartilhamento do perfil do pet por escopo e validade, com revogação (UC-11).

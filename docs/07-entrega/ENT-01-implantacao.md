@@ -19,6 +19,7 @@
 | 1.0 | 01/12/2026 | Micaela Dorneles | Variáveis de ambiente da v1.0 (pagamento, push, Google Agenda, IA, arquivos), esteira real dos três repositórios, migrações, contas externas e verificação depois da implantação. |
 | 1.1 | 27/11/2026 | Micaela Dorneles | Prévia e demonstração pública (seção 11); variáveis do cadastro seguro, da verificação em duas etapas, dos planos e do pagamento direto à empresa. |
 | 1.2 | 01/12/2026 | Micaela Dorneles | Conta Mercado Pago do Jaguara configurada e trocada na administração (Recebimentos do Jaguara); as variáveis MP_* do servidor viram plano B. |
+| 1.3 | 01/12/2026 | Nathan Rodrigues | Saem `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` e o retorno do Google Agenda: o UC-09 não usa credencial. |
 
 ## 1. Objetivo
 
@@ -64,7 +65,7 @@ Descrever como colocar o Jaguara no ar, atualizar versões, fazer backup e resta
 | `URL_WEB` | `https://app.<dominio>` (origem do CORS e base dos links de e-mail; o primeiro endereço da lista é o da Enterprise, usado no link do termo do cliente, `/termo/<código>`) | Sim | — |
 | `URL_SITE` | `https://<dominio>` (endereço do site, usado no link e no QR Code do pet perdido) | Não | O primeiro `URL_WEB` sem o `app.` |
 | `URL_APP` | `jaguara://` | Sim | — |
-| `URL_API_PUBLICA` | `https://api.<dominio>` (webhook do pagamento e retorno do Google) | Sim em produção | Webhook e Google não funcionam fora do ambiente local |
+| `URL_API_PUBLICA` | `https://api.<dominio>` (webhook do pagamento e retorno do Mercado Pago) | Sim em produção | Webhook e conexão do Mercado Pago não funcionam fora do ambiente local |
 | `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SEGREDO` | Plano B das credenciais do Mercado Pago do Jaguara. O normal é configurar na administração, em **Recebimentos do Jaguara** (cifradas no banco; valem antes destas) | Não | Pagamentos e assinaturas simulados, aprovados na hora |
 | `MP_CLIENT_ID`, `MP_CLIENT_SECRET` | Plano B do aplicativo de marketplace (OAuth das empresas), também configurável na administração. URL de retorno: `<URL_API_PUBLICA>/v1/recebimentos/mercado-pago/retorno` | Não | As empresas não conectam a conta e os tutores pagam no local |
 | `MP_TAXA_PLATAFORMA` | Taxa inicial do Jaguara em cada pagamento às empresas, em %; a administração muda depois | Não | 0 |
@@ -73,7 +74,6 @@ Descrever como colocar o Jaguara no ar, atualizar versões, fazer backup e resta
 | `CONSULTA_CNPJ`, `GEOCODIFICADOR` | `simulada` / `simulado` só sem internet | Não | BrasilAPI (CNPJ e coordenadas do CEP) |
 | `DEMONSTRACAO_HABILITADA`, `DEMONSTRACAO_HORAS`, `URL_TUTOR_WEB`, `URL_FORMULARIO_OPINIAO` | Ver a seção 11 | Não | Demonstração desligada |
 | `PUSH_EXPO`, `EXPO_ACCESS_TOKEN` | `true` e o token do Expo | Não | O push vai só para o log |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth do tipo "aplicativo da web" | Não | Calendário simulado |
 | `GOOGLE_LOGIN_CLIENT_IDS` | IDs de cliente OAuth do app (Android, iOS e web), separados por vírgula | Não | Login com Google desligado (503) |
 | `APPLE_CLIENT_ID` | Bundle ID do app (`br.com.jaguarapet.app`) | Não | Login com Apple desligado (503) |
 | `ANTHROPIC_API_KEY`, `IA_MODELO`, `IA_LIMITE_DIARIO` | Chave e modelo do provedor de IA; limite de perguntas por dia | Não | Respostas simuladas do assistente |
@@ -107,7 +107,7 @@ Sem `CAPROVER_URL`, os jobs de imagem e implantação ficam pulados e não gasta
 | Mercado Pago | PIX e cartão (UC-44); webhook em `<URL_API_PUBLICA>/v1/webhooks/pagamentos` | Credenciais de teste em homologação e de produção na produção |
 | Provedor de e-mail (API) | Confirmação de conta, recuperação de senha, convites e avisos | `EMAIL_API_KEY` e domínio do remetente verificado |
 | Expo e EAS | Build do app e push | Projeto no EAS (`extra.eas.projectId`) e `EXPO_ACCESS_TOKEN` |
-| Google Cloud | Google Agenda (UC-09) e login com Google (RF46) | Credencial OAuth "aplicativo da web" com o retorno `<URL_API_PUBLICA>/v1/calendario-externo/google/retorno`; credenciais Android (pacote e SHA-1 do EAS) e iOS (bundle ID) para o login |
+| Google Cloud | Login com Google (RF46) | Credenciais OAuth Android (pacote e SHA-1 do EAS), iOS (bundle ID) e web para o login; o Google Agenda (UC-09) não precisa de credencial |
 | Apple Developer | Login com Apple (RF46) | Capacidade *Sign in with Apple* no bundle ID `br.com.jaguarapet.app` |
 | Provedor de IA | Assistente do plano PANTERA | Chave e modelo nas variáveis da seção 4.1 |
 

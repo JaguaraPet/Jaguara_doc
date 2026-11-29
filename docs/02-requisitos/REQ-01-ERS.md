@@ -24,6 +24,7 @@
 | 3.3 | 01/12/2026 | Ricardo Guilhen | Requisitos da v1.0 que entraram depois de 14/11 (RF47 a RF62, RN43 a RN49): demonstração, tela Hoje, lembretes, perfil público e logo, rotinas, avaliações, importação, planos, cadastro seguro, duas etapas, recebimento direto, álbum, pet perdido, configurações, meus dados e atividade da equipe. RF15 (memorial) fora da v1.0. |
 | 3.4 | 01/12/2026 | Ricardo Guilhen | Tipos de estabelecimento por inteiro: estadias por diária com vagas, diário e pacotes (RF63), produtos sem marketplace (RF64), recebimento no local com prova (RF65) e pagar antes, no dia ou depois (RF66), com RN50 a RN53. |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | Vários serviços na mesma visita (RF67), serviço que ocupa vários recursos ao mesmo tempo (RF68), planos mensais das empresas (RF69) e receita e conta de recebimento do Jaguara (RF70); pagamento pela página do Mercado Pago (RF66); RN54 a RN56. |
+| 3.6 | 01/12/2026 | Nathan Rodrigues | RF09 e RN13: o tutor leva o compromisso ao Google Agenda. Importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Introdução
 
@@ -102,7 +103,7 @@ Prioridade MoSCoW: **Must** (indispensável na v1.0), **Should** (importante, en
 | RF06 | Controlar despesas | Permite registrar despesas relacionadas ao pet | Tutor | RN10 | UC-06 | Should |
 | RF07 | Emitir relatório de despesas | Permite gerar relatórios financeiros | Tutor | RN11 | UC-07 | Should |
 | RF08 | Registrar alimentação | Permite registrar refeições e plano alimentar do pet | Tutor | RN12 | UC-08 | Should |
-| RF09 | Sincronizar calendário externo | Permite integração com calendários externos | Tutor | RN13 | UC-09 | Could |
+| RF09 | Pôr compromisso no Google Agenda | Leva um compromisso da agenda do pet para o Google Agenda do tutor, com título, horário e local preenchidos, sem conectar conta | Tutor | RN13 | UC-09 | Could |
 | RF10 | Gerenciar calendário | Permite cadastrar eventos, consultas e compromissos | Tutor | RN14 | UC-10 | Must |
 | RF11 | Compartilhar perfil do pet | Permite compartilhar informações do pet com terceiros | Tutor | RN15 | UC-11 | Should |
 | RF12 | Visualizar vacinação | Permite consultar o histórico vacinal do pet | Tutor | RN16 | UC-12 | Must |
@@ -183,7 +184,7 @@ A especificação detalhada de cada requisito está no caso de uso correspondent
 | RN10 | Classificação de despesas | Toda despesa tem uma categoria previamente definida |
 | RN11 | Exportação de relatórios | Relatórios financeiros podem ser exportados em PDF |
 | RN12 | Controle alimentar | O tutor pode definir metas e limites diários de alimentação para cada pet |
-| RN13 | Sincronização de calendários | Só calendários previamente autorizados pelo usuário são sincronizados |
+| RN13 | Compromisso no calendário externo | O compromisso só vai para o Google Agenda quando o tutor pede, e o Jaguara não lê a agenda pessoal do tutor |
 | RN14 | Conflito de agendamentos | O sistema impede agendamentos conflitantes para o mesmo pet, profissional ou recurso |
 | RN15 | Compartilhamento de perfil | As informações compartilhadas respeitam as permissões definidas pelo tutor |
 | RN16 | Consulta de vacinação | Só registros de vacinação válidos e vinculados ao pet são exibidos |
@@ -253,7 +254,7 @@ A forma como a arquitetura atende a cada RNF está no [ARQ-01](../03-arquitetura
 
 | Interface | Finalidade | Requisitos |
 |---|---|---|
-| Calendários externos (Google Calendar, Microsoft Outlook) | Sincronização de eventos | RF09 |
+| Google Agenda | Recebe o compromisso que o tutor leva (link de modelo do Google, sem conta conectada) | RF09 |
 | Gateway de pagamento | Cobrança por PIX, cartão e boleto | RF43, RF44 |
 | Serviço de e-mail transacional | Confirmação de conta, recuperação de senha, notificações | RF01, RF03, RF32 |
 | Serviço de notificação *push* | Lembretes no app | RF32 |
