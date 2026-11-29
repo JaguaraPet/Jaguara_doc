@@ -18,6 +18,7 @@
 | 0.1 | 01/11/2026 | Ricardo Guilhen | Estrutura do relatório. A execução depende da implementação da v1.0. |
 | 1.0 | 29/11/2026 | Micaela Dorneles | Resultado dos testes automatizados da v1.0 (API, app e web), incluindo as funções da revisão de produto (JAG-219 a JAG-267), cobertura, rastreabilidade com o TST-02 e desvios. Os resultados dos testes manuais e não funcionais entram nos campos marcados "a registrar". Testes de 26/11: turmas da creche, entrada e saída da diária, profissionais e recursos a mais, atendimento durante a estadia, histórico completo do perfil e xixi e cocô sem GPS na API; seletores de data, hora e número, Marcar todos e passar o dia sem ninguém no app; aceite em janela, pets da turma e histórico dos cartões na web; testes de 27/11: estoque com histórico, resposta ao reembolso, serviços durante a estadia, Hospedagem e creche e valor na linha do tempo (521 de unidade, 315 de integração, 198 no app e 198 na web; cobertura de 72,03%). |
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Teste em produção (28 e 29/11) com o roteiro completo e os defeitos corrigidos; teste de carga com k6 (RNF03 atendido), auditoria automática de acessibilidade (WCAG), backup diário com restauração (RNF07) e monitor de disponibilidade (RNF02). Falta o SUS. |
+| 1.2 | 01/12/2026 | Micaela Dorneles | Usabilidade (RNF06, JAG-209) pelo formulário de opinião da demonstração pública, no lugar do SUS presencial. |
 
 ## 1. Objetivo
 
@@ -25,7 +26,7 @@ Registrar o resultado da execução dos testes planejados no [TST-01](TST-01-pla
 
 ## 2. Situação
 
-Os testes automatizados rodam na CI de cada repositório a cada pull request e foram executados de novo sobre a versão candidata em 29/11/2026. Em 28 e 29/11 o time percorreu o roteiro completo na produção (JAG-121 e JAG-206): cadastro com verificação em duas etapas, pedido, aceite, atendimento e vacina, pagamento real por Pix com reembolso, conversa, notificações com o app fechado, lembrete do agendamento, exportação dos dados (LGPD), atividade da equipe e recuperação de senha, todos aprovados depois das correções da seção 7. Em 29/11 entraram o teste de carga (JAG-207), a auditoria automática de acessibilidade (JAG-208), o backup diário com teste de restauração (JAG-210) e o monitor de disponibilidade (JAG-211). Só o teste de usabilidade com 5 pessoas (JAG-209) continua a fazer.
+Os testes automatizados rodam na CI de cada repositório a cada pull request e foram executados de novo sobre a versão candidata em 29/11/2026. Em 28 e 29/11 o time percorreu o roteiro completo na produção (JAG-121 e JAG-206): cadastro com verificação em duas etapas, pedido, aceite, atendimento e vacina, pagamento real por Pix com reembolso, conversa, notificações com o app fechado, lembrete do agendamento, exportação dos dados (LGPD), atividade da equipe e recuperação de senha, todos aprovados depois das correções da seção 7. Em 29/11 entraram o teste de carga (JAG-207), a auditoria automática de acessibilidade (JAG-208), o backup diário com teste de restauração (JAG-210) e o monitor de disponibilidade (JAG-211). A usabilidade (JAG-209) passou a ser avaliada pelo formulário de opinião da demonstração pública, no lugar do SUS presencial.
 
 ## 3. Resumo da execução
 
@@ -102,7 +103,7 @@ A cobertura medida é a dos testes de unidade. Ela caiu dos 89,28% da versão ca
 | RNF02 | Disponibilidade ≥ 99,0% | Monitor externo no GitHub Actions a cada 5 minutos (API, web, app web e demonstração, três tentativas), com a issue "Fora do ar" aberta e fechada sozinha; o histórico das execuções mede a disponibilidade ao longo do mês | Monitor ativo; medição em andamento |
 | RNF03 | p95 ≤ 500 ms (leitura) e ≤ 1 s (escrita) | k6 em 29/11 contra a prévia (mesmo servidor e versão da produção): 100 usuários simultâneos por 3 minutos, uma ação a cada 20 a 30 s por usuário; leituras com p95 de 41 ms, escritas com p95 de 47 ms, 0 erros em 625 requisições | Atendido (API) |
 | RNF04 | Responsivo de 360 a 1920 px | Ponta a ponta da web em tela de computador e de celular (Pixel 7) aprovados | Atendido na web |
-| RNF06 | SUS ≥ 70 e WCAG 2.2 AA | Auditoria automática com o axe-core (regras WCAG 2.0, 2.1 e 2.2 A e AA) em 10 telas, nos temas claro e escuro: site, entrar, Hoje, Agenda, Pedidos, Clientes, Catálogo, Pagamentos e boas-vindas do app. Um único problema, o contraste do título das boas-vindas no tema claro (2,1:1), corrigido (5,9:1). SUS com 5 usuários (JAG-209) a registrar | WCAG atendido na auditoria automática; SUS a registrar |
+| RNF06 | SUS ≥ 70 e WCAG 2.2 AA | Auditoria automática com o axe-core (regras WCAG 2.0, 2.1 e 2.2 A e AA) em 10 telas, nos temas claro e escuro: site, entrar, Hoje, Agenda, Pedidos, Clientes, Catálogo, Pagamentos e boas-vindas do app. Um único problema, o contraste do título das boas-vindas no tema claro (2,1:1), corrigido (5,9:1). Usabilidade avaliada pelo formulário de opinião ao fim da demonstração pública (JAG-209), no lugar do SUS presencial | WCAG atendido na auditoria automática; usabilidade pelo formulário da demonstração |
 | RNF07 | Backup diário e restauração testada | Backup diário às 3h30 no worker (pg_dump completo, cifrado com AES-256-GCM, um arquivo por dia do mês: 30 dias de cópias), seguido de restauração num banco descartável e conferência das tabelas, todo dia; resultado na auditoria (Logs da administração). Restauração conferida com o banco local de 88 tabelas | Atendido (RPO de 24 h) |
 | RNF08 | Atualização em ≤ 2 s | Testes de integração do Socket.IO (chat e pagamento) entregam o evento ao outro cliente conectado | Atendido em ambiente de teste |
 | RNF09 | Cobertura ≥ 70%, lint e build sem erros | 72,03% de linhas nos testes de unidade; lint, tipos e build verdes nos três repositórios | Atendido |
@@ -145,12 +146,13 @@ Defeitos achados nos testes exploratórios entram aqui com o ID do Jira.
 | Monitor de disponibilidade a cada 5 minutos, não a cada 1 | O agendamento do GitHub Actions tem intervalo mínimo de 5 minutos e não exige serviço pago | Três tentativas por verificação; a disponibilidade mensal continua mensurável pelo histórico |
 | Teste de carga na prévia, com uma ação a cada 20 a 30 s por usuário | A API limita 300 requisições por minuto por IP, e o teste sai de uma máquina só; a prévia roda a mesma versão no mesmo servidor da produção | Ritmo de uso real de app com 100 usuários simultâneos; capacidade acima disso (RNF05) não foi medida |
 | Acessibilidade só com auditoria automática | O axe-core cobre cerca de metade dos critérios WCAG; o resto pede avaliação manual | Telas principais sem violações; os testes de componentes acham botões e campos pelo papel e pelo nome acessível, como um leitor de tela; navegação por teclado e leitor de tela a conferir à mão |
+| Usabilidade pelo formulário de opinião da demonstração, sem o SUS com 5 usuários | Decisão do time em 29/11: quem testa a demonstração pública já responde o formulário ao final, com mais pessoas e no uso real | As respostas do formulário substituem a medição do SUS ≥ 70 do RNF06 |
 
 ## 9. Recomendação
 
 **Liberar com restrições**, condicionado a:
 
-1. registrar o SUS com 5 usuários (RNF06); o teste de carga (RNF03) e a auditoria WCAG ficaram dentro das metas;
+1. acompanhar as respostas do formulário de opinião da demonstração (usabilidade, RNF06); o teste de carga (RNF03) e a auditoria WCAG ficaram dentro das metas;
 2. nenhum defeito crítico ou alto aberto nos testes exploratórios (os achados no teste em produção estão corrigidos, seção 7);
 3. publicar as limitações da seção 8 nas notas de versão (ENT-04).
 
