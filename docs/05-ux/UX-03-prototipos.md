@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 0.5 | 01/11/2026 | Ricardo Guilhen | Estrutura do documento, telas a prototipar e regras de exportação. Protótipos em andamento no Figma. |
 | 1.0 | 23/11/2026 | Micaela Dorneles | Exportação das 25 telas das JAG-83 e JAG-130 a JAG-134 em PNG 2x e PDF, com os arquivos de origem em HTML. |
+| 1.1 | 01/12/2026 | Nathan Rodrigues | Nota no protótipo 11: a tela de conectar o Google Agenda deu lugar ao Pôr no Google Agenda (UC-09). |
 
 ## 1. Objetivo
 
@@ -127,6 +128,8 @@ O arquivo de origem abre no navegador, com um quadro por tela no padrão `JAG-nn
 ### 11 · Google Agenda (JAG-131)
 
 ![Google Agenda](prototipos/UX-03-11-google-agenda.png)
+
+> Protótipo substituído em 29/11/2026: a importação da agenda pessoal saiu (traria compromissos que não são do pet). No app, cada compromisso futuro da Agenda tem **Pôr no Google Agenda**, que abre o Google Agenda com o compromisso preenchido (UC-09).
 
 ### 12 · Notificações (JAG-131)
 

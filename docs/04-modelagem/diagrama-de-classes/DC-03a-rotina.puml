@@ -14,18 +14,7 @@ class EventoCalendario {
   - dataHoraFim : DateTime [0..1]
   - local : String [0..1]
   - origem : OrigemEvento
-  - idExterno : String [0..1]
   + temConflito(outro : EventoCalendario) : Boolean
-}
-
-class CalendarioExterno {
-  - provedor : ProvedorCalendario
-  - contaExterna : String
-  - tokenAutorizacao : String
-  - autorizado : Boolean
-  - ultimaSincronizacao : DateTime [0..1]
-  + sincronizar()
-  + revogarAutorizacao()
 }
 
 class PlanoAlimentar {
@@ -52,8 +41,6 @@ Pet "1" *-- "refeicoes 0..*" RegistroAlimentacao
 RegistroAlimentacao "0..*" --> "plano 0..1" PlanoAlimentar
 
 EventoCalendario "0..*" --> "criadoPor 1" Usuario
-Usuario "1" *-- "calendariosExternos 0..*" CalendarioExterno
-EventoCalendario "0..*" -right-> "origemExterna 0..1" CalendarioExterno
 
 ' Classes da v1.0 (MOD-01 1.4), com os atributos do banco
 class Rotina {

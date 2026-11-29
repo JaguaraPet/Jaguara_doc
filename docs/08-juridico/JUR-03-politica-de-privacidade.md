@@ -18,6 +18,7 @@
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir do ARQ-02 2.0 e dos gaps da avaliação de 10/11/2026. |
 | 0.2 | 01/12/2026 | Ricardo Guilhen | Prestadores da v1.0 (consulta de CNPJ e de CEP, login social e Google Agenda) e a lista de suboperadores apontada para o ARQ-02, seção 8, no lugar de um anexo que não existia. |
 | 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 e publicado como a versão 1.0 aceita no app e na web: o que o assistente virtual recebe e a guarda dos dados como o sistema faz (anonimização na exclusão da conta, no lugar de prazos de apagamento que a v1.0 não aplica). |
+| 1.1 | 01/12/2026 | Nathan Rodrigues | Google Agenda sai dos prestadores: o tutor leva o compromisso pelo próprio aparelho e o Jaguara não envia nem lê dados do Google. |
 
 ## 1. Objetivo
 
@@ -75,7 +76,7 @@ O Jaguara não trata dados pessoais sensíveis (como saúde de pessoas, religiã
 ### 4.4 Com quem compartilhamos
 
 - **Empresas que você autorizar**, só com os dados e pelo tempo que você escolher.
-- **Prestadores de serviço do Jaguara** (hospedagem, armazenamento, pagamento, e-mail, notificações, assistente virtual, consulta de CNPJ e de CEP, login com Google e Apple e Google Agenda), que só podem usar os dados para prestar o serviço ao Jaguara. A lista atualizada, com o que cada um recebe, está no [ARQ-02](../03-arquitetura/ARQ-02-seguranca-e-lgpd.md), seção 8.
+- **Prestadores de serviço do Jaguara** (hospedagem, armazenamento, pagamento, e-mail, notificações, assistente virtual, consulta de CNPJ e de CEP e login com Google e Apple), que só podem usar os dados para prestar o serviço ao Jaguara. A lista atualizada, com o que cada um recebe, está no [ARQ-02](../03-arquitetura/ARQ-02-seguranca-e-lgpd.md), seção 8.
 - **Autoridades**, quando houver ordem judicial ou obrigação legal.
 
 O Jaguara não vende dados pessoais.

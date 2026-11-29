@@ -22,6 +22,7 @@
 | 3.3 | 01/12/2026 | Ricardo Guilhen | Rastreabilidade dos requisitos da v1.0 que entraram depois de 14/11 (RF47 a RF62, RN43 a RN49); RF15 fora da v1.0. |
 | 3.4 | 01/12/2026 | Ricardo Guilhen | RF63 a RF66 e RN50 a RN53 (estadias, produtos, recebimento no local e pagar antes ou depois). |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | RF67 a RF70 e RN54 a RN56 (visitas, recursos ao mesmo tempo, planos mensais, receita e conta do Jaguara). |
+| 3.6 | 01/12/2026 | Nathan Rodrigues | RF09 com o UC-09 novo (Pôr compromisso no Google Agenda), sem a classe CalendarioExterno. |
 
 ## 1. Objetivo
 
@@ -39,7 +40,7 @@ Garantir que todo requisito tenha caso de uso, história, classes e testes, e qu
 | RF06 | Controlar despesas | RN10 | UC-06 | US-06 | Despesa, CategoriaDespesa, Pet | CT-06-01, CT-06-02 |
 | RF07 | Emitir relatório de despesas | RN11 | UC-07 | US-07 | Relatorio, Despesa | CT-07-01, CT-07-02 |
 | RF08 | Registrar alimentação | RN12 | UC-08 | US-08 | PlanoAlimentar, RegistroAlimentacao | CT-08-01, CT-08-02 |
-| RF09 | Sincronizar calendário externo | RN13 | UC-09 | US-09 | CalendarioExterno, EventoCalendario | CT-09-01, CT-09-02 |
+| RF09 | Pôr compromisso no Google Agenda | RN13 | UC-09 | US-09 | EventoCalendario, Agendamento | CT-09-01, CT-09-02 |
 | RF10 | Gerenciar calendário | RN14 | UC-10 | US-10 | EventoCalendario, Notificacao | CT-10-01, CT-10-02, CT-10-03 |
 | RF11 | Compartilhar perfil do pet | RN15 | UC-11 | US-11 | CompartilhamentoPet | CT-11-01, CT-11-02 |
 | RF12 | Visualizar vacinação | RN16 | UC-12 | US-12 | Vacinacao | CT-12-01, CT-12-02 |

@@ -21,6 +21,7 @@
 | 2.1 | 14/11/2026 | Ricardo Guilhen | Ligação com os textos jurídicos (JUR-02, JUR-03 e JUR-04) e a regra RN41. |
 | 2.2 | 14/11/2026 | Ricardo Guilhen | Sessões e controle de acesso alinhados à ADR-012 e provedores de login social na lista de serviços externos. |
 | 2.3 | 01/12/2026 | Ricardo Guilhen | Controles da v1.0: verificação em duas etapas (TOTP) obrigatória na conta da empresa, segredo e códigos de recuperação protegidos, cadastro seguro com CNPJ conferido, atividade da equipe na auditoria e tokens do Mercado Pago das empresas cifrados; suboperadores da v1.0 (Mercado Pago, BrasilAPI, Anthropic, Google). |
+| 2.4 | 01/12/2026 | Nathan Rodrigues | Google Agenda deixa de ser suboperador: o tutor leva o compromisso pelo próprio aparelho (UC-09) e importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Objetivo
 
@@ -92,7 +93,7 @@ O animal não é titular de dados, mas quase tudo que se guarda sobre ele identi
 | Foto | Pode mostrar pessoas, a casa e a localização pelo GPS dos metadados | Metadados EXIF e de GPS removidos pelo *worker* antes de a foto ficar disponível; arquivo com nome aleatório |
 | Documentos (receitas, laudos, carteira de vacina) | Trazem nome, endereço e às vezes o CPF do tutor | Nível Restrito; armazenamento privado com URL assinada de leitura de 5 minutos, gerada só depois de checar a permissão (RN15, RN26); arquivo cifrado no armazenamento |
 | Histórico clínico, vacinas e medicamentos | Mostra rotina, gastos e condição financeira da família | Acesso por posse, responsável ou compartilhamento com escopo; leitura por empresa registrada em `LogAuditoria` |
-| Agenda e eventos | Mostram horários em que a família está fora de casa | Títulos de eventos enviados ao calendário externo sem dado de saúde; só com autorização (RN13) |
+| Agenda e eventos | Mostram horários em que a família está fora de casa | O compromisso só vai ao Google Agenda quando o tutor toca em Pôr no Google Agenda, pelo próprio aparelho; o Jaguara não envia nem lê nada do Google (RN13) |
 
 Regras do ciclo de vida:
 
@@ -146,7 +147,6 @@ O Jaguara só envia a cada serviço o mínimo necessário para a finalidade. A e
 | Hospedagem (VPS e PostgreSQL) | Todos | Executar a plataforma | Brasil (requisito na escolha do provedor) | Contrato de serviço; seção 6 |
 | Armazenamento de arquivos | Fotos e documentos | Guardar arquivos | Brasil, de preferência | Contrato; *bucket* privado |
 | Gateway de pagamento | Nome, e-mail e CPF do pagador, valor | Cobrança (RF43, RF44) | Brasil | Contrato do gateway, que é controlador dos dados de pagamento que coleta |
-| Calendário externo (Google) | Título, data e local dos eventos, sem dado de saúde | Sincronizar agenda (RN13) | Exterior | Pedido e autorização do próprio titular via OAuth (art. 33, VIII e IX) e termos do provedor |
 | E-mail transacional | E-mail e texto da mensagem | Confirmação de conta, recuperação de senha e avisos | Exterior, em geral | Cláusulas-padrão contratuais da ANPD (art. 33, II, b; Resolução CD/ANPD nº 19/2024) |
 | *Push* (Expo, FCM e APNs) | Token do dispositivo e texto da notificação, sem dado de saúde nem CPF | Lembretes e avisos (RN37) | Exterior | Cláusulas-padrão contratuais; texto mínimo, como "Lembrete de medicamento do Thor" |
 | Provedor de IA do assistente (Anthropic) | Dados do pet escolhido na conversa (nome, espécie, raça, idade, sexo, castração, peso, alergias, vacinas, medicamentos em uso, rotinas e próximos agendamentos) e o texto da conversa; nada do tutor | Assistente virtual (RF42) | Exterior | Cláusulas-padrão contratuais; contrato sem retenção e sem uso dos dados para treino; aviso ao tutor para não digitar dados pessoais |
@@ -170,7 +170,7 @@ As seções 4 e 8 dão os dados, as bases legais e os destinatários. Esta tabel
 | Conta da empresa | Jaguara (controlador) | Representantes | Dados da empresa e do representante | E-mail transacional | Contrato |
 | Funcionários da empresa | Empresa (controladora); Jaguara (operador) | Funcionários | Identificação e acesso | Nenhum | Contrato da empresa com o funcionário |
 | Cadastro de clientes da empresa | Empresa (controladora); Jaguara (operador) | Clientes sem conta e tutores | Identificação, contato e pets | Nenhum | Consentimento coletado pela empresa (RN25) |
-| Agendamento e atendimento | Empresa (controladora); Jaguara (operador) | Clientes e tutores | Agenda, serviços, registros do atendimento | Calendário externo, se autorizado | Contrato da empresa com o cliente |
+| Agendamento e atendimento | Empresa (controladora); Jaguara (operador) | Clientes e tutores | Agenda, serviços, registros do atendimento | Nenhum | Contrato da empresa com o cliente |
 | Chat | Jaguara e empresa, cada um sobre suas mensagens | Tutores e funcionários | Mensagens | Nenhum | Contrato |
 | Auditoria e segurança | Jaguara (controlador) | Todos | Logs | Nenhum | Legítimo interesse |
 

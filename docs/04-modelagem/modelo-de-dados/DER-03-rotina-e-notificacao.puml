@@ -15,22 +15,8 @@ entity "evento_calendario" as EventoCalendario {
     data_hora_fim : timestamptz
     local : varchar(255)
   * origem : origem_evento
-    id_externo : varchar(255)
   * pet_id : uuid <<FK>>
   * criado_por_id : uuid <<FK>>
-    calendario_externo_id : uuid <<FK>>
-  * criado_em : timestamptz
-  * atualizado_em : timestamptz
-}
-entity "calendario_externo" as CalendarioExterno {
-  * id : uuid <<PK>>
-  --
-  * provedor : provedor_calendario
-  * conta_externa : varchar(255)
-  * token_autorizacao : varchar(255)
-  * autorizado : boolean
-    ultima_sincronizacao : timestamptz
-  * usuario_id : uuid <<FK>>
   * criado_em : timestamptz
   * atualizado_em : timestamptz
 }
@@ -130,6 +116,7 @@ entity "notificacao" as Notificacao {
   * destinatario_id : uuid <<FK>>
   * origem_tipo : varchar(40)
   * origem_id : uuid
+    lida_em : timestamptz
   * criado_em : timestamptz
   * atualizado_em : timestamptz
 }
@@ -186,10 +173,8 @@ entity "dispositivo_push" as DispositivoPush {
   * atualizado_em : timestamptz
 }
 
-CalendarioExterno |o--o{ EventoCalendario
 Usuario ||--o{ EventoCalendario
 Pet ||--o{ EventoCalendario
-Usuario ||--o{ CalendarioExterno
 Pet ||--o{ PlanoAlimentar
 Pet ||--o{ RegistroAlimentacao
 PlanoAlimentar |o--o{ RegistroAlimentacao

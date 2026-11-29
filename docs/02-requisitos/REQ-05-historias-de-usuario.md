@@ -23,6 +23,7 @@
 | 3.3 | 01/12/2026 | Ricardo Guilhen | Histórias da v1.0 que entraram depois de 14/11 (US-47 a US-60), com cenários em Gherkin. |
 | 3.4 | 01/12/2026 | Ricardo Guilhen | US-61 (estadias por diária), US-62 (produtos sem marketplace) e US-63 (receber no local com prova). |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | US-64 (planos mensais) e US-65 (receita e conta do Jaguara). |
+| 3.6 | 01/12/2026 | Nathan Rodrigues | US-09 reescrita: pôr compromisso no google agenda, sem importar a agenda pessoal. |
 
 ## 1. Objetivo
 
@@ -238,25 +239,25 @@ Funcionalidade: US-08 Registrar Alimentação
 
 <a id="us-09"></a>
 
-### US-09 · Sincronizar Calendário Externo
+### US-09 · Pôr compromisso no Google Agenda
 
-> Como tutor, preciso sincronizar o meu calendário externo com o calendário do aplicativo.
+> Como tutor, quero pôr um compromisso do meu pet no Google Agenda, para ver junto com os meus outros compromissos.
 
 **Caso de uso:** [UC-09](REQ-04-especificacao-casos-de-uso.md#uc-09) · **Requisito:** RF09 · **Prioridade:** Could
 
 ```gherkin
 # language: pt
-Funcionalidade: US-09 Sincronizar Calendário Externo
+Funcionalidade: US-09 Pôr compromisso no Google Agenda
 
-  Cenário: Sincronização autorizada
-    Dado que o tutor tem conta Google
-    Quando autoriza o acesso ao calendário externo
-    Então os eventos são sincronizados com o calendário do aplicativo
+  Cenário: Compromisso futuro vai para o Google com tudo preenchido
+    Dado que o banho do Thor está marcado para amanhã às 10h no Pet Shop Patas
+    Quando o tutor toca em "Pôr no Google Agenda"
+    Então o Google Agenda abre com "Banho", amanhã das 10h às 11h, no Pet Shop Patas
 
-  Cenário: Autorização negada (RN13)
-    Dado que o tutor iniciou a sincronização
-    Quando nega o acesso no provedor do calendário
-    Então a sincronização é cancelada e nada é importado
+  Cenário: A agenda pessoal não entra no Jaguara (RN13)
+    Dado que o tutor tem outros compromissos no Google Agenda
+    Quando ele abre a aba Agenda do Jaguara
+    Então só aparecem os compromissos dos pets
 ```
 
 <a id="us-10"></a>

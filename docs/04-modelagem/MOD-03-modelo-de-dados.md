@@ -23,6 +23,7 @@
 | 1.5 | 14/11/2026 | Ricardo Guilhen | Tabela `identidade_externa` e `usuario.senha_hash` opcional para o login social (RF46, ADR-012). |
 | 1.6 | 01/12/2026 | Ricardo Guilhen | Dicionário, DER e script físico conferidos com o banco da v1.0: verificação em duas etapas, cadastro seguro e perfil público da empresa (com logo), atividade da equipe na auditoria, avaliações, rotinas, quem cuida hoje, fotos e pet perdido, doses registradas, push, assinaturas das empresas, recebimento direto e demonstração; lembretes com vários canais e horários, quem faz cada tarefa do dia, foto de perfil, registro de peso (também pela clínica), diário de sintomas, cio, recado da ficha para quem cuida os escopos PESO, ALIMENTACAO, ROTINAS, SINTOMAS e CIO no compartilhamento, passeios, pet sitter por um período e ração do pacote (85 tabelas). |
 | 1.7 | 01/12/2026 | Ricardo Guilhen | Tipos de estabelecimento: `produto`, `pedido`, `item_pedido`, `pacote_diarias` e `registro_estadia`; cobrança por diária no serviço, vagas no recurso, estadia, entrada e saída no agendamento, produto no item do atendimento, recebimento no local no pagamento (pagador opcional, comprovante ou justificativa) e entrega e pagamento antecipado na empresa; saem `memorial`, `item_memorial`, `pet.data_falecimento` e o status FALECIDO (sem falecimento no produto). Visitas e recursos ao mesmo tempo (`servico_recurso`, `agendamento_recurso`, `solicitacao_adicional`, `agendamento.visita_id`), planos mensais das empresas (`plano_cliente`, `item_plano_cliente`, `assinatura_cliente`), renovação automática do PANTERA (`assinatura.gateway_id`), conta do Jaguara (`configuracao_pagamento`) e pagamento pela página do Mercado Pago (`MERCADO_PAGO` em `metodo_pagamento`); sai `pagamento.nota_fiscal_url`, nunca preenchida (78 tabelas). Testes de 26/11: turma da creche (`TURMA` em `tipo_recurso` e `pet_turma`), entrada e saída da diária no serviço (`hora_entrada`, `hora_saida`), profissionais a mais no agendamento (`agendamento_profissional`) e o pet com atendimento na mesma empresa durante a estadia (o `EXCLUDE` por pet separado em atendimentos e estadias) (87 tabelas). Testes de 27/11: histórico do estoque (`movimento_estoque`, `tipo_movimento_estoque` e `produto.estoque_minimo`) e a resposta da empresa ao reembolso (`solicitacao_reembolso.resposta` e `analisado_por_id`) (88 tabelas). |
+| 1.8 | 01/12/2026 | Nathan Rodrigues | Sai `calendario_externo` (e `evento_calendario.id_externo`, `calendario_externo_id`, `provedor_calendario` e a origem CALENDARIO_EXTERNO): importar a agenda pessoal saiu, porque traria compromissos que não são do pet. Entram `dispositivo_confiavel` (lembrar o aparelho), `preco_plataforma` (preços das assinaturas do Jaguara) e `notificacao.lida_em` (89 tabelas). |
 
 ## 1. Objetivo
 
@@ -253,6 +254,19 @@ Classe de origem: `Sessao`.
 | `usuario_id` | `uuid` | não | FK → usuario.id |  |
 | `criado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de criação |
 | `atualizado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de alteração |
+
+#### `dispositivo_confiavel`
+
+Classe de origem: `DispositivoConfiavel`. Aparelho lembrado por 30 dias depois do código da verificação em duas etapas.
+
+| Coluna | Tipo | Nulo | Restrição | Observação |
+|---|---|---|---|---|
+| `id` | `uuid` | não | PK, DEFAULT gen_random_uuid() | Identificador |
+| `token` | `varchar(255)` | não | UNIQUE | Resumo (hash) do token guardado no aparelho |
+| `usuario_id` | `uuid` | não | FK → usuario.id, ON DELETE CASCADE |  |
+| `dispositivo` | `varchar(255)` | sim |  | Aparelho e navegador de origem |
+| `expira_em` | `timestamptz` | não |  | Fim dos 30 dias |
+| `criado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de criação |
 
 #### `identidade_externa`
 
@@ -558,26 +572,8 @@ Classe de origem: `EventoCalendario`.
 | `data_hora_fim` | `timestamptz` | sim |  |  |
 | `local` | `varchar(255)` | sim |  |  |
 | `origem` | `origem_evento` | não |  |  |
-| `id_externo` | `varchar(255)` | sim |  |  |
 | `pet_id` | `uuid` | não | FK → pet.id |  |
 | `criado_por_id` | `uuid` | não | FK → usuario.id |  |
-| `calendario_externo_id` | `uuid` | sim | FK → calendario_externo.id |  |
-| `criado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de criação |
-| `atualizado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de alteração |
-
-#### `calendario_externo`
-
-Classe de origem: `CalendarioExterno`.
-
-| Coluna | Tipo | Nulo | Restrição | Observação |
-|---|---|---|---|---|
-| `id` | `uuid` | não | PK, DEFAULT gen_random_uuid() | Identificador |
-| `provedor` | `provedor_calendario` | não |  |  |
-| `conta_externa` | `varchar(255)` | não |  |  |
-| `token_autorizacao` | `varchar(255)` | não |  |  |
-| `autorizado` | `boolean` | não |  |  |
-| `ultima_sincronizacao` | `timestamptz` | sim |  |  |
-| `usuario_id` | `uuid` | não | FK → usuario.id |  |
 | `criado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de criação |
 | `atualizado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de alteração |
 
@@ -726,6 +722,7 @@ Classe de origem: `Notificacao`.
 | `destinatario_id` | `uuid` | não | FK → usuario.id |  |
 | `origem_tipo` | `varchar(40)` | não |  | classe de origem (Notificavel) |
 | `origem_id` | `uuid` | não |  | id do objeto de origem |
+| `lida_em` | `timestamptz` | sim |  | Aviso aberto no sino; vazio = não lido (índice parcial dos não lidos por destinatário) |
 | `criado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de criação |
 | `atualizado_em` | `timestamptz` | não | DEFAULT now() | Auditoria de alteração |
 
@@ -1220,6 +1217,17 @@ Classe de origem: `ConfiguracaoPagamento`. Conta Mercado Pago do Jaguara (uma li
 | `conta_nome` | `varchar(255)` | sim |  | Apelido da conta conferida no Mercado Pago |
 | `conta_id` | `varchar(64)` | sim |  |  |
 | `configurada_por_id` | `uuid` | sim | FK → usuario.id, ON DELETE SET NULL |  |
+| `atualizado_em` | `timestamptz` | não | DEFAULT now() |  |
+
+#### `preco_plataforma`
+
+Preços mensais das assinaturas do próprio Jaguara, mudados pela administração (sem linha, vale o padrão do sistema).
+
+| Coluna | Tipo | Nulo | Restrição | Observação |
+|---|---|---|---|---|
+| `chave` | `varchar(20)` | não | PK, CHECK em PANTERA, ESSENCIAL, EQUIPE, CLINICA | Plano |
+| `valor_mensal` | `numeric(10, 2)` | não | CHECK > 0 |  |
+| `atualizado_por_id` | `uuid` | sim |  | Administrador que mudou |
 | `atualizado_em` | `timestamptz` | não | DEFAULT now() |  |
 
 ### DER-05

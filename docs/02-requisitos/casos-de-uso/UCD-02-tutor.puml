@@ -3,7 +3,7 @@
 title UCD-02 · Módulo do tutor
 
 actor "Tutor" as Tutor
-actor "Calendário externo" as Cal <<sistema externo>>
+actor "Google Agenda" as Cal <<sistema externo>>
 actor "Gateway de pagamento" as Gw <<sistema externo>>
 actor "Provedor de IA" as IA <<sistema externo>>
 
@@ -21,7 +21,7 @@ rectangle Jaguara {
   usecase "UC-37 Gerenciar alergias e restrições" as UC37
   usecase "UC-08 Registrar alimentação" as UC08
   usecase "UC-10 Gerenciar calendário" as UC10
-  usecase "UC-09 Sincronizar calendário externo" as UC09
+  usecase "UC-09 Pôr compromisso no Google Agenda" as UC09
   usecase "UC-06 Controlar despesas" as UC06
   usecase "UC-07 Emitir relatório de despesas" as UC07
   usecase "UC-33 Visualizar catálogo de serviços" as UC33

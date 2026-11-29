@@ -18,6 +18,7 @@
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Contratos, autenticação, eventos e tratamento de falhas de cada integração. |
 | 1.1 | 01/12/2026 | Ricardo Guilhen | Provedores da v1.0: Mercado Pago (API de Orders, marketplace e assinaturas dos planos), Google Agenda, Expo Push, API da Anthropic e armazenamento S3; consulta de CNPJ e coordenadas do CEP pela BrasilAPI. |
 | 1.2 | 01/12/2026 | Ricardo Guilhen | Pagamento pela página do Mercado Pago (Checkout Pro), credenciais do Jaguara configuradas e trocadas pela administração (com a verificação em duas etapas na hora), dinheiro de empresa só na conta dela, PANTERA e planos das empresas com cobrança automática. |
+| 1.3 | 01/12/2026 | Nathan Rodrigues | Calendário externo pelo link de modelo do Google Agenda, sem OAuth nem sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 
 ## 1. Objetivo
 
@@ -30,7 +31,7 @@ Especificar cada integração do Jaguara com sistemas externos de forma que o pr
 | Pagamento | `GatewayPagamento` | Mercado Pago, Checkout Pro: o tutor paga na página do Mercado Pago (PIX, cartão, boleto ou saldo); sem credenciais, um gateway simulado que aprova na hora | RF43, RF44, RF66, RN39, RN55 | Saída e webhook de entrada |
 | Recebimento direto | OAuth do marketplace | Mercado Pago: a empresa conecta a própria conta e o pagamento cai nela, com a taxa da plataforma | RF57 | Saída (OAuth 2.0) |
 | Assinaturas recorrentes | `GatewayAssinaturas` | Mercado Pago (preapproval): plano Enterprise e PANTERA na conta do Jaguara; planos das empresas na conta de cada empresa | RF54, RF69, RN47, RN54 | Saída e webhook de entrada |
-| Calendário | `CalendarioExterno` | Google Calendar API (só leitura) | RF09, RN13 | Saída (OAuth 2.0) |
+| Calendário | — | Link de modelo do Google Agenda (`calendar.google.com/calendar/render?action=TEMPLATE`), aberto no aparelho do tutor | RF09, RN13 | Saída (sem credencial) |
 | E-mail | `EnvioEmail` | Serviço de e-mail transacional com API HTTP; SMTP (Mailpit) em desenvolvimento | RF01, RF03, RF32 | Saída |
 | *Push* | `EnvioPush` | Expo Push Service (FCM e APNs) | RF32, RN37 | Saída |
 | Assistente virtual | `AssistenteVirtual` | API da Anthropic (modelo em `IA_MODELO`); sem chave, respostas simuladas | RF42 | Saída |
@@ -59,12 +60,11 @@ Cada provedor fica atrás da sua porta e pode ser trocado sem mexer no domínio;
 
 | Item | Especificação |
 |---|---|
-| Operações | `autorizar(usuario)`, `listarEventos(periodo)`, `criarEvento(evento)`, `revogar()` |
-| Autenticação | OAuth 2.0 com escopo mínimo de calendário; tokens cifrados em `CalendarioExterno.tokenAutorizacao` |
-| Regra | Só sincroniza com `autorizado = true` (RN13) |
-| Execução | Job periódico no *worker* a cada 30 minutos e sob demanda |
-| Conflitos | Evento externo alterado prevalece sobre a cópia local; eventos do Jaguara são marcados com `idExterno` |
-| Falhas | Token expirado ou revogado: `autorizado = false` e notificação ao usuário |
+| Operação | O app monta o endereço de modelo do Google Agenda com título, início e fim em UTC (`dates`), fuso de Brasília (`ctz`), local e descrição, e abre no aparelho (`Linking.openURL`) |
+| Autenticação | Nenhuma: o Jaguara não conecta a conta do Google nem guarda credencial |
+| Regra | Só o compromisso que o tutor escolher vai para o Google, e nada é lido da agenda pessoal (RN13) |
+| Execução | Na hora do toque em **Pôr no Google Agenda**; sem *worker* |
+| Falhas | Sem o app do Google Agenda, o endereço abre o site no navegador |
 
 ### 3.3 E-mail transacional
 
