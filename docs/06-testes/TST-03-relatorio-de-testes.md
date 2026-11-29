@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 0.1 | 01/11/2026 | Ricardo Guilhen | Estrutura do relatório. A execução depende da implementação da v1.0. |
 | 1.0 | 29/11/2026 | Micaela Dorneles | Resultado dos testes automatizados da v1.0 (API, app e web), incluindo as funções da revisão de produto (JAG-219 a JAG-267), cobertura, rastreabilidade com o TST-02 e desvios. Os resultados dos testes manuais e não funcionais entram nos campos marcados "a registrar". Testes de 26/11: turmas da creche, entrada e saída da diária, profissionais e recursos a mais, atendimento durante a estadia, histórico completo do perfil e xixi e cocô sem GPS na API; seletores de data, hora e número, Marcar todos e passar o dia sem ninguém no app; aceite em janela, pets da turma e histórico dos cartões na web; testes de 27/11: estoque com histórico, resposta ao reembolso, serviços durante a estadia, Hospedagem e creche e valor na linha do tempo (521 de unidade, 315 de integração, 198 no app e 198 na web; cobertura de 72,03%). |
+| 1.1 | 01/12/2026 | Nathan Rodrigues | Teste em produção (28 e 29/11) com o roteiro completo e os defeitos corrigidos; teste de carga com k6 (RNF03 atendido), auditoria automática de acessibilidade (WCAG), backup diário com restauração (RNF07) e monitor de disponibilidade (RNF02). Falta o SUS. |
 
 ## 1. Objetivo
 
@@ -24,7 +25,7 @@ Registrar o resultado da execução dos testes planejados no [TST-01](TST-01-pla
 
 ## 2. Situação
 
-Os testes automatizados rodam na CI de cada repositório a cada pull request e foram executados de novo sobre a versão candidata em 29/11/2026. Os testes exploratórios (JAG-121 e JAG-206), o teste de carga (JAG-207), o teste de usabilidade (JAG-209) e a auditoria de acessibilidade (JAG-208) são feitos pelo time na semana de 27/11 a 01/12; o resultado de cada um entra nas seções 5 e 6 antes da versão final deste documento.
+Os testes automatizados rodam na CI de cada repositório a cada pull request e foram executados de novo sobre a versão candidata em 29/11/2026. Em 28 e 29/11 o time percorreu o roteiro completo na produção (JAG-121 e JAG-206): cadastro com verificação em duas etapas, pedido, aceite, atendimento e vacina, pagamento real por Pix com reembolso, conversa, notificações com o app fechado, lembrete do agendamento, exportação dos dados (LGPD), atividade da equipe e recuperação de senha, todos aprovados depois das correções da seção 7. Em 29/11 entraram o teste de carga (JAG-207), a auditoria automática de acessibilidade (JAG-208), o backup diário com teste de restauração (JAG-210) e o monitor de disponibilidade (JAG-211). Só o teste de usabilidade com 5 pessoas (JAG-209) continua a fazer.
 
 ## 3. Resumo da execução
 
@@ -98,11 +99,11 @@ A cobertura medida é a dos testes de unidade. Ela caiu dos 89,28% da versão ca
 | RNF | Meta | Resultado | Situação |
 |---|---|---|---|
 | RNF01 | Sem vulnerabilidade crítica ou alta | Auditoria das dependências de produção sem achados na API e na web. No app, um alerta alto sem versão corrigida (GHSA-fc5q-39xc-vjpf, `picomatch`) só atinge as ferramentas de build e ficou como exceção registrada, com motivo e revisão até 31/12/2026 (`app/.auditoria-permitida.json`). Varredura OWASP ZAP *baseline* a registrar após a publicação (JAG-122) | Parcial |
-| RNF02 | Disponibilidade ≥ 99,0% | Monitor configurado na JAG-211; medição ao longo do mês | A registrar |
-| RNF03 | p95 ≤ 500 ms (leitura) e ≤ 1 s (escrita) | Teste de carga com k6 (JAG-207) | A registrar |
+| RNF02 | Disponibilidade ≥ 99,0% | Monitor externo no GitHub Actions a cada 5 minutos (API, web, app web e demonstração, três tentativas), com a issue "Fora do ar" aberta e fechada sozinha; o histórico das execuções mede a disponibilidade ao longo do mês | Monitor ativo; medição em andamento |
+| RNF03 | p95 ≤ 500 ms (leitura) e ≤ 1 s (escrita) | k6 em 29/11 contra a prévia (mesmo servidor e versão da produção): 100 usuários simultâneos por 3 minutos, uma ação a cada 20 a 30 s por usuário; leituras com p95 de 41 ms, escritas com p95 de 47 ms, 0 erros em 625 requisições | Atendido (API) |
 | RNF04 | Responsivo de 360 a 1920 px | Ponta a ponta da web em tela de computador e de celular (Pixel 7) aprovados | Atendido na web |
-| RNF06 | SUS ≥ 70 e WCAG 2.2 AA | SUS com 5 usuários (JAG-209) e auditoria (JAG-208) | A registrar |
-| RNF07 | Backup diário e restauração testada | JAG-210 | A registrar |
+| RNF06 | SUS ≥ 70 e WCAG 2.2 AA | Auditoria automática com o axe-core (regras WCAG 2.0, 2.1 e 2.2 A e AA) em 10 telas, nos temas claro e escuro: site, entrar, Hoje, Agenda, Pedidos, Clientes, Catálogo, Pagamentos e boas-vindas do app. Um único problema, o contraste do título das boas-vindas no tema claro (2,1:1), corrigido (5,9:1). SUS com 5 usuários (JAG-209) a registrar | WCAG atendido na auditoria automática; SUS a registrar |
+| RNF07 | Backup diário e restauração testada | Backup diário às 3h30 no worker (pg_dump completo, cifrado com AES-256-GCM, um arquivo por dia do mês: 30 dias de cópias), seguido de restauração num banco descartável e conferência das tabelas, todo dia; resultado na auditoria (Logs da administração). Restauração conferida com o banco local de 88 tabelas | Atendido (RPO de 24 h) |
 | RNF08 | Atualização em ≤ 2 s | Testes de integração do Socket.IO (chat e pagamento) entregam o evento ao outro cliente conectado | Atendido em ambiente de teste |
 | RNF09 | Cobertura ≥ 70%, lint e build sem erros | 72,03% de linhas nos testes de unidade; lint, tipos e build verdes nos três repositórios | Atendido |
 
@@ -120,6 +121,16 @@ A cobertura medida é a dos testes de unidade. Ela caiu dos 89,28% da versão ca
 | — | Compartilhamentos do pet mostravam "Empresa" em vez do nome da empresa | Baixa | Corrigido na JAG-249, achado no pente fino da prévia |
 | — | "Atender" aparecia em horários que ainda não tinham começado e o registro falhava no fim | Média | Corrigido na JAG-252, achado no pente fino da prévia |
 | — | Endereço desconhecido e erro de rota mostravam a mensagem em inglês do roteador; o link do termo do cliente (`/termo/<código>`) não tinha página | Média | Corrigido na JAG-252, achado no pente fino da prévia |
+| — | APK ficava carregando para sempre ao criar a conta (a resposta do fetch do Android não é da classe Response global) | Crítica | Corrigido no teste em produção (28/11) |
+| — | Envio de fotos dava erro 500 (o armazenamento sem volumes livres) | Alta | Corrigido no teste em produção (28/11) |
+| — | Salvar a conta do Mercado Pago na administração ficava carregando (CORS sem o cabeçalho do código 2FA) | Alta | Corrigido no teste em produção (29/11) |
+| — | Produção sem a conta do Mercado Pago aprovava pagamentos simulados e somava no faturamento | Alta | Corrigido no teste em produção (29/11) |
+| — | Salvar depois do login de 15 minutos vencer ficava carregando na web (o pedido repetido sem o corpo) | Alta | Corrigido no teste em produção (29/11) |
+| — | Recusar, aceitar, remarcar e cancelar só mandavam e-mail: sem aviso no sino nem push | Média | Corrigido no teste em produção (29/11), com lido e não lido |
+| — | "Lembrar de novo" tocado várias vezes criava lembretes repetidos | Média | Corrigido no teste em produção (29/11) |
+| — | Teclado cobria o campo em uso e o campo do chat no Android; a dock cobria o fim das telas | Média | Corrigido no teste em produção (28 e 29/11) |
+| — | Pet novo na turma só aparecia depois de recarregar a página | Baixa | Corrigido no teste em produção (29/11) |
+| — | Demonstração do tutor marcava um banho do Bento enquanto ele estava no hotel (só aos domingos) | Baixa | Corrigido no teste em produção (29/11) |
 
 Defeitos achados nos testes exploratórios entram aqui com o ID do Jira.
 
@@ -129,15 +140,18 @@ Defeitos achados nos testes exploratórios entram aqui com o ID do Jira.
 |---|---|---|
 | Exceção na auditoria do app | Alerta alto novo no `picomatch` sem versão corrigida, só nas ferramentas de build | Exceção com motivo e prazo; o CI continua reprovando qualquer outro alerta alto ou crítico |
 | Ponta a ponta do app fora da CI | O Maestro precisa de emulador, que a CI gratuita não oferece | Execução manual com o build da demonstração (JAG-121) |
-| Integrações do Mercado Pago (Orders, marketplace e assinaturas) só com gateway simulado | As credenciais de teste do marketplace ainda não existiam | Testes de unidade dos adaptadores com respostas do provedor; validação no ambiente de testes do Mercado Pago antes da produção |
+| Integrações do Mercado Pago (Orders, marketplace e assinaturas) só com gateway simulado na CI | As credenciais de teste do marketplace ainda não existiam | Testes de unidade dos adaptadores com respostas do provedor; validação na produção em 29/11 com a conta da clínica conectada, pagamento real por Pix e reembolso |
 | Ponta a ponta da web com API simulada | Evita depender de banco e de serviços externos na CI | A integração real é coberta pelos testes de API (seção 3) |
+| Monitor de disponibilidade a cada 5 minutos, não a cada 1 | O agendamento do GitHub Actions tem intervalo mínimo de 5 minutos e não exige serviço pago | Três tentativas por verificação; a disponibilidade mensal continua mensurável pelo histórico |
+| Teste de carga na prévia, com uma ação a cada 20 a 30 s por usuário | A API limita 300 requisições por minuto por IP, e o teste sai de uma máquina só; a prévia roda a mesma versão no mesmo servidor da produção | Ritmo de uso real de app com 100 usuários simultâneos; capacidade acima disso (RNF05) não foi medida |
+| Acessibilidade só com auditoria automática | O axe-core cobre cerca de metade dos critérios WCAG; o resto pede avaliação manual | Telas principais sem violações; os testes de componentes acham botões e campos pelo papel e pelo nome acessível, como um leitor de tela; navegação por teclado e leitor de tela a conferir à mão |
 
 ## 9. Recomendação
 
 **Liberar com restrições**, condicionado a:
 
-1. registrar o teste de carga (RNF03), o SUS e a auditoria WCAG (RNF06) dentro das metas, ou com contorno documentado;
-2. nenhum defeito crítico ou alto aberto nos testes exploratórios;
+1. registrar o SUS com 5 usuários (RNF06); o teste de carga (RNF03) e a auditoria WCAG ficaram dentro das metas;
+2. nenhum defeito crítico ou alto aberto nos testes exploratórios (os achados no teste em produção estão corrigidos, seção 7);
 3. publicar as limitações da seção 8 nas notas de versão (ENT-04).
 
 Os critérios de saída automatizáveis do [TST-01](TST-01-plano-de-testes.md), seção 5.2, estão atendidos: 100% dos 140 casos *Must*, *Should* e *Could* e cobertura acima de 70%.
