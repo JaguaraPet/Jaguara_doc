@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-03 · Cronograma e marcos |
-| Versão | 1.1 |
+| Versão | 1.2 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Versão inicial com as sprints realizadas e o planejamento até a v1.0. |
 | 1.1 | 14/11/2026 | Ricardo Guilhen | Sprint 7 realizada e Sprint 8 como a última até a v1.0; sem monografia nem banca, a entrega final é o projeto com o pitch (ADR-003). |
+| 1.2 | 01/12/2026 | Ricardo Guilhen | Sprint 8 e Sprint 9 (mini sprint de 27/11 a 01/12) realizadas; marcos M4 a M7 concluídos e o pitch em 02/12. |
 
 ## 1. Objetivo
 
@@ -39,6 +40,8 @@ Registrar as sprints já executadas, os marcos do projeto e a distribuição pre
 | SCRUM Sprint 5 | 02/10 a 16/10/2026 | — | Especificação de casos de uso no modelo Bússola |
 | SCRUM Sprint 6 | 16/10 a 30/10/2026 | Entregar artefatos de documentação, iniciar repositório e projeção das telas | Repositórios criados, diagrama de casos de uso refatorado, avaliação de custos de infraestrutura |
 | SCRUM Sprint 7 | 29/10 a 12/11/2026 | — | Documentação padronizada no repositório, ADRs aceitas, entrega dos artefatos (02/11) e avaliação ao vivo (10/11), backlog da v1.0 detalhado no Jira |
+| SCRUM Sprint 8 | 13/11 a 26/11/2026 | Concluir a v1.0 do Jaguara (app do tutor, web Enterprise e administração), testar, publicar em produção e preparar o pitch | v1.0 implementada (tutor, Enterprise, administração e site), testes automatizados na CI, produção e prévia no ar, manuais e documentação técnica |
+| SCRUM Sprint 9 (mini sprint) | 27/11 a 01/12/2026 | Concluir o que ficou pendente da v1.0, corrigir os problemas achados nos testes e fechar o pitch | Teste em produção com pagamento real por Pix e reembolso, avisos no app, preços pela administração, backup diário, monitor de disponibilidade, nova página inicial e instalação no iPhone |
 
 ## 4. Marcos
 
@@ -47,22 +50,18 @@ Registrar as sprints já executadas, os marcos do projeto e a distribuição pre
 | M1 · Escopo e TAP aprovados | 08/09/2026 | Concluído |
 | M2 · Entrega de artefatos à disciplina de gestão (SWOT, GUT, RACI, pesquisa de mercado) | 28/08/2026 | Concluído |
 | M3 · Entrega de artefatos à Escola de TI (avaliação de artefatos) | 02/11/2026 (entrega) e 10/11/2026 (avaliação ao vivo) | Concluído |
-| M4 · Ambiente de desenvolvimento e CI/CD prontos | 12/11/2026 | Em aberto no Jira ao fim da Sprint 7; segue na Sprint 8 |
-| M5 · MVP do tutor (cadastro, pet, saúde, calendário, notificações) | 26/11/2026 | Planejado (Sprint 8) |
-| M6 · MVP Enterprise (catálogo, agenda, solicitações, atendimento) | 26/11/2026 | Planejado (Sprint 8) |
-| M7 · Versão 1.0 testada e implantada | 26/11/2026 | Planejado (Sprint 8) |
-| M8 · Pitch final | A confirmar | Depende do calendário do curso |
+| M4 · Ambiente de desenvolvimento e CI/CD prontos | 12/11/2026 | Concluído na Sprint 8 |
+| M5 · MVP do tutor (cadastro, pet, saúde, calendário, notificações) | 26/11/2026 | Concluído (Sprint 8) |
+| M6 · MVP Enterprise (catálogo, agenda, solicitações, atendimento) | 26/11/2026 | Concluído (Sprint 8) |
+| M7 · Versão 1.0 testada e implantada | 28 e 29/11/2026 | Concluído (teste em produção na Sprint 9) |
+| M8 · Pitch final | 02/12/2026 | Preparação na Sprint 9 |
 
 ## 5. Sprints planejadas
 
-| Sprint | Período | Meta proposta | Pacotes da EAP |
-|---|---|---|---|
-| SCRUM Sprint 8 | 13/11 a 26/11/2026 | Entregar a v1.0: módulos do tutor, Enterprise e administração, testes, implantação, manuais e preparação do pitch | 4.3, 5.1 a 5.6, 6.2, 6.3, 7.1 a 7.3, 8.1, 8.2 |
-
-A Sprint 8 é a última do projeto. O backlog da v1.0 está no Jira, com uma tarefa por tela e funcionalidade, e as tarefas da Sprint 7 que não terminaram passam para ela.
+Não há sprints planejadas depois da Sprint 9: a v1.0 está em produção e o projeto termina com o pitch (M8). A Sprint 9 foi uma mini sprint de cinco dias, entre o fim da Sprint 8 e o pitch.
 
 ## Questões em aberto
 
 | ID | Questão | Encaminhamento |
 |---|---|---|
-| QA-01 | Data do pitch final | Confirmar com a coordenação e atualizar o M8 |
+| QA-01 | Data do pitch final | Resolvida: 02/12/2026 (M8) |

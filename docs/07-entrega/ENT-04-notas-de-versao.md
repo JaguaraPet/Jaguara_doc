@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-04 · Notas de versão |
-| Versão | 1.0 |
+| Versão | 1.2 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/12/2026 |
@@ -18,6 +18,7 @@
 | 0.1 | 01/11/2026 | Ricardo Guilhen | Estrutura e escopo planejado da v1.0. |
 | 1.0 | 01/12/2026 | Ricardo Guilhen | Notas da versão 1.0.0: funcionalidades por público, qualidade, compatibilidade, limitações conhecidas e o que vem depois; testes de 26/11 (seletores no app, barra do topo em todas as telas, pedido em janela com mais profissionais e recursos, turmas da creche, entrada e saída da diária, histórico completo dos cartões); testes de 27/11 (pedido pelo cartão com valor, serviços durante a estadia, Hospedagem e creche, estoque com histórico, resposta ao reembolso, valor na linha do tempo, stories do aniversário). |
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Rotina: Pôr no Google Agenda no lugar da sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
+| 1.2 | 01/12/2026 | Ricardo Guilhen | Mudanças do teste em produção (28 e 29/11): site em página única com Baixar o app, instalação no iPhone pelo Safari, menu da conta no topo; contagem de testes atualizada; pagamento real pelo Mercado Pago validado (sai da lista de limitações). |
 
 Todas as mudanças relevantes do Jaguara são registradas aqui. As versões seguem o Versionamento Semântico (`MAIOR.MENOR.CORREÇÃO`).
 
@@ -62,6 +63,7 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 
 ### Adicionado: web Enterprise
 
+- Menu da conta pelo nome no topo (Meus dados, Perfil da empresa, Plano, Configurações e Ajuda e suporte); no celular esses itens ficam no Menu.
 - Tela Hoje com a agenda do dia, os pedidos para responder ali mesmo, cobranças em aberto, vacinas vencendo e o faturamento da semana; menu por área (Operação, Clientes, Gestão e Conta).
 - Identidade visual Selvagem, com modo claro e escuro; topo e menu parados e listas que rolam por dentro, com busca, filtros e páginas; abas nas telas cheias e formulários longos em etapas (registro do atendimento, perfil da empresa); voltar no topo.
 - Agenda semanal com colunas iguais e o dia de hoje marcado.
@@ -107,6 +109,12 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 - Estoque com entrada, saída, contagem, mínimo e histórico (vendas, reservas e devoluções com o saldo depois).
 - Resposta ao reembolso: aprovar devolve pelo Mercado Pago (ou no local); negar exige explicação.
 
+### Adicionado: site e instalação
+
+- Site em uma página só para tutores e empresas (`jaguarapet.com.br`): telas reais do app e do Enterprise, os pets, como funciona, os planos com os preços definidos na administração e as perguntas frequentes; o antigo `/empresas` leva à parte das empresas.
+- Baixar o app: Android pelo APK (fora da Play Store, com a explicação de como permitir a instalação) e iPhone pelo Safari, com um guia na tela que mostra os toques de Compartilhar e Adicionar à Tela de Início; no computador, QR Code para abrir no celular.
+- App instalado no iPhone com a barra de status na cor do tema e a tela abaixo do recorte da câmera.
+
 ### Adicionado: administração da plataforma
 
 - Verificação de empresas e contestações de CNPJ.
@@ -121,13 +129,13 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 
 ### Qualidade
 
-- 505 testes unitários e 306 de integração na API, com 72,6% de cobertura de linhas nos testes de unidade.
-- 190 testes de componentes no app e 190 na web; 10 testes de ponta a ponta com Playwright na web (computador e celular) e 5 fluxos do Maestro para o app, que rodam em aparelho ou emulador.
+- 535 testes unitários e 313 de integração na API, com 72% de cobertura de linhas nos testes de unidade.
+- 207 testes de componentes no app e 214 na web; 10 testes de ponta a ponta com Playwright na web (computador e celular) e 5 fluxos do Maestro para o app, que rodam em aparelho ou emulador.
 - Os 140 casos de teste do TST-02 da v1.0 automatizados e aprovados ([TST-03](../06-testes/TST-03-relatorio-de-testes.md)).
 
 ### Compatibilidade
 
-- App: Android 10 ou superior; no iPhone, pela versão no navegador (Safari 16 ou superior).
+- App: Android 10 ou superior, pelo APK do site; no iPhone, instalado pelo Safari na tela de início (iOS 16.4 ou superior), ou no navegador.
 - Web: as duas últimas versões de Chrome, Edge, Firefox e Safari, de 360 a 1920 px.
 
 ### Limitações conhecidas
@@ -135,11 +143,9 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 | Limitação | Contorno |
 |---|---|
 | O login com Google e Apple depende dos IDs de cliente no build e na API (ENT-01) | Sem eles, entrar com e-mail e senha |
-| A taxa do marketplace e o aviso das assinaturas do Mercado Pago foram testados com o gateway simulado; falta validar com as credenciais de teste do provedor | Sem as credenciais, os pagamentos seguem na conta da plataforma |
-| O app nativo para iPhone não é publicado na v1.0 | Usar a versão no navegador |
+| O app não está na App Store nem na Play Store na v1.0 | Android pelo APK do site; iPhone instalado pelo Safari, com o guia de instalação na tela |
 | O memorial e o falecimento do pet saíram do produto e do banco | — |
 | O Jaguara registra o pagamento, mas não emite nota fiscal: a NFS-e do serviço é da empresa, pelo sistema da prefeitura ou pelo emissor dela | Emitir a nota fora do Jaguara; a emissão por um emissor com API fica para depois |
-| Os resultados do teste de carga, do SUS e da auditoria de acessibilidade entram no TST-03 depois da execução pelo time | — |
 
 ### Próximos passos
 

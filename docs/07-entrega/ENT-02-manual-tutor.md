@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-02 · Manual do usuário do aplicativo (tutor) |
-| Versão | 1.1 |
+| Versão | 1.3 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen, Micaela Dorneles |
 | Data | 29/11/2026 |
@@ -19,6 +19,7 @@
 | 1.0 | 29/11/2026 | Micaela Dorneles | Caminhos e nomes conferidos com o app da v1.0: tela Hoje com a rotina do dia, criador de rotinas, foto do pet e raças, confirmação de presença, avaliação depois do atendimento, busca por perto, login com Google e Apple, arquivamento de pet, Google Agenda, meios de pagamento, termos pendentes, alergias, o plano PANTERA, o app na web, a tela inicial em abas com o botão de +, o perfil do pet em abas, o modo escuro, as Configurações e Meus dados. Capturas de tela entram depois do build da demonstração (JAG-212). |
 | 1.1 | 01/12/2026 | Micaela Dorneles | Estadias com noites ou diárias e o diário com fotos, produtos com reserva de uma loja para retirar ou entrega da própria loja, pagamentos em A pagar (antes, no dia ou depois, inclusive adicionais), Pagos e Pedidos e pacotes, e Pago ou Pagar em cada compromisso; página do link compartilhado, encerrar conversa, nova conversa com a Pantera, cancelar o PANTERA e Ajuda e suporte; pagamento pela página do Mercado Pago, PANTERA com renovação automática, vários serviços na mesma visita e planos mensais das empresas; quem está com o dia em destaque, passar o dia só para outra pessoa e quem faz cada tarefa, lembretes por mais de um canal e com vários horários, lembrar daqui a 15 minutos, escolher o pet no botão + e foto de perfil em Meus dados; curva de peso do pet (com a pesagem da clínica em outra cor e a rotina Pesar o pet), diário de sintomas, cio, resumo para a consulta, escolha de compartilhar ou não o peso, a alimentação, as rotinas, os sintomas e o cio com a empresa e ficha por e-mail para quem cuida; passeios com trajeto no mapa, pet sitter por um período com aceite e quando a ração acaba, com a loja padrão; testes de 26/11: datas, horas, peso e quantidades também se escolhem tocando (calendário, grade de horas e − e +), a barra do topo do Início (foto, +, Pantera e notificações) em todas as telas, passar o dia também quando ninguém pegou, xixi e cocô sem GPS, Marcar todos ao compartilhar e ver a página do link, e diária só pelo dia quando a empresa define entrada e saída; testes de 27/11: banho ou tosa durante a estadia, valor e pagamento na linha do tempo, resposta do reembolso e o aniversário para os stories. |
 | 1.2 | 01/12/2026 | Nathan Rodrigues | Agenda: Pôr no Google Agenda em cada compromisso, no lugar de conectar e sincronizar. |
+| 1.3 | 01/12/2026 | Ricardo Guilhen | Como instalar: Android pelo APK do site e iPhone pelo Safari, com o guia de instalação na tela. |
 
 ## Antes de começar
 
@@ -28,7 +29,12 @@ O app tem cinco abas: **Início**, **Pets**, **Agenda**, **Serviços** e **Perfi
 
 Campos de data, hora, peso e quantidades também se escolhem tocando: o calendário ao lado da data (com **Hoje** e **Ontem**), a grade de horas e minutos ao lado da hora e **−** e **+** ao lado do peso e das gramas. Dá para continuar digitando, se preferir.
 
-O Jaguara também funciona no navegador do celular ou do computador, inclusive no iPhone, pelo endereço `tutor.jaguarapet.com.br`, com a mesma conta.
+Para instalar, abra `jaguarapet.com.br` no celular e toque em **Baixar o app grátis**:
+
+- **Android:** toque em **Baixar para Android**. O app ainda não está na Play Store, então ele vem num arquivo APK direto do site; ao abrir o arquivo, o Android pergunta se pode instalar apps dessa origem. Permita uma vez e conclua a instalação.
+- **iPhone:** toque em **Instalar no iPhone**. O app abre no Safari com um guia na tela: toque em **Compartilhar** (no iOS 26, antes em **⋯**), depois em **Adicionar à Tela de Início** e em **Adicionar**. O Jaguara fica na tela de início, com ícone próprio e em tela cheia. Pelo Chrome do iPhone o botão **Compartilhar** fica ao lado do endereço; dentro do Instagram ou do Facebook, abra o link no Safari primeiro.
+
+O Jaguara também funciona direto no navegador do celular ou do computador, pelo endereço `tutor.jaguarapet.com.br`, com a mesma conta.
 
 ## O dia do seu pet (aba Início)
 
