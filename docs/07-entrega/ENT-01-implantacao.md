@@ -20,6 +20,7 @@
 | 1.1 | 27/11/2026 | Micaela Dorneles | Prévia e demonstração pública (seção 11); variáveis do cadastro seguro, da verificação em duas etapas, dos planos e do pagamento direto à empresa. |
 | 1.2 | 01/12/2026 | Micaela Dorneles | Conta Mercado Pago do Jaguara configurada e trocada na administração (Recebimentos do Jaguara); as variáveis MP_* do servidor viram plano B. |
 | 1.3 | 01/12/2026 | Nathan Rodrigues | Saem `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` e o retorno do Google Agenda: o UC-09 não usa credencial. |
+| 1.4 | 01/12/2026 | Nathan Rodrigues | Variável BACKUP_DIARIO do backup diário com teste de restauração (RNF07, JAG-210). |
 
 ## 1. Objetivo
 
@@ -74,6 +75,7 @@ Descrever como colocar o Jaguara no ar, atualizar versões, fazer backup e resta
 | `CONSULTA_CNPJ`, `GEOCODIFICADOR` | `simulada` / `simulado` só sem internet | Não | BrasilAPI (CNPJ e coordenadas do CEP) |
 | `DEMONSTRACAO_HABILITADA`, `DEMONSTRACAO_HORAS`, `URL_TUTOR_WEB`, `URL_FORMULARIO_OPINIAO` | Ver a seção 11 | Não | Demonstração desligada |
 | `PUSH_EXPO`, `EXPO_ACCESS_TOKEN` | `true` e o token do Expo | Não | O push vai só para o log |
+| `BACKUP_DIARIO` | `true` só no worker | Não | Sem o backup diário do banco (RNF07): às 3h30 o worker guarda a cópia cifrada no armazenamento (`backups/jaguara-dia-DD.dump.enc`, 30 dias) e restaura num banco descartável para conferir; o resultado fica em Logs da administração |
 | `GOOGLE_LOGIN_CLIENT_IDS` | IDs de cliente OAuth do app (Android, iOS e web), separados por vírgula | Não | Login com Google desligado (503) |
 | `APPLE_CLIENT_ID` | Bundle ID do app (`br.com.jaguarapet.app`) | Não | Login com Apple desligado (503) |
 | `ANTHROPIC_API_KEY`, `IA_MODELO`, `IA_LIMITE_DIARIO` | Chave e modelo do provedor de IA; limite de perguntas por dia | Não | Respostas simuladas do assistente |
