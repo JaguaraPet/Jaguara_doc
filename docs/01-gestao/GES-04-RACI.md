@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-04 · Registro de partes interessadas e matriz RACI |
-| Versão | 2.0 |
+| Versão | 2.1 |
 | Status | Aprovado |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 01/11/2026 |
@@ -18,6 +18,7 @@
 |---|---|---|---|
 | 1.0 | 27/08/2026 | Equipe Jaguara | Matriz entregue com a pesquisa de mercado (JAG-21). |
 | 2.0 | 01/11/2026 | Ricardo Guilhen | Migração para documento próprio; inclusão do registro de partes interessadas e das atividades de documentação da Sprint 7. |
+| 2.1 | 01/12/2026 | Ricardo Guilhen | Papéis do time no registro de partes interessadas (PO, Tech Lead, arquiteto e DevOps, como no GES-06) e linhas 11 a 13 com Micaela e Ricardo destrocados (QA-01 resolvida). |
 
 ## 1. Objetivo
 
@@ -27,10 +28,10 @@ Definir quem é Responsável (R), Aprovador (A), Consultado (C) e Informado (I) 
 
 | Sigla | Parte interessada | Tipo | Papel |
 |---|---|---|---|
-| MV | Micaela Dorneles | Interna | UX/UI, pesquisa com usuários e prototipação |
-| MD | Miguel Drozino | Interna | Gerente de projeto e documentação |
-| NR | Nathan Rodrigues | Interna | Frontend, mobile e testes |
-| RG | Ricardo Guilhen | Interna | Backend, banco de dados e arquitetura |
+| MV | Micaela Dorneles | Interna | *Product Owner*; UX/UI, pesquisa com usuários e prototipação |
+| MD | Miguel Drozino | Interna | DevOps; gerência do projeto e documentação |
+| NR | Nathan Rodrigues | Interna | *Tech Lead*; frontend, mobile e testes |
+| RG | Ricardo Guilhen | Interna | Arquiteto de software; backend e banco de dados |
 | PROF | Professores orientadores (Cassiano Borim, Enderson Menezes) | Externa | Patrocinadores e avaliadores acadêmicos |
 | VET | Clínicas e profissionais veterinários parceiros | Externa | Validação do domínio e usuários do módulo Enterprise |
 | TUT | Tutores (usuários finais e *beta testers*) | Externa | Usuários do aplicativo |
@@ -49,9 +50,9 @@ Definir quem é Responsável (R), Aprovador (A), Consultado (C) e Informado (I) 
 | 8 | Definição do escopo e do brief (módulos Tutor e Enterprise) | A/R | C | C | C | C | C | I |
 | 9 | Documento de requisitos e especificação de casos de uso | A | R | R | C | I | C | I |
 | 10 | Prototipação da interface (web e mobile) | I | C | A/R | R | I | C | C |
-| 11 | Modelagem e estruturação do banco PostgreSQL | I | A/R | I | C | – | – | – |
-| 12 | Arquitetura e desenvolvimento das APIs (Node.js + TypeScript) | I | A/R | I | C | – | – | – |
-| 13 | Desenvolvimento do app mobile e da plataforma web | I | C | C | A/R | – | – | – |
+| 11 | Modelagem e estruturação do banco PostgreSQL | I | C | I | A/R | – | – | – |
+| 12 | Arquitetura e desenvolvimento das APIs (Node.js + TypeScript) | I | C | I | A/R | – | – | – |
+| 13 | Desenvolvimento do app mobile e da plataforma web | I | A/R | C | C | – | – | – |
 | 14 | Integrações externas, webhooks e sincronização de calendários | I | A/R | I | R | – | C | I |
 | 15 | Testes e validação das regras de negócio | C | R | C | A/R | I | C | C |
 | 16 | Estratégia de monetização (versão paga, anúncios, venda de produtos) | A/R | C | C | C | C | I | I |
@@ -61,10 +62,10 @@ Definir quem é Responsável (R), Aprovador (A), Consultado (C) e Informado (I) 
 | 20 | Modelagem UML (classes, sequência, estados, atividades) e DER | C | R | C | A/R | I | – | – |
 | 21 | Arquitetura (arc42, C4), ADRs e especificação da API | C | C | C | A/R | I | – | – |
 
-As linhas 1 a 18 reproduzem a matriz original. As linhas 19 a 21 foram acrescentadas para as atividades de documentação da Sprint 7.
+As linhas 1 a 18 reproduzem a matriz original, com as colunas de Micaela (MV) e Ricardo (RG) das linhas 11 a 13 destrocadas na versão 2.1. As linhas 19 a 21 foram acrescentadas para as atividades de documentação da Sprint 7.
 
 ## Questões em aberto
 
 | ID | Questão | Encaminhamento |
 |---|---|---|
-| QA-01 | Nas linhas 11 a 13 da matriz original, os papéis de Micaela (MV) e Ricardo (RG) parecem trocados em relação à legenda (RG é backend e banco; NR é frontend). | Confirmar com o time e corrigir na versão 2.1 |
+| QA-01 | Nas linhas 11 a 13 da matriz original, os papéis de Micaela (MV) e Ricardo (RG) parecem trocados em relação à legenda (RG é backend e banco; NR é frontend). | Resolvida na versão 2.1: colunas destrocadas |

@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-03 · Diagrama de casos de uso |
-| Versão | 2.0 |
+| Versão | 2.1 |
 | Status | Em revisão |
 | Autores | Miguel Drozino (versão 1), Ricardo Guilhen (versão 2) |
 | Data | 01/11/2026 |

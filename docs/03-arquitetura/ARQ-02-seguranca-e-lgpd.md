@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ARQ-02 · Segurança da informação e proteção de dados pessoais |
-| Versão | 2.2 |
+| Versão | 2.5 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -22,6 +22,7 @@
 | 2.2 | 14/11/2026 | Ricardo Guilhen | Sessões e controle de acesso alinhados à ADR-012 e provedores de login social na lista de serviços externos. |
 | 2.3 | 01/12/2026 | Ricardo Guilhen | Controles da v1.0: verificação em duas etapas (TOTP) obrigatória na conta da empresa, segredo e códigos de recuperação protegidos, cadastro seguro com CNPJ conferido, atividade da equipe na auditoria e tokens do Mercado Pago das empresas cifrados; suboperadores da v1.0 (Mercado Pago, BrasilAPI, Anthropic, Google). |
 | 2.4 | 01/12/2026 | Nathan Rodrigues | Google Agenda deixa de ser suboperador: o tutor leva o compromisso pelo próprio aparelho (UC-09) e importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
+| 2.5 | 01/12/2026 | Ricardo Guilhen | Dados do assistente virtual iguais à lista de suboperadores (seção 8) e ligação com a ADR-013. |
 
 ## 1. Objetivo
 
@@ -98,7 +99,7 @@ O animal não é titular de dados, mas quase tudo que se guarda sobre ele identi
 Regras do ciclo de vida:
 
 1. **Acesso:** dono, responsáveis (RN09), empresas com compartilhamento ativo e no escopo dado pelo tutor (RN15) e funcionários com permissão e vínculo de atendimento (RN24, RN26). Negar por padrão.
-2. **Assistente virtual:** recebe só espécie, raça, idade e alergias do pet da conversa ([ARQ-03](ARQ-03-integracoes.md), 3.5).
+2. **Assistente virtual:** recebe só os dados do pet da conversa listados na seção 8, nunca dados do tutor ([ARQ-03](ARQ-03-integracoes.md), 3.5; [ADR-013](adr/ADR-013-provedor-do-assistente-virtual.md)).
 3. **Exclusão da conta do tutor:** pets, fotos e documentos são excluídos ou anonimizados com o tutor (UC-46). O registro de atendimento feito por uma empresa é dela, como controladora, e fica com ela pelo prazo que ela definir conforme as normas do CFMV sobre prontuário; o Jaguara mantém essa cópia apenas no espaço da empresa e sem ligação com a conta excluída.
 4. **Pet cadastrado pela empresa para cliente sem conta:** é dado da empresa (controladora). Se o cliente criar conta depois, o pet só passa para a conta do tutor com o aceite dele ([ADR-010](adr/ADR-010-decisoes-de-dominio.md), item 3).
 

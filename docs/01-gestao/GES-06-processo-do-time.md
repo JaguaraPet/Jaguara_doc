@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-06 · Processo do time: cerimônias, fluxo de trabalho, DoR e DoD |
-| Versão | 1.1 |
+| Versão | 1.2 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/11/2026 |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Registro do processo praticado desde a Sprint 1 e das definições de pronto. |
 | 1.1 | 01/12/2026 | Ricardo Guilhen | Registro de horas no 100Temppo, app próprio do time, no lugar do Clockify a partir de 15/11/2026 (seções 7 e 8). |
+| 1.2 | 01/12/2026 | Ricardo Guilhen | Papéis definidos pelo time: Micaela Dorneles *Product Owner*, Nathan Rodrigues *Tech Lead*, Ricardo Guilhen arquiteto de software e Miguel Drozino DevOps (QA-01 resolvida). |
 
 ## 1. Objetivo
 
@@ -26,8 +27,10 @@ Registrar como o time Jaguara planeja, executa e entrega trabalho, para que qual
 
 | Papel | Quem | Responsabilidade |
 |---|---|---|
-| *Product Owner* e gerente de projeto | Miguel Drozino | Prioriza o backlog, aceita as entregas e representa o produto junto aos orientadores |
-| *Tech Lead* | A confirmar pelo time | Decisões técnicas, padrões de código e revisão técnica final |
+| *Product Owner* | Micaela Dorneles | Prioriza o backlog, aceita as entregas e representa o produto junto aos orientadores |
+| *Tech Lead* | Nathan Rodrigues | Padrões de código, revisão técnica dos PRs e decisões técnicas do dia a dia |
+| Arquiteto de software | Ricardo Guilhen | Arquitetura, ADRs, modelagem e contrato da API |
+| DevOps | Miguel Drozino | Ambientes, implantação, monitoramento e backup |
 | Time de desenvolvimento | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen | Planejam, executam e revisam as tarefas da sprint |
 
 O time não tem Scrum Master dedicado; a facilitação das cerimônias é rotativa.
@@ -116,4 +119,4 @@ O acesso é por convite, com e-mail e senha. O app segue o mesmo fluxo de desenv
 
 | ID | Questão | Encaminhamento |
 |---|---|---|
-| QA-01 | Quem exerce formalmente o papel de *Tech Lead* | Definir no planejamento da Sprint 7 e atualizar a seção 2 |
+| QA-01 | Quem exerce formalmente o papel de *Tech Lead* | Resolvida: papéis definidos pelo time na seção 2 (Micaela PO, Nathan Tech Lead, Ricardo arquiteto, Miguel DevOps) |

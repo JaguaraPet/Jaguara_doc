@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | UX-03 · Protótipos de alta fidelidade |
-| Versão | 1.0 |
+| Versão | 1.1 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles |
 | Data | 23/11/2026 |

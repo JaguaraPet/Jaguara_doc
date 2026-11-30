@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ARQ-01 · Documentação de arquitetura de software |
-| Versão | 1.3 |
+| Versão | 1.4 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 15/11/2026 |
@@ -19,6 +19,7 @@
 | 1.1 | 14/11/2026 | Ricardo Guilhen | ADRs 004 e 006 a 011 aceitas pelo time; ADR-010 com cliente sem conta obrigatória. |
 | 1.2 | 14/11/2026 | Ricardo Guilhen | Camada de acesso centralizada e login social (ADR-012) nos conceitos transversais, na tabela de ADRs e no cenário de RNF01. |
 | 1.3 | 15/11/2026 | Ricardo Guilhen | ADR-012 aceita. |
+| 1.4 | 01/12/2026 | Ricardo Guilhen | ADR-013 (provedor do assistente) e ADR-014 (gateway de pagamento) aceitas. |
 
 ## 1. Introdução e objetivos
 
@@ -82,7 +83,7 @@ O Jaguara centraliza a rotina, a saúde e os custos dos pets para tutores (app m
 | Lembretes e integrações fora da requisição | Filas BullMQ e *worker* separado | ADR-011 |
 | Tempo real | WebSocket (Socket.IO) | ADR-011 |
 | Custo | Contêineres em VPS com CapRover | ADR-006 |
-| Dependências externas | Portas e adaptadores por integração | [ARQ-03](ARQ-03-integracoes.md) |
+| Dependências externas | Portas e adaptadores por integração | [ARQ-03](ARQ-03-integracoes.md), ADR-013, ADR-014 |
 
 ## 5. Visão de blocos
 
@@ -196,6 +197,8 @@ O registro completo está em [adr/](adr/README.md).
 | ADR-010 | Chat em dois modos, plano PANTERA e cliente sem conta obrigatória | Aceita |
 | ADR-011 | WebSocket e filas BullMQ | Aceita |
 | ADR-012 | Camada de acesso centralizada e login social | Aceita |
+| ADR-013 | API da Anthropic no assistente virtual | Aceita |
+| ADR-014 | Mercado Pago como gateway de pagamento | Aceita |
 
 ## 10. Requisitos de qualidade
 
