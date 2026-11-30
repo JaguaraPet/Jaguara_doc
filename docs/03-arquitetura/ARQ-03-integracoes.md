@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ARQ-03 · Especificação das integrações externas |
-| Versão | 1.2 |
+| Versão | 1.4 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/11/2026 |
@@ -19,6 +19,7 @@
 | 1.1 | 01/12/2026 | Ricardo Guilhen | Provedores da v1.0: Mercado Pago (API de Orders, marketplace e assinaturas dos planos), Google Agenda, Expo Push, API da Anthropic e armazenamento S3; consulta de CNPJ e coordenadas do CEP pela BrasilAPI. |
 | 1.2 | 01/12/2026 | Ricardo Guilhen | Pagamento pela página do Mercado Pago (Checkout Pro), credenciais do Jaguara configuradas e trocadas pela administração (com a verificação em duas etapas na hora), dinheiro de empresa só na conta dela, PANTERA e planos das empresas com cobrança automática. |
 | 1.3 | 01/12/2026 | Nathan Rodrigues | Calendário externo pelo link de modelo do Google Agenda, sem OAuth nem sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
+| 1.4 | 01/12/2026 | Ricardo Guilhen | Provedores do assistente e do pagamento com as ADRs (ADR-013 e ADR-014) e o contexto do pet enviado ao assistente como está no código. |
 
 ## 1. Objetivo
 
@@ -48,6 +49,7 @@ Cada provedor fica atrás da sua porta e pode ser trocado sem mexer no domínio;
 
 | Item | Especificação |
 |---|---|
+| Provedor | Mercado Pago, pelo Checkout Pro e pelas assinaturas ([ADR-014](adr/ADR-014-gateway-de-pagamento.md)) |
 | Operações | `criarCheckout(pagamento)` (preferência com `external_reference` = id do pagamento), `consultar(idDoPagamento, tokenDoVendedor)`, `buscarPorReferencia(idDoPagamento, tokenDoVendedor)` |
 | Autenticação | Token de acesso da conta do Jaguara, cifrado em `configuracao_pagamento` (configurado e trocado na administração com a verificação em duas etapas; as variáveis `MP_*` do servidor são o plano B). Serviço, pedido, pacote e plano de uma empresa usam o token dela (OAuth), com a taxa em `marketplace_fee`; sem conta conectada, não há cobrança pelo app (RN55) |
 | Idempotência | `pagamento.id` como chave de idempotência |
@@ -87,7 +89,8 @@ Cada provedor fica atrás da sua porta e pode ser trocado sem mexer no domínio;
 | Item | Especificação |
 |---|---|
 | Acesso | Só com assinatura PANTERA ativa ([ADR-010](adr/ADR-010-decisoes-de-dominio.md)) |
-| Contexto enviado | Espécie, raça, idade e alergias do pet da conversa; nunca CPF, endereço ou dados de outros usuários |
+| Provedor | API da Anthropic ([ADR-013](adr/ADR-013-provedor-do-assistente-virtual.md)) |
+| Contexto enviado | Do pet da conversa: nome, espécie, raça, idade, sexo, castração, peso, alergias, vacinas, medicamentos em uso, rotinas e próximos agendamentos; nunca dados do tutor (nome, CPF, e-mail, endereço) nem de outros usuários |
 | Salvaguardas | Instruções do sistema proíbem diagnóstico e prescrição; aviso fixo de que não substitui o veterinário (risco R08) |
 | Limites | Limite de mensagens por dia por assinante para controlar custo |
 | Falhas | Indisponibilidade informada na conversa, sem cobrança adicional |

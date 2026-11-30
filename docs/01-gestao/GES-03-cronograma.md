@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-03 · Cronograma e marcos |
-| Versão | 1.2 |
+| Versão | 1.3 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -18,6 +18,7 @@
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Versão inicial com as sprints realizadas e o planejamento até a v1.0. |
 | 1.1 | 14/11/2026 | Ricardo Guilhen | Sprint 7 realizada e Sprint 8 como a última até a v1.0; sem monografia nem banca, a entrega final é o projeto com o pitch (ADR-003). |
 | 1.2 | 01/12/2026 | Ricardo Guilhen | Sprint 8 e Sprint 9 (mini sprint de 27/11 a 01/12) realizadas; marcos M4 a M7 concluídos e o pitch em 02/12. |
+| 1.3 | 01/12/2026 | Ricardo Guilhen | Premissa do pitch com a data definida (02/12/2026), no lugar de *a confirmar*. |
 
 ## 1. Objetivo
 
@@ -27,7 +28,7 @@ Registrar as sprints já executadas, os marcos do projeto e a distribuição pre
 
 - As sprints têm duas semanas e vão de quinta a quinta-feira ([GES-06](GES-06-processo-do-time.md)).
 - O cronograma operacional (tarefas, responsáveis e status) vive no Jira, board *SCRUM board* do projeto JAG. Este documento registra apenas sprints, metas e marcos.
-- Não há monografia nem banca: a entrega final do curso é o projeto e um pitch ([ADR-003](../03-arquitetura/adr/ADR-003-padrao-de-documentacao.md)). A data do pitch aparece como *a confirmar* até ser divulgada.
+- Não há monografia nem defesa no formato de TCC: a entrega final do curso é o projeto e um pitch para os professores avaliadores ([ADR-003](../03-arquitetura/adr/ADR-003-padrao-de-documentacao.md)), em 02/12/2026 (M8).
 
 ## 3. Sprints realizadas
 

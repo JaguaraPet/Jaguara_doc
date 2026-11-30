@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | MOD-03 · Modelo de dados (DER lógico, modelo físico e dicionário de dados) |
-| Versão | 1.7 |
+| Versão | 1.8 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |

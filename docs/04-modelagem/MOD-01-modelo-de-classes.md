@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | MOD-01 · Modelo de Classes |
-| Versão | 1.5 |
+| Versão | 1.6 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |

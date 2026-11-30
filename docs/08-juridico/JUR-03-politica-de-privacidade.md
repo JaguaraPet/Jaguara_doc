@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-03 · Política de privacidade do Jaguara |
-| Versão | 1.0 |
+| Versão | 1.1 |
 | Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |

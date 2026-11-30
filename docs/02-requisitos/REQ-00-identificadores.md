@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-00 · Padrão de identificadores e tabela de correspondência |
-| Versão | 1.0 |
+| Versão | 1.1 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/11/2026 |

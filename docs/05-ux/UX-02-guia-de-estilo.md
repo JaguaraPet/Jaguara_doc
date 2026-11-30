@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | UX-02 · Guia de estilo (tokens visuais e acessibilidade) |
-| Versão | 0.11 |
+| Versão | 0.12 |
 | Status | Rascunho |
 | Autores | Ricardo Guilhen, Micaela Dorneles |
 | Data | 28/11/2026 |

@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-04 · Notas de versão |
-| Versão | 1.2 |
+| Versão | 1.3 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/12/2026 |
@@ -19,10 +19,13 @@
 | 1.0 | 01/12/2026 | Ricardo Guilhen | Notas da versão 1.0.0: funcionalidades por público, qualidade, compatibilidade, limitações conhecidas e o que vem depois; testes de 26/11 (seletores no app, barra do topo em todas as telas, pedido em janela com mais profissionais e recursos, turmas da creche, entrada e saída da diária, histórico completo dos cartões); testes de 27/11 (pedido pelo cartão com valor, serviços durante a estadia, Hospedagem e creche, estoque com histórico, resposta ao reembolso, valor na linha do tempo, stories do aniversário). |
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Rotina: Pôr no Google Agenda no lugar da sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 | 1.2 | 01/12/2026 | Ricardo Guilhen | Mudanças do teste em produção (28 e 29/11): site em página única com Baixar o app, instalação no iPhone pelo Safari, menu da conta no topo; contagem de testes atualizada; pagamento real pelo Mercado Pago validado (sai da lista de limitações). |
+| 1.3 | 01/12/2026 | Ricardo Guilhen | Data de entrada em produção (28/11) e de fechamento da versão (01/12) explicadas no topo da 1.0.0. |
 
 Todas as mudanças relevantes do Jaguara são registradas aqui. As versões seguem o Versionamento Semântico (`MAIOR.MENOR.CORREÇÃO`).
 
 ## [1.0.0] · 01/12/2026
+
+Em produção desde 28/11/2026 (marco M7 do [GES-03](../01-gestao/GES-03-cronograma.md)); a versão fecha em 01/12/2026, último dia da Sprint 9, com as correções do teste em produção.
 
 Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise para empresas e funcionários, o site com a página de cada empresa, a área de administração da plataforma e a API que atende todos. Contrato da API: versão 1.70.0 do [`openapi.yaml`](../03-arquitetura/api/openapi.yaml).
 
