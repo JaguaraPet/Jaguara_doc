@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | JUR-01 · Termos de uso do aplicativo Jaguara para tutores |
-| Versão | 1.0 |
+| Versão | 1.1 |
 | Status | Publicado na v1.0 (modelo acadêmico, sujeito à QA-01) |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -17,6 +17,7 @@
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir dos gaps da avaliação de 10/11/2026. |
 | 1.0 | 01/12/2026 | Ricardo Guilhen | Texto conferido com o produto da v1.0 e publicado como a versão 1.0 aceita no app: plano PANTERA pago mês a mês, sem renovação automática, desistência pelo pedido de reembolso do app, bloqueio de 5 minutos no login e limite diário do assistente. |
+| 1.1 | 01/12/2026 | Ricardo Guilhen | Plano PANTERA como está no app: renovação automática no cartão (autorizada uma vez no Mercado Pago) ou pagamento só do mês, e cancelamento pelo app sem nova cobrança. |
 
 ## 1. Objetivo
 
@@ -87,10 +88,12 @@ O Jaguara é uma plataforma digital para organizar a vida dos pets e a relação
 
 ### 5.7 Plano PANTERA e pagamentos
 
-- O plano PANTERA é pago mês a mês: cada pagamento confirmado libera 1 mês de plano. Não há renovação automática; para continuar, você paga o mês seguinte pelo app, e ele começa quando o mês atual termina.
+- O plano PANTERA é mensal e pode ser pago de dois jeitos, escolhidos na tela do plano:
+  - **Renovar sozinho no cartão:** você autoriza uma vez no Mercado Pago e a cobrança é feita todo mês, na data em que o mês pago termina, até você cancelar. O app mostra a data da próxima cobrança.
+  - **Pagar só este mês:** cada pagamento confirmado libera 1 mês de plano, sem cobrança automática; para continuar, você paga o mês seguinte pelo app, e ele começa quando o mês atual termina.
 - O preço e o que está incluído aparecem antes do pagamento. Mudança de preço vale só para os meses pagos depois dela e é avisada com 30 dias de antecedência.
 - Você pode desistir em até 7 dias do pagamento e receber o valor de volta (direito de arrependimento, art. 49 do CDC), pelo pedido de reembolso na tela de pagamentos do app.
-- Depois disso, o cancelamento encerra o plano e o acesso continua até o fim do mês já pago.
+- Depois disso, você cancela quando quiser em **Cancelar assinatura**, na tela do plano: nada mais é cobrado e o acesso continua até o fim do mês já pago.
 - Pagamentos de serviços de empresas são processados por um gateway de pagamento parceiro. Reembolsos seguem a política informada pela empresa e a legislação do consumidor, e são pedidos pelo app.
 
 ### 5.8 Conteúdo que você envia
