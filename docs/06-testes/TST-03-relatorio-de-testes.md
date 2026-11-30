@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | TST-03 · Relatório de execução de testes da v1.0 |
-| Versão | 1.0 |
+| Versão | 1.3 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen, Micaela Dorneles |
 | Data | 29/11/2026 |
@@ -19,6 +19,7 @@
 | 1.0 | 29/11/2026 | Micaela Dorneles | Resultado dos testes automatizados da v1.0 (API, app e web), incluindo as funções da revisão de produto (JAG-219 a JAG-267), cobertura, rastreabilidade com o TST-02 e desvios. Os resultados dos testes manuais e não funcionais entram nos campos marcados "a registrar". Testes de 26/11: turmas da creche, entrada e saída da diária, profissionais e recursos a mais, atendimento durante a estadia, histórico completo do perfil e xixi e cocô sem GPS na API; seletores de data, hora e número, Marcar todos e passar o dia sem ninguém no app; aceite em janela, pets da turma e histórico dos cartões na web; testes de 27/11: estoque com histórico, resposta ao reembolso, serviços durante a estadia, Hospedagem e creche e valor na linha do tempo (521 de unidade, 315 de integração, 198 no app e 198 na web; cobertura de 72,03%). |
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Teste em produção (28 e 29/11) com o roteiro completo e os defeitos corrigidos; teste de carga com k6 (RNF03 atendido), auditoria automática de acessibilidade (WCAG), backup diário com restauração (RNF07) e monitor de disponibilidade (RNF02). Falta o SUS. |
 | 1.2 | 01/12/2026 | Micaela Dorneles | Usabilidade (RNF06, JAG-209) pelo formulário de opinião da demonstração pública, no lugar do SUS presencial. |
+| 1.3 | 01/12/2026 | Ricardo Guilhen | Contagem dos testes automatizados com a versão em produção em 29/11 (535 de unidade e 313 de integração na API, 207 no app, 214 na web e 10 de ponta a ponta: 1.279 no total) e a aceitação registrada pelo teste em produção. |
 
 ## 1. Objetivo
 
@@ -32,14 +33,16 @@ Os testes automatizados rodam na CI de cada repositório a cada pull request e f
 
 | Nível | Ferramenta | Planejados | Executados | Aprovados | Reprovados | Bloqueados |
 |---|---|---|---|---|---|---|
-| Unitário (API) | Jest | 521 (118 suítes) | 521 | 521 | 0 | 0 |
-| Integração e API | Jest + Supertest, PostgreSQL e Redis descartáveis | 315 (72 suítes) | 315 | 315 | 0 | 0 |
-| Componentes do app | Jest + Testing Library | 198 (56 suítes) | 198 | 198 | 0 | 0 |
-| Componentes da web | Vitest + Testing Library | 198 (61 arquivos) | 198 | 198 | 0 | 0 |
+| Unitário (API) | Jest | 535 (123 suítes) | 535 | 535 | 0 | 0 |
+| Integração e API | Jest + Supertest, PostgreSQL e Redis descartáveis | 313 (71 suítes) | 313 | 313 | 0 | 0 |
+| Componentes do app | Jest + Testing Library | 207 (57 suítes) | 207 | 207 | 0 | 0 |
+| Componentes da web | Vitest + Testing Library | 214 (64 arquivos) | 214 | 214 | 0 | 0 |
 | Ponta a ponta da web | Playwright (desktop e celular) | 10 | 10 | 10 | 0 | 0 |
 | Ponta a ponta do app | Maestro | 5 fluxos | a registrar | — | — | — |
 | Sistema (TST-02) | Casos automatizados nos níveis acima | 140 | 140 | 140 | 0 | 0 |
-| Aceitação | Exploratório guiado pelas histórias (JAG-121, JAG-206) | 59 histórias (a US-15 ficou fora da v1.0) | a registrar | — | — | — |
+| Aceitação | Exploratório guiado pelas histórias (JAG-121, JAG-206) | 59 histórias (a US-15 ficou fora da v1.0) | Roteiro completo na produção, 28 e 29/11 | Aprovado depois das correções da seção 7 | 0 abertos | — |
+
+No total, 1.279 testes automatizados passam na versão em produção (535 + 313 + 207 + 214 + 10), contados na CI de cada repositório em 29/11/2026; a queda de 315 para 313 na integração vem da retirada da importação do Google Agenda.
 
 Os fluxos do Maestro (`app/.maestro`) precisam de emulador ou aparelho e são executados no teste exploratório do app (JAG-121), com o build da demonstração (JAG-212).
 

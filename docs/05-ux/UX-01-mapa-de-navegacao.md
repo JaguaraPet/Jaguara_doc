@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | UX-01 · Mapa de navegação e fluxos de tela |
-| Versão | 1.2 |
+| Versão | 1.5 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -20,6 +20,7 @@
 | 1.2 | 14/11/2026 | Ricardo Guilhen | Entrada por login social no app do tutor (RF46). |
 | 1.3 | 01/12/2026 | Ricardo Guilhen | Telas conferidas com a v1.0: tela Hoje e menu por área na Enterprise, plano, avaliações, horários, perfil da empresa, atividade da equipe e Configurações (meus dados, aparência, segurança e privacidade); no app, início em abas com o botão de +, perfil do pet em abas, rotinas, álbum, pet perdido, Configurações e Meus dados; site público, página do termo do cliente e verificação de empresas na administração. Memorial fora do produto. Testes de 26/11: a pílula do topo do Início (+, Pantera e sino) em todas as telas do app; seletores de data, hora e número nos campos; na Enterprise, o aceite do pedido numa janela, a aba Pets da turma no recurso, a turma no perfil do pet e a janela de histórico de cada cartão das abas Saúde e Dia a dia. Testes de 27/11: Hospedagem e creche no menu Gestão (abas Diárias, Turmas da creche e Baias e quartos, cada cartão em janela), o pedido aberto pelo cartão, a janela do estoque no Catálogo, a resposta ao reembolso em Pagamentos e, no app, a gaveta do atendimento na linha do tempo. |
 | 1.4 | 01/12/2026 | Nathan Rodrigues | Na Agenda, Pôr no Google Agenda (UC-09) no lugar da tela de conectar o Google. |
+| 1.5 | 01/12/2026 | Ricardo Guilhen | Site em uma página só (Como funciona, Planos, Dúvidas e Baixe o app), com Android pelo APK e iPhone pelo guia de instalação. |
 
 ## 1. Objetivo
 
@@ -161,9 +162,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  IN((Início do site)) --> EMP[Para empresas: planos e demonstração]
-  IN --> DT[Demonstração do tutor no navegador]
-  IN --> APK[Baixar o app para Android]
+  IN((Página inicial: tutores e empresas)) --> CF[Como funciona]
+  IN --> PL[Planos]
+  IN --> DV[Dúvidas]
+  IN --> BX[Baixe o app]
+  BX --> APK[Android: APK do site]
+  BX --> IOS[iPhone: guia de instalação no Safari]
+  IN --> DEM[Demonstração da empresa e como tutor]
+  EMPS[/empresas antigo/] --> IN
   VT[Página da empresa /e/endereço] --> APP[Agendar pelo app]
   PP[Pet perdido /perdido/código] --> CONT[Falar com o tutor]
 ```

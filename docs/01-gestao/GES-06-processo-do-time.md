@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-06 · Processo do time: cerimônias, fluxo de trabalho, DoR e DoD |
-| Versão | 1.0 |
+| Versão | 1.1 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/11/2026 |
@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 1.0 | 01/11/2026 | Ricardo Guilhen | Registro do processo praticado desde a Sprint 1 e das definições de pronto. |
+| 1.1 | 01/12/2026 | Ricardo Guilhen | Registro de horas no 100Temppo, app próprio do time, no lugar do Clockify a partir de 15/11/2026 (seções 7 e 8). |
 
 ## 1. Objetivo
 
@@ -94,7 +95,22 @@ Uma tarefa vai para *fechado* quando:
 
 ## 7. Estimativa
 
-O time não usa *story points*. O tempo estimado é registrado na descrição da tarefa durante o planejamento, e o tempo gasto é lançado no registro de trabalho do Jira.
+O time não usa *story points*. O tempo estimado é registrado na descrição da tarefa durante o planejamento, e o tempo gasto é lançado no 100Temppo (seção 8).
+
+## 8. Registro de horas (100Temppo)
+
+Até a Sprint 7 as horas eram lançadas no Clockify, que travava e cortava os relatórios. Em 15/11/2026 o time passou a usar o **100Temppo**, um app web próprio de apontamento de horas (`100temppo.vercel.app`), feito para o processo do Jaguara:
+
+| O que faz | Como |
+|---|---|
+| Tarefas | Cópia das tarefas do Jira (projeto JAG), atualizada a cada 5 minutos, só leitura; cada apontamento fica ligado a uma tarefa `JAG-nn` |
+| Apontamento | Início e fim ou duração, com edição livre e histórico de cada mudança; funciona no celular e sem internet (fila que envia quando a conexão volta) |
+| Limite diário | 5 h de segunda a quinta, 7 h na sexta e 12 h no sábado e no domingo; passar do limite pede uma justificativa, sem aprovação |
+| Transparência | Todos do time veem as horas de todos |
+| Relatórios | Por pessoa, tarefa, sprint e período, com gráficos e exportação em PDF |
+| Histórico | As horas do Clockify foram importadas mês a mês (CSV), ligadas às tarefas pelo código `JAG-nn` |
+
+O acesso é por convite, com e-mail e senha. O app segue o mesmo fluxo de desenvolvimento do Jaguara: branch por mudança, pull request com prévia e merge na `main`.
 
 ## Questões em aberto
 

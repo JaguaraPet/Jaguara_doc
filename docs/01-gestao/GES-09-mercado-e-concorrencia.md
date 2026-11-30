@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | GES-09 · Tamanho do mercado, público-alvo, concorrentes e modelo de negócio |
-| Versão | 0.1 |
+| Versão | 0.2 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -16,6 +16,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | 0.1 | 14/11/2026 | Ricardo Guilhen | Primeira versão, a partir do gap apontado na avaliação de 10/11/2026: faltava pesquisa de mercado com dados do setor e concorrentes. |
+| 0.2 | 01/12/2026 | Ricardo Guilhen | Seção 7.2 com os planos e preços praticados na v1.0 (Essencial R$ 59, Equipe R$ 119, Clínica R$ 229 e PANTERA R$ 14,90), no lugar das faixas de hipótese. |
 
 ## 1. Objetivo
 
@@ -145,18 +146,19 @@ As personas abaixo são **hipóteses do time**, montadas a partir do Duplo Diama
 | Parcerias | Empresas piloto, gateway de pagamento, veterinário consultor (risco R01) |
 | Custos | Hospedagem ([ADR-006](../03-arquitetura/adr/ADR-006-hospedagem-e-implantacao.md)), provedor de IA do assistente, e-mail e *push*, taxas do gateway |
 
-### 7.2 Planos (hipóteses a validar)
+### 7.2 Planos da v1.0
 
-Os valores abaixo são **hipóteses de partida**, escolhidas para ficar abaixo dos sistemas de gestão publicados na seção 6.1. Eles só devem ser fechados depois da pesquisa da seção 8 (risco R06).
+As faixas da primeira versão deste documento eram hipóteses de partida, abaixo dos sistemas de gestão da seção 6.1. Os preços praticados na v1.0, publicados no site e cobrados pela API, são estes. A administração da plataforma muda os valores sem nova versão (tela Receita do Jaguara, com o código da verificação em duas etapas), e quem já autorizou a renovação automática segue no valor autorizado.
 
-| Plano | Público | O que inclui | Faixa de preço a testar |
+| Plano | Público | O que inclui | Preço |
 |---|---|---|---|
 | Gratuito | Tutor | Pets, saúde, documentos, lembretes, despesas, agendamento com empresas, chat | R$ 0 |
-| PANTERA | Tutor | Tudo do gratuito e o assistente virtual ([ADR-010](../03-arquitetura/adr/ADR-010-decisoes-de-dominio.md)) | R$ 9,90 a R$ 19,90 por mês |
-| Enterprise Essencial | MEI e microempresa, 1 a 2 usuários | Agenda, catálogo, clientes, solicitações do app, chat | R$ 49 a R$ 79 por mês |
-| Enterprise Equipe | Pequena empresa, até 10 usuários | Essencial, perfis de permissão, relatórios, indicadores, integrações e *webhooks* | R$ 99 a R$ 149 por mês |
+| PANTERA | Tutor | Tudo do gratuito e o assistente virtual ([ADR-010](../03-arquitetura/adr/ADR-010-decisoes-de-dominio.md)) | R$ 14,90 por mês |
+| Enterprise Essencial | Quem atende sozinho ou com pequena equipe | Todos os recursos do Enterprise, até 3 usuários | R$ 59 por mês |
+| Enterprise Equipe | Pet shops e clínicas com vários profissionais | Todos os recursos, até 10 usuários | R$ 119 por mês |
+| Enterprise Clínica | Clínicas e hospitais com equipe grande | Todos os recursos, até 30 usuários | R$ 229 por mês |
 
-Condições a validar: período de teste gratuito para empresas; primeiras empresas do piloto sem custo (ação do risco R02); custo do assistente virtual por assinante, que limita o piso do PANTERA (limite diário de mensagens no [ARQ-03](../03-arquitetura/ARQ-03-integracoes.md), 3.5).
+Condições praticadas: 14 dias de teste grátis para a empresa, com os limites do plano Equipe; acima de 30 usuários, sob consulta. Os planos da empresa diferem só pelo número de usuários, para a empresa não perder recursos ao crescer. Seguem a validar: o preço com as empresas do piloto (risco R02) e o custo do assistente virtual por assinante, que limita o piso do PANTERA (limite diário de mensagens no [ARQ-03](../03-arquitetura/ARQ-03-integracoes.md), 3.5).
 
 ## 8. Pesquisa primária (roteiro, ainda não aplicada)
 

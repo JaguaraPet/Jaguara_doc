@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-01 · Guia de implantação e operação |
-| Versão | 1.2 |
+| Versão | 1.5 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen, Micaela Dorneles |
 | Data | 01/12/2026 |
@@ -21,6 +21,7 @@
 | 1.2 | 01/12/2026 | Micaela Dorneles | Conta Mercado Pago do Jaguara configurada e trocada na administração (Recebimentos do Jaguara); as variáveis MP_* do servidor viram plano B. |
 | 1.3 | 01/12/2026 | Nathan Rodrigues | Saem `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` e o retorno do Google Agenda: o UC-09 não usa credencial. |
 | 1.4 | 01/12/2026 | Nathan Rodrigues | Variável BACKUP_DIARIO do backup diário com teste de restauração (RNF07, JAG-210). |
+| 1.5 | 01/12/2026 | Ricardo Guilhen | Implantação como está na entrega: produção e prévia a partir da `main` (imagem do GHCR para API e worker, build no CapRover para web e app web), homologação desligada, APK na release; backup diário cifrado com restauração conferida todo dia e monitor do GitHub Actions a cada 5 minutos. |
 
 ## 1. Objetivo
 
@@ -115,11 +116,14 @@ Sem `CAPROVER_URL`, os jobs de imagem e implantação ficam pulados e não gasta
 
 ## 6. Implantação
 
-| Ambiente | Gatilho | O que a esteira faz (GitHub Actions) |
+| Peça | Gatilho | Como chega à produção e à prévia |
 |---|---|---|
-| Homologação | Merge na `main` | CI do pull request → imagem com a *tag* `homologacao` e o SHA → `caprover deploy` da API, do worker e da web |
-| Produção | *Tag* `vX.Y.Z` | Mesma imagem com a versão → implantação no ambiente `producao`, que pede aprovação manual no GitHub |
-| App mobile | Manual | `eas build` com o perfil de produção; correções sem mudança nativa podem sair por atualização *over the air* |
+| API e worker | Merge na `main` | A esteira de CD (GitHub Actions) publica a imagem `ghcr.io/jaguarapet/jaguara-backend:<sha>`; os apps `api`, `worker`, `previa-api` e `previa-worker` do CapRover passam a usar essa imagem (método "imagem" do CapRover, ou `npx caprover deploy --imageName`) |
+| Web (site e Enterprise) | Merge na `main` | O CapRover constrói os apps `web` e `previa-web` a partir da `main` (Dockerfile que clona o repositório e roda `npm run build`), com `VITE_URL_APK` apontando para o APK da release |
+| App do tutor na web | Merge na `main` | O CapRover constrói `tutor` e `previa-tutor` a partir da `main` (`expo export --platform web`), cada um com o `EXPO_PUBLIC_API_URL` do seu ambiente |
+| App Android | Manual | `eas build --local --platform android --profile producao` e envio do APK para a release `v1.0.0` do repositório do app |
+
+A homologação (`api-homologacao`, `worker-homologacao` e `web-homologacao`) está desligada, com 0 instâncias; o banco e os arquivos dela continuam guardados. Correções urgentes podem subir o branch do pull request na produção antes do merge; depois do merge, a produção volta a ser construída da `main`.
 
 **Migrações do banco:** a API aplica as migrações pendentes sozinha ao subir (`prisma migrate deploy` antes de `node dist/main`), então uma versão nova nunca sobe com o banco atrasado. O worker usa a mesma imagem com o comando `node dist/worker` e não mexe no banco. Migração destrutiva exige backup imediatamente antes de implantar.
 
@@ -141,8 +145,8 @@ Implantação manual de emergência: `npx caprover deploy --appName api --imageN
 
 | Item | Procedimento |
 |---|---|
-| Backup | `pg_dump` diário às 03:00 (horário de Brasília), compactado e enviado ao *bucket* de backups; retenção de 30 dias (JAG-210) |
-| Teste de restauração | Mensal, em banco temporário, registrado no Jira |
+| Backup | `pg_dump` completo todo dia às 3h30 (horário de Brasília) no worker (`BACKUP_DIARIO=true`), cifrado com AES-256-GCM e guardado no armazenamento S3 como `backups/jaguara-dia-DD.dump.enc`: um arquivo por dia do mês, ou seja, 30 dias de cópias (JAG-210) |
+| Teste de restauração | Todo dia, logo depois do backup: a cópia é restaurada no banco descartável `jaguara_restauracao` e as tabelas são conferidas; o resultado (BACKUP_FEITO ou BACKUP_FALHOU) aparece em Logs da administração |
 | Restauração | 1. Parar API e worker; 2. criar banco vazio; 3. `pg_restore` do último backup; 4. `npx prisma migrate deploy`; 5. subir API e worker; 6. conferir `/v1/health` |
 | Metas | RPO ≤ 24 h e RTO ≤ 4 h |
 
@@ -150,22 +154,22 @@ Implantação manual de emergência: `npx caprover deploy --appName api --imageN
 
 | Item | Ferramenta | Alerta |
 |---|---|---|
-| Disponibilidade | Monitor externo de `/v1/health` a cada minuto (JAG-211) | Duas falhas seguidas |
+| Disponibilidade | GitHub Actions (`monitoramento.yml` no repositório do backend) a cada 5 minutos: API, site, Enterprise, app web e a prévia, com três tentativas por endereço (JAG-211) | Abre a issue "Fora do ar" no repositório (o GitHub avisa por e-mail) e fecha sozinha quando tudo volta |
 | Erros da API | Logs JSON do CapRover e a tela Monitoramento e logs da administração (UC-25) | Taxa de 5xx acima de 1% em 5 minutos |
 | Filas | Logs do worker | E-mails ou webhooks falhados acumulados |
 | Disco e memória | Painel do CapRover | Uso acima de 80% |
 
 ## 10. Atualização de versões
 
-1. Conferir as [notas de versão](ENT-04-notas-de-versao.md).
-2. Criar a *tag* `vX.Y.Z` e acompanhar a esteira; aprovar a implantação de produção.
-3. Rodar as migrações, se a versão trouxer alguma.
-4. Fazer a verificação da seção 7.
-5. Em caso de falha, reimplantar a *tag* anterior.
+1. Conferir as [notas de versão](ENT-04-notas-de-versao.md) e mesclar o pull request na `main` (CI verde).
+2. Esperar a imagem da API na esteira de CD e apontar `api`, `worker`, `previa-api` e `previa-worker` para ela; implantar de novo `web`, `tutor`, `previa-web` e `previa-tutor`.
+3. As migrações rodam sozinhas quando a API sobe.
+4. Fazer a verificação da seção 7, na prévia e na produção.
+5. Em caso de falha, apontar a API e o worker para a imagem anterior (o SHA do commit anterior) e reconstruir a web do commit anterior.
 
 ## 11. Prévia e demonstração pública
 
-A prévia é um ambiente à parte, com o estado mais recente do projeto antes da entrega nos repositórios, e serve também de demonstração pública (o link enviado a veterinários e a quem visita o site). Só tem dados fictícios.
+A prévia é um ambiente à parte, com a mesma versão da produção (recebe toda publicação junto com ela), e serve de demonstração pública (o link enviado a veterinários e a quem visita o site). Só tem dados fictícios.
 
 | Peça | App do CapRover | Domínio | Como é construída |
 |---|---|---|---|
