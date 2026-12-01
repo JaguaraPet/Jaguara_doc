@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ENT-04 · Notas de versão |
-| Versão | 1.3 |
+| Versão | 1.4 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 01/12/2026 |
@@ -20,6 +20,7 @@
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Rotina: Pôr no Google Agenda no lugar da sincronização; importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
 | 1.2 | 01/12/2026 | Ricardo Guilhen | Mudanças do teste em produção (28 e 29/11): site em página única com Baixar o app, instalação no iPhone pelo Safari, menu da conta no topo; contagem de testes atualizada; pagamento real pelo Mercado Pago validado (sai da lista de limitações). |
 | 1.3 | 01/12/2026 | Ricardo Guilhen | Data de entrada em produção (28/11) e de fechamento da versão (01/12) explicadas no topo da 1.0.0. |
+| 1.4 | 01/12/2026 | Ricardo Guilhen | Ajustes do ensaio do pitch: notificações em Recentes e Antigas com apagar e limpeza de 30 dias, pagamentos pendentes no Início, telas que se atualizam sozinhas no app e na web e link de compartilhamento só por e-mail. |
 
 Todas as mudanças relevantes do Jaguara são registradas aqui. As versões seguem o Versionamento Semântico (`MAIOR.MENOR.CORREÇÃO`).
 
@@ -27,7 +28,7 @@ Todas as mudanças relevantes do Jaguara são registradas aqui. As versões segu
 
 Em produção desde 28/11/2026 (marco M7 do [GES-03](../01-gestao/GES-03-cronograma.md)); a versão fecha em 01/12/2026, último dia da Sprint 9, com as correções do teste em produção.
 
-Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise para empresas e funcionários, o site com a página de cada empresa, a área de administração da plataforma e a API que atende todos. Contrato da API: versão 1.70.0 do [`openapi.yaml`](../03-arquitetura/api/openapi.yaml).
+Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise para empresas e funcionários, o site com a página de cada empresa, a área de administração da plataforma e a API que atende todos. Contrato da API: versão 1.84.0 do [`openapi.yaml`](../03-arquitetura/api/openapi.yaml).
 
 ### Adicionado: app do tutor
 
@@ -64,6 +65,10 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 - Linha do tempo com o valor e a situação de cada atendimento; tocar abre o que foi feito e o que falta pagar.
 - Resposta do reembolso no pagamento; aniversário em imagem vertical para os stories.
 
+- Notificações em Recentes (até 7 dias), Antigas (até 30 dias, depois apagadas sozinhas) e Próximos; apagar um aviso ou todos os lidos; a lista se atualiza quando chega um aviso.
+- Pagamentos pendentes no Início, com o total e o atalho para pagar.
+- Pedidos, agendamentos, avisos e pagamentos se atualizam sozinhos com a tela aberta, sem sair e voltar.
+
 ### Adicionado: web Enterprise
 
 - Menu da conta pelo nome no topo (Meus dados, Perfil da empresa, Plano, Configurações e Ajuda e suporte); no celular esses itens ficam no Menu.
@@ -78,6 +83,7 @@ Primeira versão do Jaguara: o app do tutor (Android e na web), a web Enterprise
 - Recebimento direto: a empresa conecta a conta do Mercado Pago e os pagamentos do app caem nela, com a taxa da plataforma (API de Orders).
 - Atendimento estruturado que leva vacina, exame e receita à carteira do pet; lembretes de 24 h e 2 h para o tutor.
 - Avaliações dos tutores com resposta da empresa; perfil público editável e página `/e/<endereço>` para divulgar.
+- Pedidos, vendas, agenda, Hoje e pagamentos se atualizam sozinhos a cada 20 segundos e ao voltar para a aba, sem F5.
 - Importação de clientes e pets por planilha e termo de consentimento assinado anexado como arquivo.
 - Demonstração pública: uma clínica de exemplo por visitante, por 48 horas, com "Ver como tutor"; a tutora da demonstração tem o PANTERA para testar o assistente virtual, com o mesmo limite diário de mensagens.
 - Cadastro da empresa, login, primeiro acesso dos funcionários e recuperação de senha (UC-19, UC-32, UC-03).
