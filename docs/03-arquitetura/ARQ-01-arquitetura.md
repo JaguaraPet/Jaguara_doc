@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | ARQ-01 · Documentação de arquitetura de software |
-| Versão | 1.4 |
+| Versão | 1.5 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen |
 | Data | 15/11/2026 |
@@ -20,6 +20,7 @@
 | 1.2 | 14/11/2026 | Ricardo Guilhen | Camada de acesso centralizada e login social (ADR-012) nos conceitos transversais, na tabela de ADRs e no cenário de RNF01. |
 | 1.3 | 15/11/2026 | Ricardo Guilhen | ADR-012 aceita. |
 | 1.4 | 01/12/2026 | Ricardo Guilhen | ADR-013 (provedor do assistente) e ADR-014 (gateway de pagamento) aceitas. |
+| 1.5 | 01/12/2026 | Ricardo Guilhen | ADR-015 a ADR-024: decisões já em uso no código e no processo que ainda não tinham registro (distribuição do app, arquivos, notificações, backup e monitoramento, telas que se atualizam, acesso à API nos frontends, verificação das empresas, dados públicos, ambientes e registro de horas); ADR-005, 006, 007 e 011 marcadas como alteradas ou detalhadas. |
 
 ## 1. Introdução e objetivos
 
@@ -199,6 +200,16 @@ O registro completo está em [adr/](adr/README.md).
 | ADR-012 | Camada de acesso centralizada e login social | Aceita |
 | ADR-013 | API da Anthropic no assistente virtual | Aceita |
 | ADR-014 | Mercado Pago como gateway de pagamento | Aceita |
+| ADR-015 | APK fora das lojas e app web no iPhone | Aceita |
+| ADR-016 | SeaweedFS na VPS com URL assinada | Aceita |
+| ADR-017 | Lembretes no banco, push pelo Expo e e-mail pela fila | Aceita |
+| ADR-018 | Backup cifrado diário com restauração e monitor a cada 5 min | Aceita |
+| ADR-019 | Socket.IO no chat e pagamento; listas a cada 20 s | Aceita |
+| ADR-020 | openapi-fetch tipado pelo contrato e componentes próprios | Aceita |
+| ADR-021 | CNPJ na Receita, sócio e duas etapas na empresa | Aceita |
+| ADR-022 | BrasilAPI (CNPJ e CEP) e OpenStreetMap | Aceita |
+| ADR-023 | Prévia com demonstração e o mesmo código da produção | Aceita |
+| ADR-024 | 100Temppo no lugar do Clockify | Aceita |
 
 ## 10. Requisitos de qualidade
 
