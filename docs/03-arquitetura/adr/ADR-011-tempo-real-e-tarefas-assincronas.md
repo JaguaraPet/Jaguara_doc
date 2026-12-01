@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aceita |
+| Status | Aceita; detalhada pelas [ADR-017](ADR-017-notificacoes-push-email-e-lembretes.md) e [ADR-019](ADR-019-telas-que-se-atualizam.md) |
 | Data | 01/11/2026 |
 | Autores | Ricardo Guilhen |
 | Tarefa Jira | JAG-38, JAG-39 |

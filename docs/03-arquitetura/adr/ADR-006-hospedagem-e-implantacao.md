@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aceita |
+| Status | Aceita; alterada em parte pelas [ADR-015](ADR-015-distribuicao-do-app-sem-lojas.md), [ADR-018](ADR-018-backup-e-monitoramento.md) e [ADR-023](ADR-023-ambientes-previa-e-producao.md) |
 | Data | 01/11/2026 |
 | Autores | Ricardo Guilhen |
 | Tarefa Jira | JAG-38, JAG-39 |
