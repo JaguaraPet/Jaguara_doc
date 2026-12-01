@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | REQ-04 · Especificação de casos de uso |
-| Versão | 3.6 |
+| Versão | 3.7 |
 | Status | Em revisão |
 | Autores | Micaela Dorneles, Miguel Drozino, Nathan Rodrigues, Ricardo Guilhen |
 | Data | 14/11/2026 |
@@ -27,6 +27,7 @@
 | 3.4 | 01/12/2026 | Ricardo Guilhen | UC-61 (estadias por diária), UC-62 (produtos sem marketplace) e UC-63 (receber no local com prova); UC-44 paga pedidos, pacotes e adicionais, antes, no dia ou depois; UC-47 com a escolha do tipo de estabelecimento; UC-16 com o perfil Administrador. |
 | 3.5 | 01/12/2026 | Ricardo Guilhen | UC-64 (planos mensais) e UC-65 (receita e conta do Jaguara); UC-44 pela página do Mercado Pago; visita com vários serviços em UC-39, UC-40 e UC-41; recursos ao mesmo tempo em UC-38; testes de 26/11: histórico completo de cada cartão no UC-22 (FA4), turma da creche e entrada e saída da diária no UC-38 (FA9 e FA10), aceite numa janela com mais profissionais e recursos no UC-41 (FA8) e diária pelo dia, turma do pet e atendimento durante a estadia no UC-61 (FA3 e FA4); testes de 27/11: valor e atendimento na linha do tempo (UC-35 FA3), Hospedagem e creche numa tela própria (UC-38 FA11), pedido aberto pelo cartão com o valor (UC-41 FA9), resposta da empresa ao reembolso (UC-45 FA3), serviços durante a estadia com o horário escolhido pela empresa (UC-61 FA5) e estoque com entrada, saída, contagem e histórico (UC-62 FA4). |
 | 3.6 | 01/12/2026 | Nathan Rodrigues | UC-09 passa a ser Pôr compromisso no Google Agenda: o tutor leva o compromisso com um toque, sem conectar conta. Importar a agenda pessoal saiu, porque traria compromissos que não são do pet. |
+| 3.7 | 01/12/2026 | Ricardo Guilhen | UC-31 FA3: avisos em Recentes e Antigas, lista que se atualiza sozinha, apagar um aviso ou todos os lidos e limpeza dos avisos com mais de 30 dias. |
 
 ## 1. Objetivo
 
@@ -1722,6 +1723,16 @@ Especificar o comportamento de cada caso de uso do Jaguara, com os mesmos campos
 |---|---|---|
 | 1 | O usuário toca em "Lembrar em 15 min" no aviso do celular ou em "Em 15 min" ou "Em 1 h" na lista de avisos recebidos. |  |
 | 2 |  | O sistema agenda o mesmo aviso, pelo mesmo canal, para depois do tempo pedido (de 5 minutos a 1 dia). Só o dono do aviso adia, e só um aviso já entregue. |
+
+**FA3. Lista de avisos e limpeza**
+
+| Passo | Ator | Sistema |
+|---|---|---|
+| 1 | O usuário abre as notificações. |  |
+| 2 |  | O sistema mostra os avisos recebidos em Recentes (até 7 dias) e Antigas (de 8 a 30 dias), do mais novo para o mais antigo, e os lembretes programados em Próximos. A lista se atualiza sozinha quando chega um aviso novo. |
+| 3 | O usuário apaga um aviso ou toca em "Apagar as lidas". |  |
+| 4 |  | O sistema tira da lista o aviso, ou todos os já lidos, e atualiza o número do sino. Lembrete ainda programado não sai por aqui. |
+| 5 |  | Uma vez por dia, o sistema apaga os avisos com mais de 30 dias. |
 
 <a id="uc-32"></a>
 
