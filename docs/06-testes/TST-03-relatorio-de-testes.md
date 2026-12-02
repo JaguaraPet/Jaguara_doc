@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Jaguara |
 | Documento | TST-03 · Relatório de execução de testes da v1.0 |
-| Versão | 1.3 |
+| Versão | 1.4 |
 | Status | Em revisão |
 | Autores | Ricardo Guilhen, Micaela Dorneles |
 | Data | 29/11/2026 |
@@ -20,6 +20,7 @@
 | 1.1 | 01/12/2026 | Nathan Rodrigues | Teste em produção (28 e 29/11) com o roteiro completo e os defeitos corrigidos; teste de carga com k6 (RNF03 atendido), auditoria automática de acessibilidade (WCAG), backup diário com restauração (RNF07) e monitor de disponibilidade (RNF02). Falta o SUS. |
 | 1.2 | 01/12/2026 | Micaela Dorneles | Usabilidade (RNF06, JAG-209) pelo formulário de opinião da demonstração pública, no lugar do SUS presencial. |
 | 1.3 | 01/12/2026 | Ricardo Guilhen | Contagem dos testes automatizados com a versão em produção em 29/11 (535 de unidade e 313 de integração na API, 207 no app, 214 na web e 10 de ponta a ponta: 1.279 no total) e a aceitação registrada pelo teste em produção. |
+| 1.4 | 02/12/2026 | Ricardo Guilhen | Resultado do formulário de opinião dos tutores (seção 6.1: facilidade 4,5 de 5, NPS 75) e defeitos achados no ensaio do pitch (01/12). |
 
 ## 1. Objetivo
 
@@ -111,6 +112,23 @@ A cobertura medida é a dos testes de unidade. Ela caiu dos 89,28% da versão ca
 | RNF08 | Atualização em ≤ 2 s | Testes de integração do Socket.IO (chat e pagamento) entregam o evento ao outro cliente conectado | Atendido em ambiente de teste |
 | RNF09 | Cobertura ≥ 70%, lint e build sem erros | 72,03% de linhas nos testes de unidade; lint, tipos e build verdes nos três repositórios | Atendido |
 
+### 6.1 Usabilidade: formulário de opinião dos tutores
+
+Quatro tutores responderam o formulário "Jaguara: sua opinião sobre o app do tutor" depois de usar o app, em 30/11/2026: dois no iPhone (app web pelo Safari), um no Android (APK) e um na demonstração. Todos autorizaram citar o comentário com o nome.
+
+| Pergunta | Resultado |
+|---|---|
+| Facilidade de cadastrar o pet e usar o app (1 a 5) | Média 4,5 (dois 5 e dois 4) |
+| Vacinas, remédios e lembretes num lugar só fariam diferença na rotina? | 4 de 4: "Sim, muita" |
+| Recomendaria o Jaguara a outro tutor (0 a 10) | Dois 10, um 9 e um 7: NPS 75 (3 promotores, 1 neutro, nenhum detrator) |
+| Assinaria a Pantera por R$ 14,90 por mês? | 2 sim, 1 não, 1 ainda não usou |
+
+O que mais gostaram: a rotina e as informações do pet num lugar só, com fotos ("que o veterinário sempre pergunta e a gente não lembra mais", Aisla Munakata, tutora de 12 pets); a hospedagem e a creche, difíceis de achar em viagem; a Pantera para tirar dúvidas; e a aparência do app.
+
+O que faltou: três disseram que nada. Um sugeriu uma parte social, para adicionar amigos também tutores e conversar; a sugestão fica para depois da v1.0.
+
+A amostra é pequena (4 pessoas) e não é o SUS. Ela confirma o problema e a facilidade de uso, mas não substitui um teste de usabilidade com mais pessoas.
+
 ## 7. Defeitos
 
 | ID Jira | Caso de teste | Severidade | Situação |
@@ -135,6 +153,11 @@ A cobertura medida é a dos testes de unidade. Ela caiu dos 89,28% da versão ca
 | — | Teclado cobria o campo em uso e o campo do chat no Android; a dock cobria o fim das telas | Média | Corrigido no teste em produção (28 e 29/11) |
 | — | Pet novo na turma só aparecia depois de recarregar a página | Baixa | Corrigido no teste em produção (29/11) |
 | — | Demonstração do tutor marcava um banho do Bento enquanto ele estava no hotel (só aos domingos) | Baixa | Corrigido no teste em produção (29/11) |
+| — | Aviso novo não aparecia na lista de notificações (os lembretes futuros ocupavam a lista) e não dava para apagar avisos | Média | Corrigido no ensaio do pitch (01/12) |
+| — | Pedidos, agendamentos e pagamentos só apareciam com F5 ou saindo da tela, no app e na web | Média | Corrigido no ensaio do pitch (01/12), com atualização a cada 20 s (ADR-019) |
+| — | "Ver a página do link" depois de compartilhar com empresa abria "Este link não vale mais" | Baixa | Corrigido no ensaio do pitch (01/12) |
+| — | Vender um produto no registro do atendimento dava "Dados inválidos" (a entrada só aceitava serviço) | Alta | Corrigido no ensaio do pitch (01/12) |
+| — | Teste do catálogo usava a data fixa 01/12/2026 como futura e falhou ao chegar o dia | Baixa (teste) | Corrigido no ensaio do pitch (01/12), com data relativa |
 
 Defeitos achados nos testes exploratórios entram aqui com o ID do Jira.
 
@@ -155,7 +178,7 @@ Defeitos achados nos testes exploratórios entram aqui com o ID do Jira.
 
 **Liberar com restrições**, condicionado a:
 
-1. acompanhar as respostas do formulário de opinião da demonstração (usabilidade, RNF06); o teste de carga (RNF03) e a auditoria WCAG ficaram dentro das metas;
+1. ampliar a avaliação de usabilidade (RNF06): o formulário de opinião teve 4 respostas, com facilidade média de 4,5 de 5 e NPS 75 (seção 6.1); o teste de carga (RNF03) e a auditoria WCAG ficaram dentro das metas;
 2. nenhum defeito crítico ou alto aberto nos testes exploratórios (os achados no teste em produção estão corrigidos, seção 7);
 3. publicar as limitações da seção 8 nas notas de versão (ENT-04).
 
